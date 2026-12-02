@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en" class="dark">
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="petronas">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,155 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
+  <style>
+    :root {
+      --bg-base: #090c10;
+      --bg-dark: #11161d;
+      --bg-card: #161c24;
+      --border-steel: #26303d;
+      --accent: #00d2be;
+      --accent-dim: #009e8f;
+      --accent-rgb: 0, 210, 190;
+      --stage1-rgb: 245, 158, 11;
+      --steel-rgb: 56, 189, 248;
+      --chrome: #e2e8f0;
+    }
+
+    /* UK Seasonal Themes (applied only when Seasonal toggle is ON) */
+    html[data-theme="christmas"] {
+      --bg-base: #080e0c;
+      --bg-dark: #0f1916;
+      --bg-card: #14221d;
+      --border-steel: #243b33;
+      --accent: #f59e0b;
+      --accent-dim: #d97706;
+      --accent-rgb: 245, 158, 11;
+    }
+
+    html[data-theme="halloween"] {
+      --bg-base: #0b090f;
+      --bg-dark: #14101c;
+      --bg-card: #1b1626;
+      --border-steel: #312742;
+      --accent: #f97316;
+      --accent-dim: #ea580c;
+      --accent-rgb: 249, 115, 22;
+    }
+
+    html[data-theme="bonfire"] {
+      --bg-base: #080a12;
+      --bg-dark: #101422;
+      --bg-card: #161c2e;
+      --border-steel: #28324d;
+      --accent: #fbbf24;
+      --accent-dim: #f59e0b;
+      --accent-rgb: 251, 191, 36;
+    }
+
+    html[data-theme="spring"] {
+      --bg-base: #090e0c;
+      --bg-dark: #101916;
+      --bg-card: #15211d;
+      --border-steel: #253832;
+      --accent: #34d399;
+      --accent-dim: #10b981;
+      --accent-rgb: 52, 211, 153;
+    }
+
+    html[data-theme="summer"] {
+      --bg-base: #090c10;
+      --bg-dark: #11161d;
+      --bg-card: #161c24;
+      --border-steel: #2a3544;
+      --accent: #eab308;
+      --accent-dim: #ca8a04;
+      --accent-rgb: 234, 179, 8;
+    }
+
+    html[data-theme="autumn"] {
+      --bg-base: #0e0b09;
+      --bg-dark: #181310;
+      --bg-card: #211a16;
+      --border-steel: #3b2f28;
+      --accent: #d97706;
+      --accent-dim: #b45309;
+      --accent-rgb: 217, 119, 6;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.085) 0%, transparent 55%),
+        linear-gradient(rgba(var(--accent-rgb), 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 80px 80px, 80px 80px;
+      color: var(--chrome);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .brushed-metal {
+      background: linear-gradient(135deg, rgba(24, 31, 41, 0.96) 0%, rgba(15, 20, 27, 0.98) 50%, rgba(22, 29, 38, 0.96) 100%);
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    .wheel-glow {
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.24));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .group:hover .wheel-glow {
+      transform: scale(1.04) rotate(12deg);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-steel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean Black-on-White Print Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      header, #searchDeck, #modelsGridSection, footer, #seasonalCanvas, #toastBanner, .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #spotlightSection {
+        display: block !important;
+      }
+      #spotlightCard {
+        background: #ffffff !important;
+        border: 2px solid #111827 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+      }
+      #spotlightCard * {
+        color: #000000 !important;
+        background-color: transparent !important;
+        border-color: #9ca3af !important;
+        box-shadow: none !important;
+        filter: none !important;
+      }
+      #printHeaderStamp {
+        display: flex !important;
+      }
+    }
+  </style>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -21,50 +170,23 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: '#090c10',
-            slateDark: '#11161d',
-            slateCard: '#161c24',
-            steelBorder: '#26303d',
-            petronas: '#00d2be',
-            petronasDim: '#009e8f',
-            silverChrome: '#e2e8f0',
+            obsidian: 'var(--bg-base)',
+            slateDark: 'var(--bg-dark)',
+            slateCard: 'var(--bg-card)',
+            steelBorder: 'var(--border-steel)',
+            petronas: 'var(--accent)',
+            petronasDim: 'var(--accent-dim)',
+            silverChrome: 'var(--chrome)',
           }
         }
       }
     };
   </script>
-
-  <style>
-    body {
-      background-color: #090c10;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(0, 210, 190, 0.08) 0%, transparent 55%),
-        linear-gradient(rgba(0, 210, 190, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 210, 190, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 80px 80px, 80px 80px;
-      color: #e2e8f0;
-    }
-    .brushed-metal {
-      background: linear-gradient(135deg, rgba(24, 31, 41, 0.96) 0%, rgba(15, 20, 27, 0.98) 50%, rgba(22, 29, 38, 0.96) 100%);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
-    }
-    .wheel-glow {
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(0, 210, 190, 0.22));
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .group:hover .wheel-glow {
-      transform: scale(1.04) rotate(12deg);
-    }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090c10; }
-    ::-webkit-scrollbar-thumb { background: #26303d; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00d2be; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-petronas selection:text-obsidian">
+
+  <!-- Subtle Background Seasonal Particle Canvas -->
+  <canvas id="seasonalCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-80" aria-hidden="true"></canvas>
 
   <!-- Header -->
   <header class="brushed-metal sticky top-0 z-30 backdrop-blur-md">
@@ -73,7 +195,7 @@
         <div class="w-11 h-11 rounded-xl bg-gradient-to-b from-slate-700/60 to-slate-900 border border-slate-500/40 flex items-center justify-center shadow-inner shrink-0">
           <svg class="w-7 h-7 text-petronas" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="2"/>
-            <circle cx="32" cy="32" r="8" fill="#00d2be" stroke="none"/>
+            <circle cx="32" cy="32" r="8" fill="currentColor" stroke="none"/>
             <path d="M32 6 L32 24 M32 40 L32 58 M6 32 L24 32 M40 32 L58 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         </div>
@@ -90,7 +212,70 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Unit Switcher: Nm / lb-ft -->
+        <div class="inline-flex rounded-xl bg-obsidian p-0.5 border border-slate-700/80" role="group" aria-label="Torque unit toggle">
+          <button id="unitNmBtn" type="button" class="px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-petronas text-obsidian">
+            Nm
+          </button>
+          <button id="unitLbftBtn" type="button" class="px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition text-slate-400 hover:text-white">
+            lb-ft
+          </button>
+        </div>
+
+        <!-- Seasonal Themes Master Toggle + Picker -->
+        <div class="relative inline-flex items-center rounded-xl bg-slate-800/90 border border-slate-600/50 p-0.5">
+          <button id="seasonalToggleBtn" type="button" title="Toggle UK Seasonal Themes On or Off" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:bg-slate-700/70 transition">
+            <span id="seasonalStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="seasonalToggleLabel">Seasonal: OFF</span>
+          </button>
+          <button id="seasonalPickerBtn" type="button" title="Choose UK Seasonal Theme" aria-label="Choose UK Seasonal Theme" class="px-2 py-1.5 rounded-lg text-slate-300 hover:text-petronas hover:bg-slate-700/70 border-l border-slate-700 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+
+          <!-- Seasonal Dropdown -->
+          <div id="seasonalDropdown" class="hidden fixed sm:absolute right-4 sm:right-0 top-20 sm:top-auto sm:mt-2 w-60 bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
+            <div class="px-3.5 py-1.5 flex items-center justify-between border-b border-slate-800 mb-1">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">UK Seasonal Theme</span>
+              <span id="activeSeasonBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-petronas/15 text-petronas">OEM</span>
+            </div>
+            <button data-season="auto" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Auto (UK Calendar)</span>
+              <span class="text-[10px] font-mono text-slate-400" id="autoDetectedHint">Dec: Christmas</span>
+            </button>
+            <div class="border-t border-slate-800 my-1"></div>
+            <button data-season="christmas" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Christmas &amp; Winter</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            </button>
+            <button data-season="halloween" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Halloween (UK)</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+            </button>
+            <button data-season="bonfire" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Bonfire Night (Nov 5)</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            </button>
+            <button data-season="spring" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Spring / Easter</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </button>
+            <button data-season="summer" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>British Summer</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+            </button>
+            <button data-season="autumn" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span>Autumn</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+            </button>
+            <div class="border-t border-slate-800 my-1"></div>
+            <button data-season="off" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-400 hover:bg-slate-800 flex items-center justify-between">
+              <span>Off (Default Petronas OEM)</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#00d2be]"></span>
+            </button>
+          </div>
+        </div>
+
         <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petronas/15 hover:bg-petronas/25 text-petronas border border-petronas/40 text-xs sm:text-sm font-semibold transition active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span>Add Spec</span>
@@ -102,7 +287,7 @@
             <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </button>
 
-          <!-- Responsive Dropdown Menu (full-width inset on mobile, right-aligned on desktop) -->
+          <!-- Responsive Dropdown Menu -->
           <div id="settingsDropdown" class="hidden fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-20 sm:top-auto sm:mt-2 w-auto sm:w-56 bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
             <button id="menuEditListBtn" type="button" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-petronas hover:bg-slate-800 flex items-center gap-2">
               <svg class="w-4 h-4 text-petronas" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/></svg>
@@ -130,10 +315,10 @@
   </header>
 
   <!-- Main -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- Search Deck -->
-    <section class="bg-slateDark/90 border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-2xl">
+    <section id="searchDeck" class="bg-slateDark/90 border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-2xl">
       <div class="relative flex-1">
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <svg class="w-5 h-5 text-petronas" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -180,8 +365,17 @@
         </div>
 
         <div class="text-xs font-mono text-slate-400">
-          Showing <span id="resultCount" class="text-petronas font-bold">0</span> series
+          Showing <span id="resultCount" class="text-petronas font-bold tabular-nums">0</span> series
         </div>
+      </div>
+
+      <!-- Recent Lookups Bar (Auto-populates when you inspect models) -->
+      <div id="recentLookupsRow" class="hidden mt-3 pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-petronas shrink-0">Recent:</span>
+          <div id="recentChips" class="flex items-center gap-1.5"></div>
+        </div>
+        <button id="clearRecentBtn" type="button" class="text-[11px] font-mono text-slate-500 hover:text-slate-300 shrink-0">Clear</button>
       </div>
 
       <!-- Quick Chips -->
@@ -191,11 +385,11 @@
       </div>
     </section>
 
-    <!-- Spotlight Panel -->
+    <!-- Spotlight Panel (Also serves as Print Sheet) -->
     <section id="spotlightSection" class="hidden"></section>
 
     <!-- Models Grid -->
-    <section aria-label="Chassis Torque Specifications">
+    <section id="modelsGridSection" aria-label="Chassis Torque Specifications">
       <div id="modelsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
 
       <!-- Empty State -->
@@ -215,7 +409,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-obsidian/90 py-4 px-4 sm:px-6 mt-8">
+  <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian/90 py-4 px-4 sm:px-6 mt-8">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span>Verify wheel bolt cleanliness &amp; calibrated torque wrench before final tightening.</span>
       <span class="font-mono text-slate-400">WIS WHEEL TORQUE TABLE</span>
@@ -323,10 +517,7 @@
 
   <script>
     // =========================================================================
-    // WHEEL ARTWORK CONFIGURATION
-    // Upload your two wheel images into the same GitHub folder as index.html
-    // named "alloy-wheel.jpg" and "steel-wheel.jpg" (or change .jpg to .png
-    // below to match your saved filenames).
+    // WHEEL ARTWORK CONFIGURATION (Hosted on GitHub alongside index.html)
     // =========================================================================
     const ALLOY_WHEEL_SVG = `
       <img src="alloy-wheel.jpg" alt="Alloy Wheel" class="w-20 h-20 object-cover rounded-full mx-auto wheel-glow border border-slate-700/80" />
@@ -417,20 +608,329 @@
       { code: "638", years: "1996–2003", name: "Viano / V-Class Passenger (W638)", category: "passenger", aliases: ["W638", "Viano", "V-Class"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "140 Nm" }] },
       { code: "447.EQV", years: "2020–Present", name: "EQV Electric MPV (W447)", category: "eq", aliases: ["EQV", "W447 EQV", "EQV 300"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "" }] },
       { code: "520", years: "2026–Present", name: "C-Class Electric (520)", category: "eq", aliases: ["520", "C-Class", "C-Class Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }] },
-      {code: "540", years: "2026–Present", name: "GLC-Class Electric (540)", category: "eq", aliases: ["540", "GLC", "GLC-Class", "GLC Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Hub Cover to Light-Alloy Wheel", alloy: "27 Nm", steel: "" }] },
+      { code: "540", years: "2026–Present", name: "GLC-Class Electric (540)", category: "eq", aliases: ["540", "GLC", "GLC-Class", "GLC Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Hub Cover to Light-Alloy Wheel", alloy: "27 Nm", steel: "" }] },
       { code: "590", years: "2026–Present", name: "Mercedes-AMG GT Electric (590)", category: "amg", aliases: ["590", "AMG GT", "GT 590", "AMG GT Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Wheel Hub Cover", alloy: "27 Nm", steel: "27 Nm" }] },
-      { code: "591", years: "2026–Present", name: "Mercedes-AMG EA Electric (591)", category: "amg", aliases: ["591", "AMG-EA", "AMG EA", "AMG EA Electric", "Electric"],
-variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Wheel Hub Cover", alloy: "27 Nm", steel: "27 Nm" }] }
-
+      { code: "591", years: "2026–Present", name: "Mercedes-AMG EA Electric (591)", category: "amg", aliases: ["591", "AMG-EA", "AMG EA", "AMG EA Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Wheel Hub Cover", alloy: "27 Nm", steel: "27 Nm" }] }
     ];
 
     const STORAGE_KEY = "mb_wheel_torque_dualwheel_v6";
+    const UNIT_STORAGE_KEY = "mb_wheel_torque_unit_v1";
+    const RECENT_STORAGE_KEY = "mb_wheel_torque_recent_v1";
+    const SEASONAL_ENABLED_KEY = "mb_seasonal_enabled_v1";
+    const SEASONAL_CHOICE_KEY = "mb_seasonal_choice_v1";
+
     let modelsData = [];
     let activeCategory = "all";
     let searchQuery = "";
     let selectedSpotlightCode = null;
+    let lastRecordedSpotlightCode = null;
     let vehicleListFilter = "";
+    let torqueUnit = "nm"; // "nm" | "lbft"
+    let recentLookups = [];
+    let seasonalEnabled = false;
+    let seasonalChoice = "auto"; // "auto" | "christmas" | "halloween" | "bonfire" | "spring" | "summer" | "autumn"
 
+    // =========================================================================
+    // UK SEASONAL THEME & SUBTLE PARTICLE ENGINE
+    // =========================================================================
+    const SEASON_LABELS = {
+      petronas: "OEM",
+      christmas: "Christmas",
+      halloween: "Halloween",
+      bonfire: "Bonfire Night",
+      spring: "Spring",
+      summer: "Summer",
+      autumn: "Autumn"
+    };
+
+    function detectUKSeason(date = new Date()) {
+      const m = date.getMonth() + 1; // 1-12
+      const d = date.getDate();
+
+      // Dec 1 - Jan 2: Christmas & Festive Winter
+      if (m === 12 || (m === 1 && d <= 2)) return "christmas";
+      // Oct 20 - Oct 31: Halloween
+      if (m === 10 && d >= 20) return "halloween";
+      // Nov 1 - Nov 7: Guy Fawkes / Bonfire Night
+      if (m === 11 && d <= 7) return "bonfire";
+      // Mar 20 - May 31: UK Spring / Easter
+      if ((m === 3 && d >= 20) || m === 4 || m === 5) return "spring";
+      // Jun 1 - Aug 31: British Summer
+      if (m >= 6 && m <= 8) return "summer";
+      // Sep 1 - Nov 30 (outside events): Autumn
+      if (m >= 9 && m <= 11) return "autumn";
+      // Jan 3 - Mar 19: Crisp Winter / OEM
+      return "christmas";
+    }
+
+    function getResolvedTheme() {
+      if (!seasonalEnabled) return "petronas";
+      if (seasonalChoice === "auto") return detectUKSeason();
+      return seasonalChoice;
+    }
+
+    function applySeasonalTheme() {
+      const resolved = getResolvedTheme();
+      document.documentElement.setAttribute("data-theme", resolved);
+
+      const autoSeason = detectUKSeason();
+      document.getElementById("autoDetectedHint").textContent = `Now: ${SEASON_LABELS[autoSeason]}`;
+
+      const toggleLabel = document.getElementById("seasonalToggleLabel");
+      const statusDot = document.getElementById("seasonalStatusDot");
+      const badge = document.getElementById("activeSeasonBadge");
+
+      if (seasonalEnabled) {
+        toggleLabel.textContent = `Seasonal: ${SEASON_LABELS[resolved]}`;
+        statusDot.className = "w-2 h-2 rounded-full bg-petronas animate-pulse";
+        badge.textContent = SEASON_LABELS[resolved].toUpperCase();
+      } else {
+        toggleLabel.textContent = "Seasonal: OFF";
+        statusDot.className = "w-2 h-2 rounded-full bg-slate-500";
+        badge.textContent = "OEM";
+      }
+
+      document.querySelectorAll(".season-opt").forEach(btn => {
+        const opt = btn.dataset.season;
+        const isCurrent = (!seasonalEnabled && opt === "off") || (seasonalEnabled && seasonalChoice === opt);
+        btn.classList.toggle("text-petronas", isCurrent);
+        btn.classList.toggle("bg-slate-800/70", isCurrent);
+      });
+
+      startParticleEffect(resolved);
+    }
+
+    // Lightweight Canvas Effect (strictly low-opacity, peripheral, respects reduced-motion)
+    let animFrameId = null;
+    let particles = [];
+
+    function startParticleEffect(theme) {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      const canvas = document.getElementById("seasonalCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || theme === "petronas" || theme === "summer") {
+        particles = [];
+        return;
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.onresize = resizeCanvas;
+
+      const count = theme === "christmas" ? 32 : 20;
+      particles = Array.from({ length: count }, () => createParticle(canvas, theme, true));
+
+      function loop() {
+        if (document.hidden) {
+          animFrameId = requestAnimationFrame(loop);
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx + Math.sin(p.phase) * p.sway;
+          p.y += p.vy;
+          p.phase += 0.015;
+
+          if (theme === "bonfire") {
+            p.alpha -= 0.0022;
+            if (p.y < -10 || p.alpha <= 0) particles[i] = createParticle(canvas, theme, false);
+          } else {
+            if (p.y > canvas.height + 12) particles[i] = createParticle(canvas, theme, false);
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          if (theme === "autumn" || theme === "spring") {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.phase * 1.4);
+            ctx.ellipse(0, 0, p.r * 1.6, p.r * 0.85, 0, 0, Math.PI * 2);
+          } else {
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+        animFrameId = requestAnimationFrame(loop);
+      }
+      animFrameId = requestAnimationFrame(loop);
+    }
+
+    function createParticle(canvas, theme, randomY) {
+      const w = canvas.width || window.innerWidth;
+      const h = canvas.height || window.innerHeight;
+      // Bias slightly toward outer edges so center cards stay ultra-clean
+      const edgeBias = Math.random() < 0.65
+        ? (Math.random() < 0.5 ? Math.random() * w * 0.22 : w - Math.random() * w * 0.22)
+        : Math.random() * w;
+
+      if (theme === "christmas") {
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -8,
+          r: 1.4 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: 0.35 + Math.random() * 0.55,
+          sway: 0.25,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.16 + Math.random() * 0.22,
+          color: Math.random() < 0.25 ? "#fde68a" : "#ffffff"
+        };
+      }
+      if (theme === "bonfire") {
+        return {
+          x: edgeBias,
+          y: randomY ? Math.random() * h : h + 6,
+          r: 1.3 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(0.5 + Math.random() * 0.75),
+          sway: 0.3,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.28 + Math.random() * 0.25,
+          color: Math.random() < 0.5 ? "#fbbf24" : "#f97316"
+        };
+      }
+      if (theme === "halloween") {
+        return {
+          x: edgeBias,
+          y: randomY ? Math.random() * h : -8,
+          r: 1.8 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: 0.25 + Math.random() * 0.4,
+          sway: 0.35,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.16 + Math.random() * 0.16,
+          color: Math.random() < 0.65 ? "#f97316" : "#a855f7"
+        };
+      }
+      if (theme === "spring") {
+        return {
+          x: edgeBias,
+          y: randomY ? Math.random() * h : -8,
+          r: 2.2 + Math.random() * 1.8,
+          vx: 0.15 + Math.random() * 0.25,
+          vy: 0.3 + Math.random() * 0.4,
+          sway: 0.3,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.15 + Math.random() * 0.15,
+          color: Math.random() < 0.6 ? "#6ee7b7" : "#fde047"
+        };
+      }
+      // Autumn
+      return {
+        x: edgeBias,
+        y: randomY ? Math.random() * h : -8,
+        r: 2.4 + Math.random() * 2,
+        vx: 0.1 + Math.random() * 0.25,
+        vy: 0.35 + Math.random() * 0.45,
+        sway: 0.35,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.18 + Math.random() * 0.16,
+        color: Math.random() < 0.5 ? "#d97706" : "#b45309"
+      };
+    }
+
+    // =========================================================================
+    // UNIT CONVERSION (Nm <-> lb-ft)
+    // =========================================================================
+    function nmToLbft(nmVal) {
+      return Math.round(Number(nmVal) * 0.737562);
+    }
+
+    function formatTorqueText(torqueStr) {
+      if (!torqueStr || !torqueStr.trim()) return "—";
+      const clean = torqueStr.trim();
+      if (torqueUnit === "nm") return clean;
+
+      const twoStage = clean.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+      if (twoStage) {
+        return `${nmToLbft(twoStage[1])} then ${nmToLbft(twoStage[2])} lb-ft`;
+      }
+      const single = clean.match(/^(\d+)\s*Nm$/i);
+      if (single) {
+        return `${nmToLbft(single[1])} lb-ft`;
+      }
+      return clean;
+    }
+
+    function setTorqueUnit(unit) {
+      torqueUnit = unit;
+      localStorage.setItem(UNIT_STORAGE_KEY, unit);
+      const nmBtn = document.getElementById("unitNmBtn");
+      const lbBtn = document.getElementById("unitLbftBtn");
+      const activeCls = "px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-petronas text-obsidian";
+      const idleCls = "px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition text-slate-400 hover:text-white";
+      nmBtn.className = unit === "nm" ? activeCls : idleCls;
+      lbBtn.className = unit === "lbft" ? activeCls : idleCls;
+      renderApp();
+      if (!document.getElementById("vehicleListModal").classList.contains("hidden")) {
+        renderVehicleListModal();
+      }
+    }
+
+    // =========================================================================
+    // RECENT LOOKUPS MANAGEMENT
+    // =========================================================================
+    function loadPreferences() {
+      const savedUnit = localStorage.getItem(UNIT_STORAGE_KEY);
+      if (savedUnit === "lbft" || savedUnit === "nm") torqueUnit = savedUnit;
+
+      try {
+        const savedRecent = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || "[]");
+        if (Array.isArray(savedRecent)) recentLookups = savedRecent.slice(0, 8);
+      } catch (e) { recentLookups = []; }
+
+      seasonalEnabled = localStorage.getItem(SEASONAL_ENABLED_KEY) === "true";
+      const savedSeason = localStorage.getItem(SEASONAL_CHOICE_KEY);
+      if (savedSeason) seasonalChoice = savedSeason;
+    }
+
+    function recordRecentLookup(code) {
+      if (!code || code === lastRecordedSpotlightCode) return;
+      lastRecordedSpotlightCode = code;
+      recentLookups = [code, ...recentLookups.filter(c => c !== code)].slice(0, 8);
+      localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(recentLookups));
+      renderRecentLookups();
+    }
+
+    function renderRecentLookups() {
+      const row = document.getElementById("recentLookupsRow");
+      const container = document.getElementById("recentChips");
+      const validCodes = recentLookups.filter(c => modelsData.some(m => m.code === c));
+
+      if (validCodes.length === 0) {
+        row.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+
+      row.classList.remove("hidden");
+      container.innerHTML = validCodes.map(c => {
+        const m = modelsData.find(item => item.code === c);
+        const shortLabel = m ? `${c}` : c;
+        return `
+          <button onclick="jumpToCode('${escapeHtml(c)}')" title="${m ? escapeHtml(m.name) : escapeHtml(c)}" class="px-2.5 py-1 rounded-lg bg-petronas/10 text-petronas hover:bg-petronas/20 border border-petronas/35 font-mono text-xs font-semibold transition">
+            ${escapeHtml(shortLabel)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // CORE DATABASE & RENDERING
+    // =========================================================================
     function loadDatabase() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -464,27 +964,31 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       if (!torqueStr || !torqueStr.trim()) return `<span class="text-slate-600 font-mono text-xs">—</span>`;
       const clean = torqueStr.trim();
       const twoStageMatch = clean.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+      const unitLabel = torqueUnit === "lbft" ? "lb-ft" : "Nm";
 
       if (twoStageMatch) {
-        const [_, s1, s2] = twoStageMatch;
+        const s1 = torqueUnit === "lbft" ? nmToLbft(twoStageMatch[1]) : twoStageMatch[1];
+        const s2 = torqueUnit === "lbft" ? nmToLbft(twoStageMatch[2]) : twoStageMatch[2];
         if (isHero) {
           return `
-            <div class="inline-flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono text-sm font-bold">1st: ${s1} Nm</span>
+            <div class="inline-flex flex-wrap items-center gap-2 tabular-nums">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono text-sm font-bold">1st: ${s1} ${unitLabel}</span>
               <span class="text-petronas font-bold">→</span>
-              <span class="px-3 py-1 rounded-lg bg-petronas/20 border border-petronas/50 text-petronas font-mono text-base font-extrabold">Final: ${s2} Nm</span>
+              <span class="px-3 py-1 rounded-lg bg-petronas/20 border border-petronas/50 text-petronas font-mono text-base font-extrabold">Final: ${s2} ${unitLabel}</span>
             </div>
           `;
         }
         return `
-          <div class="inline-flex items-center gap-1.5 font-mono text-xs">
+          <div class="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums">
             <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">1st: ${s1}</span>
             <span class="text-slate-500">→</span>
-            <span class="px-2 py-0.5 rounded bg-petronas/15 text-petronas border border-petronas/40 font-bold">${s2} Nm</span>
+            <span class="px-2 py-0.5 rounded bg-petronas/15 text-petronas border border-petronas/40 font-bold">${s2} ${unitLabel}</span>
           </div>
         `;
       }
-      return `<span class="px-2.5 py-1 rounded-lg border bg-petronas/15 border-petronas/40 text-petronas font-mono text-sm font-bold">${escapeHtml(clean)}</span>`;
+
+      const displayVal = formatTorqueText(clean);
+      return `<span class="px-2.5 py-1 rounded-lg border bg-petronas/15 border-petronas/40 text-petronas font-mono text-sm font-bold tabular-nums">${escapeHtml(displayVal)}</span>`;
     }
 
     function escapeHtml(str) {
@@ -502,24 +1006,63 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       });
     }
 
+    function printActiveSpec() {
+      window.print();
+    }
+
+    function copyActiveSpec(code) {
+      const m = modelsData.find(item => item.code === code);
+      if (!m) return;
+      const lines = [
+        `Mercedes-Benz ${m.name} (Chassis ${m.code} | ${m.years})`,
+        ...m.variants.map(v => {
+          const alloyTxt = formatTorqueText(v.alloy);
+          const steelTxt = v.steel ? ` | Steel: ${formatTorqueText(v.steel)}` : "";
+          return `- ${v.condition}: Alloy ${alloyTxt}${steelTxt}`;
+        })
+      ];
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => showToast(`Copied Model ${m.code} spec`));
+    }
+
     function renderSpotlight(model) {
       const spotlightEl = document.getElementById("spotlightSection");
-      if (!model) { spotlightEl.classList.add("hidden"); spotlightEl.innerHTML = ""; return; }
+      if (!model) {
+        spotlightEl.classList.add("hidden");
+        spotlightEl.innerHTML = "";
+        lastRecordedSpotlightCode = null;
+        return;
+      }
+
+      recordRecentLookup(model.code);
       const hasAnySteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
 
       spotlightEl.classList.remove("hidden");
       spotlightEl.innerHTML = `
-        <div class="bg-gradient-to-br from-slateCard via-slateDark to-obsidian border-2 border-petronas/50 rounded-2xl overflow-hidden shadow-2xl">
-          <div class="px-5 py-3 bg-petronas/10 border-b border-petronas/25 flex items-center justify-between">
+        <div id="spotlightCard" class="bg-gradient-to-br from-slateCard via-slateDark to-obsidian border-2 border-petronas/50 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Print-only header stamp -->
+          <div id="printHeaderStamp" class="hidden items-center justify-between px-5 py-2 border-b border-gray-400 text-xs font-mono">
+            <span>MERCEDES-BENZ WIS WHEEL TORQUE REFERENCE</span>
+            <span>Printed: ${new Date().toLocaleDateString("en-GB")}</span>
+          </div>
+
+          <div class="px-5 py-3 bg-petronas/10 border-b border-petronas/25 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded bg-petronas text-obsidian font-mono text-xs font-extrabold uppercase">Active Spec Sheet</span>
               <span class="text-xs font-mono text-white">CHASSIS <strong>${escapeHtml(model.code)}</strong></span>
             </div>
-            <div class="flex items-center gap-3">
-              <button onclick="openEditModal('${escapeHtml(model.code)}')" class="text-xs font-mono text-petronas hover:underline">Edit Spec</button>
+            <div class="flex items-center gap-2.5 no-print">
+              <button onclick="copyActiveSpec('${escapeHtml(model.code)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/60 text-xs font-mono transition">
+                Copy
+              </button>
+              <button onclick="printActiveSpec()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-petronas/15 hover:bg-petronas/25 text-petronas border border-petronas/40 text-xs font-mono font-semibold transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                <span>Print Spec</span>
+              </button>
+              <button onclick="openEditModal('${escapeHtml(model.code)}')" class="text-xs font-mono text-petronas hover:underline">Edit</button>
               <button onclick="closeSpotlight()" class="text-xs text-slate-400 hover:text-white">Close ✕</button>
             </div>
           </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 items-center">
             <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
               <div class="flex items-center justify-center gap-5">
@@ -537,6 +1080,7 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
               </div>
               <div class="mt-3 font-mono text-xs text-petronas font-bold">GENUINE MERCEDES WHEEL SPEC</div>
             </div>
+
             <div class="lg:col-span-8 space-y-3">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-white">Model ${escapeHtml(model.code)} — ${escapeHtml(model.name)}</h2>
@@ -558,6 +1102,9 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
                   `).join("")}
                 </table>
               </div>
+              <p class="text-[11px] font-mono text-slate-400">
+                Tighten wheel bolts evenly in a star/diagonal sequence with clean, dry threads.
+              </p>
             </div>
           </div>
         </div>
@@ -571,8 +1118,11 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       document.getElementById("resultCount").textContent = filtered.length;
       document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
 
-      let spotlightModel = selectedSpotlightCode ? modelsData.find(m => m.code === selectedSpotlightCode) : (filtered.length === 1 ? filtered[0] : null);
+      let spotlightModel = selectedSpotlightCode
+        ? modelsData.find(m => m.code === selectedSpotlightCode)
+        : (filtered.length === 1 ? filtered[0] : null);
       renderSpotlight(spotlightModel);
+      renderRecentLookups();
 
       if (filtered.length === 0) {
         gridEl.innerHTML = "";
@@ -593,7 +1143,6 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
               </div>
             `
           : COMPACT_WHEEL_ICON;
-
 
         return `
           <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="group cursor-pointer bg-slateCard hover:bg-slate-800/80 border ${spotlightModel?.code === model.code ? 'border-petronas' : 'border-steelBorder'} rounded-2xl p-4 flex flex-col justify-between transition shadow-lg">
@@ -621,7 +1170,7 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
                   <span class="text-slate-300 font-medium truncate">${escapeHtml(v.condition)}</span>
                   <div class="flex items-center gap-2 shrink-0">
                     ${formatTorqueBadge(v.alloy, "alloy", false)}
-                    ${v.steel ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono font-bold" title="Steel Wheel">${escapeHtml(v.steel)}</span>` : ""}
+                    ${v.steel ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono font-bold tabular-nums" title="Steel Wheel">${escapeHtml(formatTorqueText(v.steel))}</span>` : ""}
                   </div>
                 </div>
               `).join("")}
@@ -647,15 +1196,16 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       }
 
       container.innerHTML = list.map(m => {
-        const primaryAlloy = m.variants[0]?.alloy || "—";
-        const primarySteel = m.variants.find(v => v.steel)?.steel || "";
+        const primaryAlloy = m.variants[0]?.alloy ? formatTorqueText(m.variants[0].alloy) : "—";
+        const primarySteelRaw = m.variants.find(v => v.steel)?.steel || "";
+        const primarySteel = primarySteelRaw ? formatTorqueText(primarySteelRaw) : "";
         return `
           <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-3 rounded-xl bg-obsidian border border-slate-800">
             <div class="flex items-center gap-3 min-w-0">
               <span class="px-2.5 py-1 rounded-lg bg-slateDark border border-petronas/35 font-mono text-xs font-extrabold text-petronas shrink-0">${escapeHtml(m.code)}</span>
               <div class="min-w-0">
                 <div class="text-sm font-bold text-white truncate">${escapeHtml(m.name)}</div>
-                <div class="text-[11px] font-mono text-slate-400">
+                <div class="text-[11px] font-mono text-slate-400 tabular-nums">
                   ${escapeHtml(m.years)} • Alloy: <span class="text-petronas">${escapeHtml(primaryAlloy)}</span>${primarySteel ? ` • Steel: <span class="text-sky-300">${escapeHtml(primarySteel)}</span>` : ""}
                 </div>
               </div>
@@ -678,7 +1228,11 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       renderApp();
     }
 
-    function selectSpotlight(code) { selectedSpotlightCode = code; renderApp(); }
+    function selectSpotlight(code) {
+      selectedSpotlightCode = code;
+      renderApp();
+      document.getElementById("spotlightSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     function closeSpotlight() { selectedSpotlightCode = null; renderApp(); }
 
     function populateQuickChips() {
@@ -738,9 +1292,11 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      loadPreferences();
       loadDatabase();
+      applySeasonalTheme();
       populateQuickChips();
-      renderApp();
+      setTorqueUnit(torqueUnit);
 
       // Keyboard shortcuts: '/' focuses search, 'Escape' closes modals/menus
       window.addEventListener("keydown", (e) => {
@@ -754,7 +1310,51 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
           document.getElementById("specModal").classList.add("hidden");
           document.getElementById("vehicleListModal").classList.add("hidden");
           document.getElementById("settingsDropdown").classList.add("hidden");
+          document.getElementById("seasonalDropdown").classList.add("hidden");
         }
+      });
+
+      // Unit Switcher Events
+      document.getElementById("unitNmBtn").addEventListener("click", () => setTorqueUnit("nm"));
+      document.getElementById("unitLbftBtn").addEventListener("click", () => setTorqueUnit("lbft"));
+
+      // Seasonal Toggle & Dropdown Events
+      const seasonalDropdown = document.getElementById("seasonalDropdown");
+      document.getElementById("seasonalToggleBtn").addEventListener("click", () => {
+        seasonalEnabled = !seasonalEnabled;
+        localStorage.setItem(SEASONAL_ENABLED_KEY, String(seasonalEnabled));
+        applySeasonalTheme();
+        showToast(seasonalEnabled ? `Seasonal theme active: ${SEASON_LABELS[getResolvedTheme()]}` : "Seasonal themes off (OEM Petronas)");
+      });
+
+      document.getElementById("seasonalPickerBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.getElementById("settingsDropdown").classList.add("hidden");
+        seasonalDropdown.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".season-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.season;
+          if (val === "off") {
+            seasonalEnabled = false;
+          } else {
+            seasonalEnabled = true;
+            seasonalChoice = val;
+            localStorage.setItem(SEASONAL_CHOICE_KEY, seasonalChoice);
+          }
+          localStorage.setItem(SEASONAL_ENABLED_KEY, String(seasonalEnabled));
+          applySeasonalTheme();
+          seasonalDropdown.classList.add("hidden");
+        });
+      });
+
+      // Clear Recent Lookups
+      document.getElementById("clearRecentBtn").addEventListener("click", () => {
+        recentLookups = [];
+        lastRecordedSpotlightCode = null;
+        localStorage.removeItem(RECENT_STORAGE_KEY);
+        renderRecentLookups();
       });
 
       // Settings Cog Toggle
@@ -762,9 +1362,13 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
       const dropdown = document.getElementById("settingsDropdown");
       cogBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        seasonalDropdown.classList.add("hidden");
         dropdown.classList.toggle("hidden");
       });
-      window.addEventListener("click", () => dropdown.classList.add("hidden"));
+      window.addEventListener("click", () => {
+        dropdown.classList.add("hidden");
+        seasonalDropdown.classList.add("hidden");
+      });
 
       // Edit Vehicle List from Cog Menu
       document.getElementById("menuEditListBtn").addEventListener("click", () => {
@@ -901,4 +1505,3 @@ variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "
   </script>
 </body>
 </html>
-
