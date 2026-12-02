@@ -408,13 +408,8 @@
       <img src="mb-star.jpg" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-lg" />
     `;
 
-    // Custom 'smart' badge emblem for smart view
-    const SMART_BADGE_SVG = `
-      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="#18181b" stroke="#52525b" stroke-width="2"/>
-        <text x="32" y="34" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.6">smart</text>
-        <path d="M15 43 L27 43 L31 48 L35 43 L49 43" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    const SMART_HEADER_EMBLEM = `
+      <img src="smart-logo.jpg" alt="smart Logo" class="w-full h-full object-contain rounded-lg" />
     `;
 
     function getWheelAssets() {
@@ -737,7 +732,7 @@
       document.getElementById("verifiedBadge").textContent = cfg.badgeText;
       document.getElementById("footerStamp").textContent = cfg.footerStamp;
       document.getElementById("searchInput").placeholder = cfg.searchPlaceholder;
-      document.getElementById("brandHeaderEmblem").innerHTML = activeBrand === "smart" ? SMART_BADGE_SVG : MB_HEADER_EMBLEM;
+      document.getElementById("brandHeaderEmblem").innerHTML = activeBrand === "smart" ? SMART_HEADER_EMBLEM : MB_HEADER_EMBLEM;
 
       const mbBtn = document.getElementById("brandMbBtn");
       const smartBtn = document.getElementById("brandSmartBtn");
