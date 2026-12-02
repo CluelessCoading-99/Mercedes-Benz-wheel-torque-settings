@@ -592,9 +592,9 @@
       { code: "452.3/4", years: "2003–2006", name: "Roadster / Roadster Coupé", category: "sport", aliases: ["452", "452.3", "452.4", "roadster", "coupe", "brabus"], variants: [{ condition: "Wheel Bolt (WIS BA40.10-P-1001-01E)", alloy: "120 Nm", steel: "" }] },
       { code: "453", years: "2014–2024", name: "fortwo / Cabrio / forfour / EQ", category: "micro", aliases: ["453", "fortwo", "forfour", "cabrio", "eq"], variants: [{ condition: "Wheel Bolt (WIS BA40.10-P-1001-01E)", alloy: "105 Nm", steel: "105 Nm" }] },
       { code: "454.0", years: "2004–2006", name: "forfour 1st Gen", category: "micro", aliases: ["454", "454.0", "W454", "forfour", "brabus"], variants: [{ condition: "Wheel Nut (WIS BA40.10-P-1001-01G)", alloy: "120 Nm", steel: "120 Nm" }] },
-      { code: "#1", years: "2022–Present", name: "smart #1 (HX11 · 5x108, M14x1.5)", category: "hashtag", aliases: ["#1", "HX11", "hash 1", "number 1", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] },
-      { code: "#3", years: "2023–Present", name: "smart #3 (HC11 · 5x108, M14x1.5)", category: "hashtag", aliases: ["#3", "HC11", "hash 3", "number 3", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] },
-      { code: "#5", years: "2024–Present", name: "smart #5 (HY11 · 5x108, M14x1.5)", category: "hashtag", aliases: ["#5", "HY11", "hash 5", "number 5", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] }
+      { code: "HX11", years: "2022–Present", name: "#1 (5x108, M14x1.5)", category: "hashtag", aliases: ["#1", "HX11", "hash 1", "number 1", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] },
+      { code: "HC11", years: "2023–Present", name: "#3 (5x108, M14x1.5)", category: "hashtag", aliases: ["#3", "HC11", "hash 3", "number 3", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] },
+      { code: "HY11", years: "2024–Present", name: "#5 (5x108, M14x1.5)", category: "hashtag", aliases: ["#5", "HY11", "hash 5", "number 5", "ev", "brabus"], variants: [{ condition: "Alloy Wheel (5x108, M14x1.5)", alloy: "180 Nm", steel: "" }] }
     ];
 
     const BRAND_CONFIG = {
@@ -622,10 +622,10 @@
         subtitle: "smart Passenger & Electric Reference (UK)",
         badgeText: "Just for you Dom 👍",
         footerStamp: "SMART WHEEL TORQUE TABLE",
-        storageKey: "smart_wheel_torque_v2",
+        storageKey: "smart_wheel_torque_v3",
         recentKey: "smart_wheel_torque_recent_v1",
-        searchPlaceholder: "Type smart model or chassis (e.g. #1, #3, #5, 450.3/4, 451.3/4, 452.3/4, 453, 454.0)... (Press /)",
-        quickChips: ["#1", "#3", "#5", "450.3/4", "451.3/4", "452.3/4", "453", "454.0"],
+        searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)... (Press /)",
+        quickChips: ["HX11", "HC11", "HY11", "450.3/4", "451.3/4", "452.3/4", "453", "454.0"],
         categories: [
           { id: "all", label: "All smart Models" },
           { id: "micro", label: "fortwo / forfour / EQ" },
@@ -639,7 +639,7 @@
     const UNIT_STORAGE_KEY = "mb_wheel_torque_unit_v1";
     const SEASONAL_ENABLED_KEY = "mb_seasonal_enabled_v1";
     const SEASONAL_CHOICE_KEY = "mb_seasonal_choice_v1";
-    const AUTO_SNAPSHOT_KEY = "wheel_torque_auto_snapshot_v2";
+    const AUTO_SNAPSHOT_KEY = "wheel_torque_auto_snapshot_v3";
 
     let activeBrand = "mb";
     let modelsData = [];
