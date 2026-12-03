@@ -21,84 +21,121 @@
       --accent-dim: #009e8f;
       --accent-rgb: 0, 210, 190;
       --chrome: #e2e8f0;
+      --season-glow-top: rgba(0, 210, 190, 0.09);
+      --season-glow-bottom: transparent;
+      --season-grid: rgba(0, 210, 190, 0.035);
+      --season-header-bg: linear-gradient(135deg, rgba(24, 31, 41, 0.96) 0%, rgba(15, 20, 27, 0.98) 50%, rgba(22, 29, 38, 0.96) 100%);
+      --season-card-tint: rgba(22, 28, 36, 0.94);
     }
 
     /* UK Seasonal Themes (applied only when Seasonal toggle is ON) */
     html[data-theme="christmas"] {
-      --bg-base: #080e0c;
-      --bg-dark: #0f1916;
-      --bg-card: #14221d;
-      --border-steel: #243b33;
-      --accent: #f59e0b;
-      --accent-dim: #d97706;
-      --accent-rgb: 245, 158, 11;
+      --bg-base: #07111a;
+      --bg-dark: #0d1c29;
+      --bg-card: #122536;
+      --border-steel: #284661;
+      --accent: #38bdf8;
+      --accent-dim: #0284c7;
+      --accent-rgb: 56, 189, 248;
+      --season-glow-top: rgba(186, 230, 253, 0.16);
+      --season-glow-bottom: rgba(14, 116, 144, 0.14);
+      --season-grid: rgba(186, 230, 253, 0.045);
+      --season-header-bg: linear-gradient(135deg, rgba(16, 33, 49, 0.97) 0%, rgba(10, 22, 34, 0.98) 50%, rgba(18, 38, 56, 0.97) 100%);
+      --season-card-tint: rgba(17, 34, 50, 0.92);
     }
 
     html[data-theme="halloween"] {
-      --bg-base: #0b090f;
-      --bg-dark: #14101c;
-      --bg-card: #1b1626;
-      --border-steel: #312742;
+      --bg-base: #0b0811;
+      --bg-dark: #150f20;
+      --bg-card: #1d152b;
+      --border-steel: #37284f;
       --accent: #f97316;
       --accent-dim: #ea580c;
       --accent-rgb: 249, 115, 22;
+      --season-glow-top: rgba(168, 85, 247, 0.14);
+      --season-glow-bottom: rgba(249, 115, 22, 0.11);
+      --season-grid: rgba(249, 115, 22, 0.035);
+      --season-header-bg: linear-gradient(135deg, rgba(28, 19, 43, 0.97) 0%, rgba(16, 11, 26, 0.98) 50%, rgba(33, 21, 46, 0.97) 100%);
+      --season-card-tint: rgba(27, 19, 41, 0.93);
     }
 
     html[data-theme="bonfire"] {
-      --bg-base: #080a12;
-      --bg-dark: #101422;
-      --bg-card: #161c2e;
-      --border-steel: #28324d;
+      --bg-base: #080a14;
+      --bg-dark: #101526;
+      --bg-card: #161d33;
+      --border-steel: #293659;
       --accent: #fbbf24;
       --accent-dim: #f59e0b;
       --accent-rgb: 251, 191, 36;
+      --season-glow-top: rgba(251, 191, 36, 0.13);
+      --season-glow-bottom: rgba(234, 88, 12, 0.14);
+      --season-grid: rgba(251, 191, 36, 0.035);
+      --season-header-bg: linear-gradient(135deg, rgba(22, 27, 48, 0.97) 0%, rgba(12, 16, 31, 0.98) 50%, rgba(28, 25, 46, 0.97) 100%);
+      --season-card-tint: rgba(21, 27, 48, 0.93);
     }
 
     html[data-theme="spring"] {
-      --bg-base: #090e0c;
-      --bg-dark: #101916;
-      --bg-card: #15211d;
-      --border-steel: #253832;
+      --bg-base: #08120e;
+      --bg-dark: #0f2019;
+      --bg-card: #142b21;
+      --border-steel: #254a3a;
       --accent: #34d399;
       --accent-dim: #10b981;
       --accent-rgb: 52, 211, 153;
+      --season-glow-top: rgba(244, 114, 182, 0.12);
+      --season-glow-bottom: rgba(52, 211, 153, 0.14);
+      --season-grid: rgba(52, 211, 153, 0.04);
+      --season-header-bg: linear-gradient(135deg, rgba(18, 38, 30, 0.97) 0%, rgba(11, 24, 19, 0.98) 50%, rgba(22, 42, 33, 0.97) 100%);
+      --season-card-tint: rgba(19, 40, 31, 0.93);
     }
 
     html[data-theme="summer"] {
-      --bg-base: #090c10;
-      --bg-dark: #11161d;
-      --bg-card: #161c24;
-      --border-steel: #2a3544;
-      --accent: #eab308;
-      --accent-dim: #ca8a04;
-      --accent-rgb: 234, 179, 8;
+      --bg-base: #08131a;
+      --bg-dark: #0f212c;
+      --bg-card: #152b38;
+      --border-steel: #294c61;
+      --accent: #facc15;
+      --accent-dim: #eab308;
+      --accent-rgb: 250, 204, 21;
+      --season-glow-top: rgba(56, 189, 248, 0.16);
+      --season-glow-bottom: rgba(234, 179, 8, 0.14);
+      --season-grid: rgba(250, 204, 21, 0.035);
+      --season-header-bg: linear-gradient(135deg, rgba(17, 38, 51, 0.97) 0%, rgba(11, 26, 36, 0.98) 50%, rgba(24, 43, 52, 0.97) 100%);
+      --season-card-tint: rgba(20, 41, 54, 0.93);
     }
 
     html[data-theme="autumn"] {
-      --bg-base: #0e0b09;
-      --bg-dark: #181310;
-      --bg-card: #211a16;
-      --border-steel: #3b2f28;
-      --accent: #d97706;
-      --accent-dim: #b45309;
-      --accent-rgb: 217, 119, 6;
+      --bg-base: #120b07;
+      --bg-dark: #1d120c;
+      --bg-card: #271810;
+      --border-steel: #4a2f20;
+      --accent: #f59e0b;
+      --accent-dim: #d97706;
+      --accent-rgb: 245, 158, 11;
+      --season-glow-top: rgba(217, 119, 6, 0.15);
+      --season-glow-bottom: rgba(180, 83, 9, 0.15);
+      --season-grid: rgba(245, 158, 11, 0.035);
+      --season-header-bg: linear-gradient(135deg, rgba(38, 23, 15, 0.97) 0%, rgba(22, 13, 9, 0.98) 50%, rgba(43, 25, 16, 0.97) 100%);
+      --season-card-tint: rgba(36, 22, 15, 0.93);
     }
 
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.09) 0%, transparent 55%),
-        linear-gradient(rgba(var(--accent-rgb), 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--accent-rgb), 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 80px 80px, 80px 80px;
+        radial-gradient(circle at 50% 0%, var(--season-glow-top) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, var(--season-glow-bottom) 0%, transparent 50%),
+        linear-gradient(var(--season-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--season-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
       color: var(--chrome);
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .brushed-metal {
-      background: linear-gradient(135deg, rgba(24, 31, 41, 0.96) 0%, rgba(15, 20, 27, 0.98) 50%, rgba(22, 29, 38, 0.96) 100%);
-      border-bottom: 2px solid rgba(var(--accent-rgb), 0.35);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
+      background: var(--season-header-bg);
+      border-bottom: 2px solid rgba(var(--accent-rgb), 0.38);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.78);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .wheel-glow {
@@ -112,6 +149,88 @@
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       SEASONAL BOX EDGE PILE-UPS (Snowdrifts, Blossom Moss, Sand & Shells, Oak Leaves, Embers)
+       ========================================================================= */
+    .seasonal-surface {
+      position: relative;
+      background-color: var(--season-card-tint);
+    }
+
+    .seasonal-edge-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      pointer-events: none;
+      overflow: hidden;
+      border-bottom-left-radius: inherit;
+      border-bottom-right-radius: inherit;
+      z-index: 12;
+    }
+
+    .seasonal-edge-strip svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .seasonal-top-frost {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      pointer-events: none;
+      overflow: hidden;
+      border-top-left-radius: inherit;
+      border-top-right-radius: inherit;
+      z-index: 12;
+    }
+
+    .seasonal-top-frost svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle frosted rim glow on Winter boxes */
+    html[data-theme="christmas"] .seasonal-surface {
+      box-shadow:
+        inset 0 1px 0 rgba(224, 242, 254, 0.22),
+        inset 0 -10px 18px -12px rgba(186, 230, 253, 0.35),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="spring"] .seasonal-surface {
+      box-shadow:
+        inset 0 -8px 16px -12px rgba(52, 211, 153, 0.32),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="summer"] .seasonal-surface {
+      box-shadow:
+        inset 0 -8px 16px -12px rgba(250, 204, 21, 0.28),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="autumn"] .seasonal-surface {
+      box-shadow:
+        inset 0 -8px 16px -12px rgba(217, 119, 6, 0.35),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="halloween"] .seasonal-surface {
+      box-shadow:
+        inset 0 -8px 16px -12px rgba(168, 85, 247, 0.32),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="bonfire"] .seasonal-surface {
+      box-shadow:
+        inset 0 -8px 16px -12px rgba(249, 115, 22, 0.35),
+        0 10px 25px -10px rgba(0, 0, 0, 0.75);
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -128,7 +247,7 @@
         background-image: none !important;
         color: #000000 !important;
       }
-      header, #searchDeck, #modelsGridSection, footer, #seasonalCanvas, #toastBanner, .no-print, .seasonal-ornament {
+      header, #searchDeck, #modelsGridSection, footer, #seasonalCanvas, #toastBanner, .no-print, .seasonal-ornament, .seasonal-edge-strip, .seasonal-top-frost {
         display: none !important;
       }
       main {
@@ -184,10 +303,11 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-petronas selection:text-obsidian">
 
   <!-- Background Seasonal Particle Canvas -->
-  <canvas id="seasonalCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-90" aria-hidden="true"></canvas>
+  <canvas id="seasonalCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-95" aria-hidden="true"></canvas>
 
   <!-- Header -->
   <header class="brushed-metal sticky top-0 z-30 backdrop-blur-md">
+    <div id="headerEdgeStrip" class="seasonal-edge-strip h-2.5 hidden"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         <div class="relative w-11 h-11 rounded-xl bg-slate-900 border border-slate-500/40 flex items-center justify-center shadow-inner shrink-0 p-1 wheel-glow">
@@ -253,7 +373,7 @@
             <div class="border-t border-slate-800 my-1"></div>
             <button data-season="christmas" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
               <span>Christmas &amp; Winter</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-emerald-500/60"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-300 ring-2 ring-white/60"></span>
             </button>
             <button data-season="halloween" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
               <span>Halloween (UK)</span>
@@ -264,12 +384,12 @@
               <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
             </button>
             <button data-season="spring" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Spring / Easter</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>Spring / Blossom</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-pink-300/60"></span>
             </button>
             <button data-season="summer" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
               <span>British Summer</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 ring-2 ring-sky-400/60"></span>
             </button>
             <button data-season="autumn" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
               <span>Autumn (Oak Leaves)</span>
@@ -315,8 +435,10 @@
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- Search Deck -->
-    <section id="searchDeck" class="relative bg-slateDark/90 border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-2xl transition-all duration-300">
-      <div id="searchDeckOrnament" class="seasonal-ornament hidden pointer-events-none absolute -top-3 -right-2 w-11 h-11 drop-shadow-lg z-20"></div>
+    <section id="searchDeck" class="seasonal-surface bg-slateDark/90 border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-2xl transition-all duration-300">
+      <div id="searchDeckTopFrost" class="seasonal-top-frost h-2.5 hidden"></div>
+      <div id="searchDeckOrnament" class="seasonal-ornament hidden pointer-events-none absolute -top-3.5 -right-2.5 w-11 h-11 drop-shadow-lg z-20"></div>
+      <div id="searchDeckBottomPile" class="seasonal-edge-strip h-3.5 hidden"></div>
 
       <div class="relative flex-1">
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -362,7 +484,7 @@
       </div>
 
       <!-- Quick Chips -->
-      <div class="mt-3 pt-3 border-t border-slate-800/90 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div class="mt-3 pt-3 border-t border-slate-800/90 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 shrink-0">Quick Jump:</span>
         <div id="quickChips" class="flex items-center gap-1.5"></div>
       </div>
@@ -445,21 +567,24 @@
     }
 
     // =========================================================================
-    // INLINE SVG SEASONAL ORNAMENTS
+    // INLINE SVG SEASONAL ORNAMENTS & BOTTOM EDGE PILE-UPS
     // =========================================================================
-    const HOLLY_SVG = `
+    const FROSTED_HOLLY_SVG = `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
         <path d="M32 34 C24 26, 14 27, 8 22 C11 30, 8 36, 4 40 C12 42, 16 48, 18 54 C24 47, 29 42, 32 34 Z" fill="#15803d" stroke="#052e16" stroke-width="1.5"/>
-        <path d="M31 35 L11 38" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+        <path d="M31 35 L11 38" stroke="#bae6fd" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
         <path d="M32 34 C38 24, 48 22, 54 15 C53 23, 57 29, 62 32 C54 36, 52 43, 51 50 C44 44, 37 40, 32 34 Z" fill="#16a34a" stroke="#052e16" stroke-width="1.5"/>
-        <path d="M33 34 L52 30" stroke="#86efac" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+        <path d="M33 34 L52 30" stroke="#e0f2fe" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
         <path d="M32 33 C26 24, 27 14, 23 6 C30 10, 36 9, 41 5 C40 13, 43 20, 46 24 C40 27, 35 30, 32 33 Z" fill="#166534" stroke="#052e16" stroke-width="1.5"/>
+        <!-- Snow caps on holly leaves -->
+        <path d="M12 24 C17 26, 22 27, 27 30 C22 30, 17 29, 13 27 Z" fill="#f8fafc" opacity="0.9"/>
+        <path d="M51 17 C46 21, 41 24, 37 28 C42 27, 47 24, 52 20 Z" fill="#f8fafc" opacity="0.9"/>
         <circle cx="29" cy="35" r="4.8" fill="#dc2626" stroke="#450a0a" stroke-width="1.2"/>
         <circle cx="36.5" cy="36" r="4.6" fill="#ef4444" stroke="#450a0a" stroke-width="1.2"/>
         <circle cx="32.5" cy="29.5" r="4.6" fill="#b91c1c" stroke="#450a0a" stroke-width="1.2"/>
-        <circle cx="27.5" cy="33.5" r="1.3" fill="#fecaca"/>
-        <circle cx="35" cy="34.5" r="1.3" fill="#fecaca"/>
-        <circle cx="31" cy="28" r="1.3" fill="#fecaca"/>
+        <circle cx="27.5" cy="33.5" r="1.4" fill="#ffffff"/>
+        <circle cx="35" cy="34.5" r="1.4" fill="#ffffff"/>
+        <circle cx="31" cy="28" r="1.4" fill="#ffffff"/>
       </svg>
     `;
 
@@ -474,8 +599,23 @@
       </svg>
     `;
 
+    const SUMMER_SHELLS_SVG = `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <!-- Sea lavender sprigs -->
+        <path d="M20 44 C15 34, 12 24, 14 14" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="2.5" fill="#c084fc"/>
+        <circle cx="11" cy="20" r="2.2" fill="#a855f7"/>
+        <circle cx="17" cy="22" r="2.2" fill="#e879f9"/>
+        <!-- Scallop shell -->
+        <path d="M18 46 C14 34, 22 22, 34 22 C46 22, 54 34, 50 46 L40 52 L28 52 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+        <path d="M34 51 L23 26 M34 51 L30 23 M34 51 L38 23 M34 51 L45 26" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Small pebble / shell -->
+        <ellipse cx="47" cy="48" rx="9" ry="6" fill="#fed7aa" stroke="#9a3412" stroke-width="1.4"/>
+      </svg>
+    `;
+
     const SEASON_ORNAMENTS = {
-      christmas: HOLLY_SVG,
+      christmas: FROSTED_HOLLY_SVG,
       halloween: `
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
           <path d="M32 14 C33 9, 37 7, 40 8" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
@@ -501,8 +641,140 @@
           <circle cx="19" cy="28" r="9" fill="#f9a8d4"/>
           <circle cx="32" cy="32" r="7" fill="#fde047"/>
         </svg>`,
+      summer: SUMMER_SHELLS_SVG,
       autumn: OAK_LEAF_ACORN_SVG
     };
+
+    // Seamless full-width bottom edge pile-ups per season (snowdrifts, moss & blossoms, beach sand & shells, autumn oak leaves, embers, cobweb/mist)
+    function renderSeasonalBottomPile(theme, variant = "card") {
+      const uid = `${theme}_${variant}_${Math.random().toString(36).slice(2, 7)}`;
+
+      if (theme === "christmas") {
+        return `
+          <svg viewBox="0 0 600 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="snowGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="55%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+              </linearGradient>
+            </defs>
+            <!-- Back icy ridge -->
+            <path d="M0,26 L0,14 C25,5 55,16 95,12 C135,8 165,19 215,15 C265,11 305,18 355,13 C405,8 445,18 495,12 C535,7 570,13 600,9 L600,26 Z" fill="#93c5fd" opacity="0.45"/>
+            <!-- Main piled snowdrift along bottom corners & base -->
+            <path d="M0,26 L0,7 C18,3 42,12 75,16 C115,20 155,14 205,18 C255,21 305,15 360,18 C415,21 465,13 515,15 C555,16 582,6 600,4 L600,26 Z" fill="url(#snowGrad_${uid})"/>
+            <!-- Crisp snow highlight ridge -->
+            <path d="M0,7 C18,3 42,12 75,16 C115,20 155,14 205,18 C255,21 305,15 360,18 C415,21 465,13 515,15 C555,16 582,6 600,4" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+          </svg>
+        `;
+      }
+
+      if (theme === "spring") {
+        return `
+          <svg viewBox="0 0 600 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mossGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#065f46" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,24 L0,10 C30,5 65,15 110,14 C160,13 210,19 270,16 C330,13 385,19 445,15 C505,11 555,6 600,8 L600,24 Z" fill="url(#mossGrad_${uid})"/>
+            <!-- Scattered pink & white cherry blossom petals -->
+            <ellipse cx="28" cy="14" rx="6" ry="3.2" transform="rotate(-15 28 14)" fill="#fbcfe8"/>
+            <ellipse cx="64" cy="17" rx="5.5" ry="3" transform="rotate(18 64 17)" fill="#f9a8d4"/>
+            <ellipse cx="148" cy="18" rx="5" ry="2.8" transform="rotate(-10 148 18)" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="295" cy="18" rx="5.5" ry="3" transform="rotate(12 295 18)" fill="#fbcfe8"/>
+            <ellipse cx="470" cy="16" rx="6" ry="3.2" transform="rotate(-18 470 16)" fill="#f9a8d4"/>
+            <ellipse cx="545" cy="13" rx="6.5" ry="3.5" transform="rotate(14 545 13)" fill="#fbcfe8"/>
+            <ellipse cx="578" cy="15" rx="5.5" ry="3" transform="rotate(-12 578 15)" fill="#ffffff" opacity="0.9"/>
+          </svg>
+        `;
+      }
+
+      if (theme === "summer") {
+        return `
+          <svg viewBox="0 0 600 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sandGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92"/>
+                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+              </linearGradient>
+            </defs>
+            <!-- Warm coastal sand drift -->
+            <path d="M0,24 L0,11 C35,7 75,16 130,16 C195,16 250,19 320,17 C390,15 450,18 510,14 C550,11 580,7 600,9 L600,24 Z" fill="url(#sandGrad_${uid})"/>
+            <!-- Small coastal pebbles & shells along corners -->
+            <ellipse cx="24" cy="16" rx="7" ry="4" fill="#fef3c7" stroke="#92400e" stroke-width="0.9"/>
+            <ellipse cx="44" cy="18" rx="5" ry="3" fill="#fed7aa" stroke="#9a3412" stroke-width="0.8"/>
+            <ellipse cx="548" cy="16" rx="8" ry="4.5" fill="#fef3c7" stroke="#92400e" stroke-width="0.9"/>
+            <ellipse cx="572" cy="15" rx="6" ry="3.5" fill="#fdba74" stroke="#9a3412" stroke-width="0.8"/>
+          </svg>
+        `;
+      }
+
+      if (theme === "autumn") {
+        return `
+          <svg viewBox="0 0 600 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="leafBed_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d97706" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#78350f" stop-opacity="0.96"/>
+              </linearGradient>
+            </defs>
+            <!-- Leaf litter & acorn mound -->
+            <path d="M0,24 L0,9 C28,5 62,15 115,15 C175,15 235,19 300,17 C365,15 425,19 485,14 C535,10 572,6 600,8 L600,24 Z" fill="url(#leafBed_${uid})"/>
+            <ellipse cx="24" cy="14" rx="9" ry="4" transform="rotate(-14 24 14)" fill="#f59e0b"/>
+            <ellipse cx="52" cy="17" rx="8" ry="3.5" transform="rotate(12 52 17)" fill="#b45309"/>
+            <ellipse cx="185" cy="19" rx="7" ry="3" transform="rotate(-8 185 19)" fill="#ea580c"/>
+            <ellipse cx="410" cy="18" rx="7.5" ry="3.2" transform="rotate(10 410 18)" fill="#d97706"/>
+            <ellipse cx="545" cy="15" rx="9" ry="4" transform="rotate(-12 545 15)" fill="#f59e0b"/>
+            <ellipse cx="576" cy="14" rx="8" ry="3.8" transform="rotate(16 576 14)" fill="#c2410c"/>
+            <!-- Small acorns -->
+            <ellipse cx="74" cy="18" rx="4.5" ry="3.2" fill="#fbbf24" stroke="#451a03" stroke-width="0.9"/>
+            <ellipse cx="522" cy="17" rx="4.5" ry="3.2" fill="#fbbf24" stroke="#451a03" stroke-width="0.9"/>
+          </svg>
+        `;
+      }
+
+      if (theme === "halloween") {
+        return `
+          <svg viewBox="0 0 600 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="spookyMist_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0.85"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,22 L0,10 C45,4 95,16 155,14 C215,12 275,18 340,15 C405,12 465,18 525,13 C560,10 585,7 600,9 L600,22 Z" fill="url(#spookyMist_${uid})"/>
+          </svg>
+        `;
+      }
+
+      // Bonfire Night glowing ember bed
+      return `
+        <svg viewBox="0 0 600 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="emberBed_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.65"/>
+              <stop offset="50%" stop-color="#f97316" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#9a3412" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,22 L0,11 C40,7 90,16 150,15 C215,14 280,19 345,16 C410,13 475,17 535,13 C565,11 588,8 600,10 L600,22 Z" fill="url(#emberBed_${uid})"/>
+        </svg>
+      `;
+    }
+
+    function renderSeasonalTopRim(theme) {
+      if (theme === "christmas") {
+        return `
+          <svg viewBox="0 0 600 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,0 L600,0 L600,5 C565,9 535,3 490,4 C440,5 390,2 330,3 C270,4 210,2 150,4 C95,6 45,2 0,6 Z" fill="#f8fafc" opacity="0.82"/>
+          </svg>
+        `;
+      }
+      return "";
+    }
 
     const INITIAL_MODELS = [
       { code: "117", years: "2013–2019", name: "CLA-Class (C117 / X117)", category: "passenger", aliases: ["C117", "X117", "CLA", "Shooting Brake"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
@@ -697,12 +969,12 @@
     };
 
     const SEASON_BADGE_CLASSES = {
-      christmas: "bg-red-700/40 border-emerald-500/60 text-red-200",
+      christmas: "bg-sky-900/50 border-sky-300/60 text-sky-100",
       halloween: "bg-orange-600/35 border-orange-500/50 text-orange-200",
       bonfire: "bg-amber-600/35 border-amber-500/50 text-amber-200",
-      spring: "bg-emerald-600/35 border-emerald-500/50 text-emerald-200",
-      summer: "bg-yellow-600/35 border-yellow-500/50 text-yellow-200",
-      autumn: "bg-amber-700/35 border-amber-600/50 text-amber-200"
+      spring: "bg-emerald-600/35 border-pink-300/60 text-emerald-100",
+      summer: "bg-sky-700/40 border-yellow-400/60 text-yellow-200",
+      autumn: "bg-amber-800/45 border-amber-500/60 text-amber-200"
     };
 
     function detectUKSeason(date = new Date()) {
@@ -792,6 +1064,9 @@
       const headerSeasonalTag = document.getElementById("headerSeasonalTag");
       const logoOrnament = document.getElementById("logoSeasonalOrnament");
       const searchOrnament = document.getElementById("searchDeckOrnament");
+      const headerEdgeStrip = document.getElementById("headerEdgeStrip");
+      const searchDeckBottomPile = document.getElementById("searchDeckBottomPile");
+      const searchDeckTopFrost = document.getElementById("searchDeckTopFrost");
 
       if (seasonalEnabled) {
         toggleLabel.textContent = `Seasonal: ${SEASON_LABELS[resolved]}`;
@@ -811,6 +1086,20 @@
           logoOrnament.classList.add("hidden");
           searchOrnament.classList.add("hidden");
         }
+
+        headerEdgeStrip.innerHTML = renderSeasonalBottomPile(resolved, "header");
+        headerEdgeStrip.classList.remove("hidden");
+
+        searchDeckBottomPile.innerHTML = renderSeasonalBottomPile(resolved, "search");
+        searchDeckBottomPile.classList.remove("hidden");
+
+        const topFrostHtml = renderSeasonalTopRim(resolved);
+        if (topFrostHtml) {
+          searchDeckTopFrost.innerHTML = topFrostHtml;
+          searchDeckTopFrost.classList.remove("hidden");
+        } else {
+          searchDeckTopFrost.classList.add("hidden");
+        }
       } else {
         toggleLabel.textContent = "Seasonal: OFF";
         statusDot.className = "w-2 h-2 rounded-full bg-slate-500";
@@ -818,6 +1107,9 @@
         headerSeasonalTag.className = "hidden";
         logoOrnament.classList.add("hidden");
         searchOrnament.classList.add("hidden");
+        headerEdgeStrip.classList.add("hidden");
+        searchDeckBottomPile.classList.add("hidden");
+        searchDeckTopFrost.classList.add("hidden");
       }
 
       document.querySelectorAll(".season-opt").forEach(btn => {
@@ -920,6 +1212,16 @@
       ctx.fill();
     }
 
+    function drawSunMote(ctx, r, color) {
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.6);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     let animFrameId = null;
     let particles = [];
 
@@ -933,7 +1235,7 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced || theme === "petronas" || theme === "summer") {
+      if (prefersReduced || theme === "petronas") {
         particles = [];
         return;
       }
@@ -945,7 +1247,7 @@
       resizeCanvas();
       window.onresize = resizeCanvas;
 
-      const count = theme === "christmas" ? 36 : 24;
+      const count = theme === "christmas" ? 42 : (theme === "summer" ? 20 : 26);
       particles = Array.from({ length: count }, () => createParticle(canvas, theme, true));
 
       function loop() {
@@ -962,8 +1264,8 @@
           p.phase += p.spinSpeed;
           p.rot += p.rotSpeed;
 
-          if (theme === "bonfire") {
-            p.alpha -= 0.0025;
+          if (theme === "bonfire" || theme === "summer") {
+            p.alpha -= 0.002;
             if (p.y < -15 || p.alpha <= 0) particles[i] = createParticle(canvas, theme, false);
           } else {
             if (p.y > canvas.height + 24) particles[i] = createParticle(canvas, theme, false);
@@ -982,6 +1284,8 @@
             drawBlossom(ctx, p.r, p.color);
           } else if (theme === "halloween") {
             drawBat(ctx, p.r, p.color);
+          } else if (theme === "summer") {
+            drawSunMote(ctx, p.r, p.color);
           } else if (theme === "bonfire") {
             const grad = ctx.createLinearGradient(0, 0, 0, p.r * 4);
             grad.addColorStop(0, p.color);
@@ -1020,8 +1324,8 @@
           spinSpeed: 0.015,
           rot: Math.random() * Math.PI * 2,
           rotSpeed: (Math.random() - 0.5) * 0.015,
-          alpha: 0.35 + Math.random() * 0.35,
-          color: Math.random() < 0.2 ? "#bae6fd" : "#ffffff"
+          alpha: 0.38 + Math.random() * 0.38,
+          color: Math.random() < 0.25 ? "#bae6fd" : "#ffffff"
         };
       }
       if (theme === "autumn") {
@@ -1054,8 +1358,24 @@
           spinSpeed: 0.02,
           rot: Math.random() * Math.PI * 2,
           rotSpeed: (Math.random() - 0.5) * 0.025,
-          alpha: 0.4 + Math.random() * 0.28,
+          alpha: 0.42 + Math.random() * 0.28,
           color: springColors[Math.floor(Math.random() * springColors.length)]
+        };
+      }
+      if (theme === "summer") {
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : h + 10,
+          r: 3.5 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: -(0.22 + Math.random() * 0.35),
+          sway: 0.3,
+          phase: Math.random() * Math.PI * 2,
+          spinSpeed: 0.012,
+          rot: 0,
+          rotSpeed: 0,
+          alpha: 0.28 + Math.random() * 0.3,
+          color: Math.random() < 0.6 ? "#fef08a" : "#7dd3fc"
         };
       }
       if (theme === "halloween") {
@@ -1303,12 +1623,16 @@
       const hasAnySteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
       const resolvedTheme = getResolvedTheme();
       const ornamentHtml = seasonalEnabled && SEASON_ORNAMENTS[resolvedTheme] ? SEASON_ORNAMENTS[resolvedTheme] : "";
+      const bottomPileHtml = seasonalEnabled ? renderSeasonalBottomPile(resolvedTheme, "spotlight") : "";
+      const topFrostHtml = seasonalEnabled ? renderSeasonalTopRim(resolvedTheme) : "";
       const brandLabel = BRAND_CONFIG[activeBrand].label.toUpperCase();
 
       spotlightEl.classList.remove("hidden");
       spotlightEl.innerHTML = `
-        <div id="spotlightCard" class="relative bg-gradient-to-br from-slateCard via-slateDark to-obsidian border-2 border-petronas/50 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
+        <div id="spotlightCard" class="seasonal-surface bg-gradient-to-br from-slateCard via-slateDark to-obsidian border-2 border-petronas/50 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
+          ${topFrostHtml ? `<div class="seasonal-top-frost h-3">${topFrostHtml}</div>` : ""}
           ${ornamentHtml ? `<div class="seasonal-ornament pointer-events-none absolute -top-3.5 -left-3 w-11 h-11 drop-shadow-lg z-20">${ornamentHtml}</div>` : ""}
+          ${bottomPileHtml ? `<div class="seasonal-edge-strip h-5">${bottomPileHtml}</div>` : ""}
 
           <div id="printHeaderStamp" class="hidden items-center justify-between px-5 py-2 border-b border-gray-400 text-xs font-mono">
             <span>${brandLabel} WHEEL TORQUE REFERENCE</span>
@@ -1329,8 +1653,8 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 items-center">
-            <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 pb-8 items-center">
+            <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-6 text-center">
               <div class="flex items-center justify-center gap-5">
                 <div>
                   ${renderAlloyWheelHero()}
@@ -1352,7 +1676,7 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-white">${escapeHtml(model.code)} — ${escapeHtml(model.name)}</h2>
                 <span class="text-xs font-mono text-slate-400">${escapeHtml(model.years)}</span>
               </div>
-              <div class="bg-obsidian border border-slate-800 rounded-xl overflow-x-auto">
+              <div class="bg-obsidian/95 border border-slate-800 rounded-xl overflow-x-auto">
                 <table class="w-full text-left text-sm">
                   <tr class="border-b border-slate-800 text-slate-400 font-mono text-xs bg-slate-900/80">
                     <th class="p-3">Variant / Type</th>
@@ -1400,6 +1724,9 @@
       emptyEl.classList.add("hidden");
 
       const wheelAssets = getWheelAssets();
+      const resolvedTheme = getResolvedTheme();
+      const cardBottomPileHtml = seasonalEnabled ? renderSeasonalBottomPile(resolvedTheme, "card") : "";
+      const cardTopFrostHtml = seasonalEnabled ? renderSeasonalTopRim(resolvedTheme) : "";
 
       gridEl.innerHTML = filtered.map(model => {
         const hasSteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
@@ -1414,7 +1741,10 @@
           : renderCompactWheelIcon();
 
         return `
-          <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="group cursor-pointer bg-slateCard hover:bg-slate-800/80 border ${spotlightModel?.code === model.code ? 'border-petronas' : 'border-steelBorder'} rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 shadow-lg">
+          <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="seasonal-surface group cursor-pointer bg-slateCard hover:bg-slate-800/80 border ${spotlightModel?.code === model.code ? 'border-petronas' : 'border-steelBorder'} rounded-2xl p-4 ${seasonalEnabled ? 'pb-6' : 'pb-4'} flex flex-col justify-between transition-all duration-300 shadow-lg">
+            ${cardTopFrostHtml ? `<div class="seasonal-top-frost h-2">${cardTopFrostHtml}</div>` : ""}
+            ${cardBottomPileHtml ? `<div class="seasonal-edge-strip h-3.5">${cardBottomPileHtml}</div>` : ""}
+
             <div class="flex items-start justify-between gap-2 mb-3">
               <div class="flex items-start gap-2.5 min-w-0">
                 <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-petronas/40 font-mono text-sm sm:text-base font-extrabold text-petronas shrink-0">${escapeHtml(model.code)}</span>
@@ -1432,7 +1762,7 @@
             </div>
             <div class="space-y-1.5">
               ${model.variants.map(v => `
-                <div class="px-2.5 py-2 rounded-lg bg-obsidian border border-slate-800 flex items-center justify-between gap-2 text-xs transition duration-300">
+                <div class="px-2.5 py-2 rounded-lg bg-obsidian/95 border border-slate-800 flex items-center justify-between gap-2 text-xs transition duration-300">
                   <span class="text-slate-300 font-medium truncate">${escapeHtml(v.condition)}</span>
                   <div class="flex items-center gap-2 shrink-0">
                     ${formatTorqueBadge(v.alloy, "alloy", false)}
