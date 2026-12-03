@@ -28,7 +28,7 @@
       --season-card-tint: rgba(22, 28, 36, 0.94);
     }
 
-    /* UK Seasonal Themes (applied only when Seasonal toggle is ON) */
+    /* UK Seasonal Themes (applied when Seasonal toggle is ON) */
     html[data-theme="christmas"] {
       --bg-base: #07111a;
       --bg-dark: #0d1c29;
@@ -151,9 +151,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* =========================================================================
-       SEASONAL BOX EDGE PILE-UPS (Deep Rounded Snowdrifts, Blossom Moss, Sand, Oak Leaves, Embers)
-       ========================================================================= */
     .seasonal-surface {
       position: relative;
       background-color: var(--season-card-tint);
@@ -195,7 +192,6 @@
       height: 100%;
     }
 
-    /* Subtle frosted rim glow on Winter boxes */
     html[data-theme="christmas"] .seasonal-surface {
       box-shadow:
         inset 0 1px 0 rgba(224, 242, 254, 0.28),
@@ -240,7 +236,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Clean Black-on-White Print Sheet */
     @media print {
       body {
         background: #ffffff !important;
@@ -306,13 +301,12 @@
   <canvas id="seasonalCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-95" aria-hidden="true"></canvas>
 
   <!-- Header -->
-  <header class="brushed-metal sticky top-0 z-30 backdrop-blur-md">
+  <header class="brushed-metal sticky top-0 z-40 backdrop-blur-md">
     <div id="headerEdgeStrip" class="seasonal-edge-strip h-3.5 hidden"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         <div class="relative w-11 h-11 rounded-xl bg-slate-900 border border-slate-500/40 flex items-center justify-center shadow-inner shrink-0 p-1 wheel-glow">
           <div id="brandHeaderEmblem" class="w-full h-full flex items-center justify-center"></div>
-          <!-- Seasonal emblem corner ornament -->
           <div id="logoSeasonalOrnament" class="seasonal-ornament hidden pointer-events-none absolute -top-2.5 -right-2.5 w-7 h-7 drop-shadow-md"></div>
         </div>
         <div>
@@ -330,7 +324,7 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Brand / Page Switcher: Mercedes-Benz vs smart -->
+        <!-- Brand Switcher -->
         <div class="inline-flex rounded-xl bg-obsidian p-0.5 border border-slate-700/80" role="group" aria-label="Vehicle brand view">
           <button id="brandMbBtn" type="button" class="px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-petronas text-obsidian">
             Mercedes-Benz
@@ -340,7 +334,7 @@
           </button>
         </div>
 
-        <!-- Unit Switcher: Nm / lb-ft -->
+        <!-- Unit Switcher -->
         <div class="inline-flex rounded-xl bg-obsidian p-0.5 border border-slate-700/80" role="group" aria-label="Torque unit toggle">
           <button id="unitNmBtn" type="button" class="px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-petronas text-obsidian">
             Nm
@@ -490,7 +484,7 @@
       </div>
     </section>
 
-    <!-- Spotlight Panel (Also serves as Print Sheet) -->
+    <!-- Spotlight Panel -->
     <section id="spotlightSection" class="hidden"></section>
 
     <!-- Models Grid -->
@@ -527,11 +521,16 @@
     // BRAND EMBLEMS & WHEEL ARTWORK CONFIGURATION
     // =========================================================================
     const MB_HEADER_EMBLEM = `
-      <img src="mb-star.jpg" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-lg" />
+      <img src="mb-star.jpg" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <svg style="display:none" viewBox="0 0 64 64" class="w-8 h-8 text-slate-200" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="32" cy="32" r="27" />
+        <path d="M32 7 L32 32 L53.6 44.5 M32 32 L10.4 44.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
     `;
 
     const SMART_HEADER_EMBLEM = `
-      <img src="smart-logo.jpg" alt="smart Logo" class="w-full h-full object-contain rounded-lg" />
+      <img src="smart-logo.jpg" alt="smart Logo" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+      <span style="display:none" class="font-mono text-xs font-extrabold text-petronas tracking-tight">smart</span>
     `;
 
     function getWheelAssets() {
@@ -551,23 +550,44 @@
       };
     }
 
+    function renderWheelFallbackSvg(type = "alloy") {
+      const strokeCol = type === "steel" ? "#7dd3fc" : "#00d2be";
+      return `
+        <svg viewBox="0 0 64 64" class="w-14 h-14 mx-auto wheel-glow" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="27" stroke="#475569" stroke-width="4" fill="#0f172a"/>
+          <circle cx="32" cy="32" r="20" stroke="${strokeCol}" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="32" cy="32" r="7" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="32" y1="6" x2="32" y2="24" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="32" y1="40" x2="32" y2="58" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="6" y1="32" x2="24" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="40" y1="32" x2="58" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
+        </svg>
+      `;
+    }
+
     function renderAlloyWheelHero() {
       const w = getWheelAssets();
-      return `<img src="${w.alloySrc}" alt="${w.alloyAlt}" class="w-20 h-20 object-cover rounded-full mx-auto wheel-glow border border-slate-700/80" />`;
+      return `
+        <img src="${w.alloySrc}" alt="${w.alloyAlt}" class="w-20 h-20 object-cover rounded-full mx-auto wheel-glow border border-slate-700/80" onerror="this.outerHTML=renderWheelFallbackSvg('alloy')" />
+      `;
     }
 
     function renderSteelWheelHero() {
       const w = getWheelAssets();
-      return `<img src="${w.steelSrc}" alt="${w.steelAlt}" class="w-20 h-20 object-cover rounded-full mx-auto wheel-glow border border-slate-700/80" />`;
+      return `
+        <img src="${w.steelSrc}" alt="${w.steelAlt}" class="w-20 h-20 object-cover rounded-full mx-auto wheel-glow border border-slate-700/80" onerror="this.outerHTML=renderWheelFallbackSvg('steel')" />
+      `;
     }
 
     function renderCompactWheelIcon() {
       const w = getWheelAssets();
-      return `<img src="${w.alloySrc}" alt="" class="w-9 h-9 object-cover rounded-full wheel-glow shrink-0 border border-slate-700/80" />`;
+      return `
+        <img src="${w.alloySrc}" alt="" class="w-9 h-9 object-cover rounded-full wheel-glow shrink-0 border border-slate-700/80" onerror="this.outerHTML='<span class=\\'w-8 h-8 rounded-full bg-slate-800 border border-petronas/40 flex items-center justify-center font-mono text-[10px] text-petronas font-bold shrink-0\\'>WHL</span>'" />
+      `;
     }
 
     // =========================================================================
-    // INLINE SVG SEASONAL ORNAMENTS & BOTTOM EDGE PILE-UPS
+    // INLINE SVG SEASONAL ORNAMENTS & SNOWDRIFT-STYLED EDGE PILE-UPS
     // =========================================================================
     const FROSTED_HOLLY_SVG = `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
@@ -576,7 +596,6 @@
         <path d="M32 34 C38 24, 48 22, 54 15 C53 23, 57 29, 62 32 C54 36, 52 43, 51 50 C44 44, 37 40, 32 34 Z" fill="#16a34a" stroke="#052e16" stroke-width="1.5"/>
         <path d="M33 34 L52 30" stroke="#e0f2fe" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
         <path d="M32 33 C26 24, 27 14, 23 6 C30 10, 36 9, 41 5 C40 13, 43 20, 46 24 C40 27, 35 30, 32 33 Z" fill="#166534" stroke="#052e16" stroke-width="1.5"/>
-        <!-- Snow caps on holly leaves -->
         <path d="M12 24 C17 26, 22 27, 27 30 C22 30, 17 29, 13 27 Z" fill="#f8fafc" opacity="0.9"/>
         <path d="M51 17 C46 21, 41 24, 37 28 C42 27, 47 24, 52 20 Z" fill="#f8fafc" opacity="0.9"/>
         <circle cx="29" cy="35" r="4.8" fill="#dc2626" stroke="#450a0a" stroke-width="1.2"/>
@@ -601,7 +620,6 @@
 
     const SUMMER_SHELLS_SVG = `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-        <!-- Scallop shell -->
         <path d="M16 45 C12 32, 20 20, 32 20 C44 20, 52 32, 48 45 L38 52 L26 52 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
         <path d="M32 51 L21 24 M32 51 L28 21 M32 51 L36 21 M32 51 L43 24" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
@@ -638,134 +656,72 @@
       autumn: OAK_LEAF_ACORN_SVG
     };
 
-    // Seamless full-width bottom edge pile-ups per season (deep pillowy snowdrifts, moss & blossoms, beach sand, autumn oak leaves, embers, mist)
+    const SEASON_DRIFT_PALETTES = {
+      christmas: {
+        backTop: "#dbeafe", backTopOp: "0.82", backBot: "#93c5fd", backBotOp: "0.65",
+        frontTop: "#ffffff", frontTopOp: "0.98", frontMid: "#e0f2fe", frontMidOp: "0.95",
+        frontBot: "#bae6fd", frontBotOp: "0.92", rimStroke: "#ffffff", rimOp: "0.95"
+      },
+      spring: {
+        backTop: "#6ee7b7", backTopOp: "0.65", backBot: "#047857", backBotOp: "0.75",
+        frontTop: "#fbcfe8", frontTopOp: "0.94", frontMid: "#34d399", frontMidOp: "0.90",
+        frontBot: "#065f46", frontBotOp: "0.94", rimStroke: "#fce7f3", rimOp: "0.90"
+      },
+      summer: {
+        backTop: "#fef08a", backTopOp: "0.68", backBot: "#d97706", backBotOp: "0.75",
+        frontTop: "#fef9c3", frontTopOp: "0.95", frontMid: "#fde68a", frontMidOp: "0.92",
+        frontBot: "#b45309", frontBotOp: "0.94", rimStroke: "#fef9c3", rimOp: "0.92"
+      },
+      autumn: {
+        backTop: "#fbbf24", backTopOp: "0.72", backBot: "#92400e", backBotOp: "0.82",
+        frontTop: "#f59e0b", frontTopOp: "0.95", frontMid: "#d97706", frontMidOp: "0.92",
+        frontBot: "#78350f", frontBotOp: "0.96", rimStroke: "#fcd34d", rimOp: "0.88"
+      },
+      halloween: {
+        backTop: "#c084fc", backTopOp: "0.62", backBot: "#581c87", backBotOp: "0.78",
+        frontTop: "#fb923c", frontTopOp: "0.92", frontMid: "#ea580c", frontMidOp: "0.90",
+        frontBot: "#431407", frontBotOp: "0.95", rimStroke: "#fed7aa", rimOp: "0.85"
+      },
+      bonfire: {
+        backTop: "#fde047", backTopOp: "0.70", backBot: "#c2410c", backBotOp: "0.82",
+        frontTop: "#facc15", frontTopOp: "0.95", frontMid: "#f97316", frontMidOp: "0.92",
+        frontBot: "#7c2d12", frontBotOp: "0.96", rimStroke: "#fef08a", rimOp: "0.92"
+      }
+    };
+
     function renderSeasonalBottomPile(theme, variant = "card") {
+      const pal = SEASON_DRIFT_PALETTES[theme];
+      if (!pal) return "";
       const uid = `${theme}_${variant}_${Math.random().toString(36).slice(2, 7)}`;
 
-      if (theme === "christmas") {
-        return `
-          <svg viewBox="0 0 600 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="snowGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-                <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.92"/>
-              </linearGradient>
-              <linearGradient id="snowBack_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.82"/>
-                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.65"/>
-              </linearGradient>
-            </defs>
-            <!-- Soft rounded background snowbanks -->
-            <path d="M0,44 L0,16 Q38,2 82,16 Q132,32 185,15 Q240,0 298,17 Q358,34 415,15 Q472,-2 530,14 Q568,25 600,8 L600,44 Z" fill="url(#snowBack_${uid})"/>
-            <!-- Thick, soft, pillowy foreground snowdrifts piled higher on corners & rolling smoothly -->
-            <path d="M0,44 L0,9 Q28,1 62,15 Q102,31 148,20 Q196,9 246,22 Q298,35 352,20 Q406,6 460,21 Q512,35 556,14 Q580,2 600,5 L600,44 Z" fill="url(#snowGrad_${uid})"/>
-            <!-- Plump rounded snow puffs along the corners & crest -->
-            <path d="M0,9 Q28,1 62,15 Q102,31 148,20 Q196,9 246,22 Q298,35 352,20 Q406,6 460,21 Q512,35 556,14 Q580,2 600,5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
-          </svg>
-        `;
-      }
-
-      if (theme === "spring") {
-        return `
-          <svg viewBox="0 0 600 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="mossGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#34d399" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#065f46" stop-opacity="0.95"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,28 L0,11 Q42,3 95,15 Q155,26 225,15 Q295,5 365,16 Q435,26 505,14 Q555,5 600,8 L600,28 Z" fill="url(#mossGrad_${uid})"/>
-            <!-- Scattered pink & white cherry blossom petals -->
-            <ellipse cx="28" cy="16" rx="6" ry="3.2" transform="rotate(-15 28 16)" fill="#fbcfe8"/>
-            <ellipse cx="64" cy="19" rx="5.5" ry="3" transform="rotate(18 64 19)" fill="#f9a8d4"/>
-            <ellipse cx="148" cy="20" rx="5" ry="2.8" transform="rotate(-10 148 20)" fill="#ffffff" opacity="0.9"/>
-            <ellipse cx="295" cy="20" rx="5.5" ry="3" transform="rotate(12 295 20)" fill="#fbcfe8"/>
-            <ellipse cx="470" cy="18" rx="6" ry="3.2" transform="rotate(-18 470 18)" fill="#f9a8d4"/>
-            <ellipse cx="545" cy="15" rx="6.5" ry="3.5" transform="rotate(14 545 15)" fill="#fbcfe8"/>
-            <ellipse cx="578" cy="17" rx="5.5" ry="3" transform="rotate(-12 578 17)" fill="#ffffff" opacity="0.9"/>
-          </svg>
-        `;
-      }
-
-      if (theme === "summer") {
-        return `
-          <svg viewBox="0 0 600 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sandGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92"/>
-                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
-              </linearGradient>
-            </defs>
-            <!-- Smooth rounded coastal sand dune -->
-            <path d="M0,28 L0,12 Q55,4 125,16 Q195,26 275,16 Q355,6 435,17 Q515,26 600,9 L600,28 Z" fill="url(#sandGrad_${uid})"/>
-          </svg>
-        `;
-      }
-
-      if (theme === "autumn") {
-        return `
-          <svg viewBox="0 0 600 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="leafBed_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d97706" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#78350f" stop-opacity="0.96"/>
-              </linearGradient>
-            </defs>
-            <!-- Leaf litter & acorn mound -->
-            <path d="M0,28 L0,10 Q45,3 105,16 Q170,27 245,16 Q320,6 395,17 Q470,27 540,13 Q572,6 600,8 L600,28 Z" fill="url(#leafBed_${uid})"/>
-            <ellipse cx="24" cy="16" rx="9" ry="4" transform="rotate(-14 24 16)" fill="#f59e0b"/>
-            <ellipse cx="52" cy="19" rx="8" ry="3.5" transform="rotate(12 52 19)" fill="#b45309"/>
-            <ellipse cx="185" cy="21" rx="7" ry="3" transform="rotate(-8 185 21)" fill="#ea580c"/>
-            <ellipse cx="410" cy="20" rx="7.5" ry="3.2" transform="rotate(10 410 20)" fill="#d97706"/>
-            <ellipse cx="545" cy="17" rx="9" ry="4" transform="rotate(-12 545 17)" fill="#f59e0b"/>
-            <ellipse cx="576" cy="16" rx="8" ry="3.8" transform="rotate(16 576 16)" fill="#c2410c"/>
-            <!-- Small acorns -->
-            <ellipse cx="74" cy="20" rx="4.5" ry="3.2" fill="#fbbf24" stroke="#451a03" stroke-width="0.9"/>
-            <ellipse cx="522" cy="19" rx="4.5" ry="3.2" fill="#fbbf24" stroke="#451a03" stroke-width="0.9"/>
-          </svg>
-        `;
-      }
-
-      if (theme === "halloween") {
-        return `
-          <svg viewBox="0 0 600 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="spookyMist_${uid}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#f97316" stop-opacity="0.85"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,24 L0,11 Q75,2 155,15 Q245,26 340,15 Q435,4 525,14 Q565,18 600,9 L600,24 Z" fill="url(#spookyMist_${uid})"/>
-          </svg>
-        `;
-      }
-
-      // Bonfire Night glowing ember bed
       return `
-        <svg viewBox="0 0 600 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 600 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="emberBed_${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.65"/>
-              <stop offset="50%" stop-color="#f97316" stop-opacity="0.88"/>
-              <stop offset="100%" stop-color="#9a3412" stop-opacity="0.96"/>
+            <linearGradient id="driftGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${pal.frontTop}" stop-opacity="${pal.frontTopOp}"/>
+              <stop offset="50%" stop-color="${pal.frontMid}" stop-opacity="${pal.frontMidOp}"/>
+              <stop offset="100%" stop-color="${pal.frontBot}" stop-opacity="${pal.frontBotOp}"/>
+            </linearGradient>
+            <linearGradient id="driftBack_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${pal.backTop}" stop-opacity="${pal.backTopOp}"/>
+              <stop offset="100%" stop-color="${pal.backBot}" stop-opacity="${pal.backBotOp}"/>
             </linearGradient>
           </defs>
-          <path d="M0,24 L0,12 Q70,4 150,16 Q245,26 345,16 Q445,6 535,14 Q570,17 600,10 L600,24 Z" fill="url(#emberBed_${uid})"/>
+          <path d="M0,44 L0,16 Q38,2 82,16 Q132,32 185,15 Q240,0 298,17 Q358,34 415,15 Q472,-2 530,14 Q568,25 600,8 L600,44 Z" fill="url(#driftBack_${uid})"/>
+          <path d="M0,44 L0,9 Q28,1 62,15 Q102,31 148,20 Q196,9 246,22 Q298,35 352,20 Q406,6 460,21 Q512,35 556,14 Q580,2 600,5 L600,44 Z" fill="url(#driftGrad_${uid})"/>
+          <path d="M0,9 Q28,1 62,15 Q102,31 148,20 Q196,9 246,22 Q298,35 352,20 Q406,6 460,21 Q512,35 556,14 Q580,2 600,5" fill="none" stroke="${pal.rimStroke}" stroke-width="2" stroke-linecap="round" opacity="${pal.rimOp}"/>
         </svg>
       `;
     }
 
     function renderSeasonalTopRim(theme) {
-      if (theme === "christmas") {
-        return `
-          <svg viewBox="0 0 600 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,0 L600,0 L600,7 Q560,14 510,6 Q455,-1 395,7 Q335,14 275,6 Q215,-1 155,7 Q95,14 45,6 Q20,2 0,8 Z" fill="#f8fafc" opacity="0.88"/>
-          </svg>
-        `;
-      }
-      return "";
+      const pal = SEASON_DRIFT_PALETTES[theme];
+      if (!pal) return "";
+      return `
+        <svg viewBox="0 0 600 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,0 L600,0 L600,7 Q560,14 510,6 Q455,-1 395,7 Q335,14 275,6 Q215,-1 155,7 Q95,14 45,6 Q20,2 0,8 Z" fill="${pal.frontTop}" opacity="0.88"/>
+        </svg>
+      `;
     }
 
     const INITIAL_MODELS = [
@@ -1080,10 +1036,10 @@
         }
 
         headerEdgeStrip.innerHTML = renderSeasonalBottomPile(resolved, "header");
-        headerEdgeStrip.className = `seasonal-edge-strip ${resolved === "christmas" ? "h-4.5" : "h-3"}`;
+        headerEdgeStrip.className = `seasonal-edge-strip ${resolved === "christmas" ? "h-4.5" : "h-3.5"}`;
 
         searchDeckBottomPile.innerHTML = renderSeasonalBottomPile(resolved, "search");
-        searchDeckBottomPile.className = `seasonal-edge-strip ${resolved === "christmas" ? "h-7" : "h-4"}`;
+        searchDeckBottomPile.className = `seasonal-edge-strip ${resolved === "christmas" ? "h-7" : "h-5"}`;
 
         const topFrostHtml = renderSeasonalTopRim(resolved);
         if (topFrostHtml) {
@@ -1693,7 +1649,7 @@
       const resolvedTheme = getResolvedTheme();
       const cardBottomPileHtml = seasonalEnabled ? renderSeasonalBottomPile(resolvedTheme, "card") : "";
       const cardTopFrostHtml = seasonalEnabled ? renderSeasonalTopRim(resolvedTheme) : "";
-      const cardPileHeight = resolvedTheme === "christmas" ? "h-6" : "h-3.5";
+      const cardPileHeight = resolvedTheme === "christmas" ? "h-6" : "h-4";
       const cardBottomPad = seasonalEnabled ? (resolvedTheme === "christmas" ? "pb-8" : "pb-6") : "pb-4";
 
       gridEl.innerHTML = filtered.map(model => {
@@ -1702,8 +1658,8 @@
         const wheelBadgeGroup = hasSteel
           ? `
               <div class="flex items-center -space-x-2 shrink-0">
-                <img src="${wheelAssets.alloySrc}" alt="${wheelAssets.alloyAlt}" class="w-8 h-8 object-cover rounded-full wheel-glow ring-1 ring-slate-900" />
-                <img src="${wheelAssets.steelSrc}" alt="${wheelAssets.steelAlt}" class="w-8 h-8 object-cover rounded-full wheel-glow ring-1 ring-slate-900" />
+                <img src="${wheelAssets.alloySrc}" alt="${wheelAssets.alloyAlt}" class="w-8 h-8 object-cover rounded-full wheel-glow ring-1 ring-slate-900" onerror="this.style.display='none'" />
+                <img src="${wheelAssets.steelSrc}" alt="${wheelAssets.steelAlt}" class="w-8 h-8 object-cover rounded-full wheel-glow ring-1 ring-slate-900" onerror="this.style.display='none'" />
               </div>
             `
           : renderCompactWheelIcon();
