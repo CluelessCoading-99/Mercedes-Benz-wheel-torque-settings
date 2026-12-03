@@ -482,7 +482,6 @@
             <span id="verifiedBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-petronas/15 text-petronas border border-petronas/30">
               R.H Verified
             </span>
-            <span id="headerSeasonalTag" class="hidden items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase border"></span>
           </div>
           <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Passenger Vehicle Fastener Reference</p>
         </div>
@@ -511,52 +510,47 @@
 
         <!-- Seasonal Themes Master Toggle + Picker -->
         <div class="relative inline-flex items-center rounded-xl bg-slate-800/90 border border-slate-600/50 p-0.5">
-          <button id="seasonalToggleBtn" type="button" title="Toggle UK Seasonal Themes On or Off" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-slate-700/70 transition">
+          <button id="seasonalToggleBtn" type="button" title="Toggle Themes On or Off" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-slate-700/70 transition">
             <span id="seasonalStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-            <span id="seasonalToggleLabel">Seasonal: OFF</span>
+            <span id="seasonalToggleLabel">Themes: OFF</span>
           </button>
-          <button id="seasonalPickerBtn" type="button" title="Choose UK Seasonal Theme" aria-label="Choose UK Seasonal Theme" class="px-1.5 py-1 rounded-lg text-slate-300 hover:text-petronas hover:bg-slate-700/70 border-l border-slate-700 transition">
+          <button id="seasonalPickerBtn" type="button" title="Choose Theme" aria-label="Choose Theme" class="px-1.5 py-1 rounded-lg text-slate-300 hover:text-petronas hover:bg-slate-700/70 border-l border-slate-700 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </button>
 
           <!-- Seasonal Dropdown -->
-          <div id="seasonalDropdown" class="hidden absolute right-0 top-full mt-2 w-64 max-h-[80vh] overflow-y-auto bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
-            <div class="px-3.5 py-1.5 flex items-center justify-between border-b border-slate-800 mb-1">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">UK Seasonal Theme</span>
-              <span id="activeSeasonBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-petronas/15 text-petronas">OEM</span>
-            </div>
+          <div id="seasonalDropdown" class="hidden absolute right-0 top-full mt-2 w-56 max-h-[80vh] overflow-y-auto bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
             <button data-season="auto" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Auto (UK Calendar)</span>
-              <span class="text-[10px] font-mono text-slate-400" id="autoDetectedHint">Now: Winter</span>
+              <span>Auto</span>
             </button>
             <div class="border-t border-slate-800 my-1"></div>
             <button data-season="christmas" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Christmas &amp; Winter</span>
+              <span>Christmas</span>
               <span class="w-2.5 h-2.5 rounded-full bg-sky-300 ring-2 ring-white/60"></span>
             </button>
             <button data-season="halloween" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Halloween (UK)</span>
+              <span>Halloween</span>
               <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
             </button>
             <button data-season="bonfire" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Bonfire Night (Nov 5)</span>
+              <span>Bonfire Night</span>
               <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
             </button>
             <button data-season="spring" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Spring / Blossom</span>
+              <span>Spring</span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-pink-300/60"></span>
             </button>
             <button data-season="summer" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>British Summer</span>
+              <span>Summer</span>
               <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 ring-2 ring-amber-300/60"></span>
             </button>
             <button data-season="autumn" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Autumn (Oak Leaves)</span>
+              <span>Autumn</span>
               <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
             </button>
             <div class="border-t border-slate-800 my-1"></div>
             <button data-season="off" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-400 hover:bg-slate-800 flex items-center justify-between">
-              <span>Off (Default Petronas OEM)</span>
+              <span>Off</span>
               <span class="w-2.5 h-2.5 rounded-full bg-[#00d2be]"></span>
             </button>
           </div>
@@ -1150,24 +1144,6 @@
       autumn: "Autumn"
     };
 
-    const SEASON_BADGES = {
-      christmas: "❄ FESTIVE WINTER",
-      halloween: "🎃 SPOOKY SEASON",
-      bonfire: "🔥 GUY FAWKES (NOV 5)",
-      spring: "🌸 SPRINGTIME",
-      summer: "☀️ BRITISH SUMMER",
-      autumn: "🍂 AUTUMN OAK"
-    };
-
-    const SEASON_BADGE_CLASSES = {
-      christmas: "bg-sky-900/50 border-sky-300/60 text-sky-100",
-      halloween: "bg-orange-600/35 border-orange-500/50 text-orange-200",
-      bonfire: "bg-amber-600/35 border-amber-500/50 text-amber-200",
-      spring: "bg-emerald-600/35 border-pink-300/60 text-emerald-100",
-      summer: "bg-amber-700/40 border-yellow-400/60 text-yellow-200",
-      autumn: "bg-amber-800/45 border-amber-500/60 text-amber-200"
-    };
-
     function detectUKSeason(date = new Date()) {
       const m = date.getMonth() + 1;
       const d = date.getDate();
@@ -1246,25 +1222,16 @@
       const resolved = getResolvedTheme();
       document.documentElement.setAttribute("data-theme", resolved);
 
-      const autoSeason = detectUKSeason();
-      document.getElementById("autoDetectedHint").textContent = `Now: ${SEASON_LABELS[autoSeason]}`;
-
       const toggleLabel = document.getElementById("seasonalToggleLabel");
       const statusDot = document.getElementById("seasonalStatusDot");
-      const badge = document.getElementById("activeSeasonBadge");
-      const headerSeasonalTag = document.getElementById("headerSeasonalTag");
       const searchOrnament = document.getElementById("searchDeckOrnament");
       const headerEdgeStrip = document.getElementById("headerEdgeStrip");
       const searchDeckBottomPile = document.getElementById("searchDeckBottomPile");
       const searchDeckTopFrost = document.getElementById("searchDeckTopFrost");
 
       if (seasonalEnabled) {
-        toggleLabel.textContent = `Seasonal: ${SEASON_LABELS[resolved]}`;
+        toggleLabel.textContent = `Theme: ${SEASON_LABELS[resolved]}`;
         statusDot.className = "w-2 h-2 rounded-full bg-petronas animate-pulse";
-        badge.textContent = SEASON_LABELS[resolved].toUpperCase();
-
-        headerSeasonalTag.textContent = SEASON_BADGES[resolved];
-        headerSeasonalTag.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase border ${SEASON_BADGE_CLASSES[resolved]}`;
 
         const ornamentHtml = SEASON_ORNAMENTS[resolved] || "";
         if (ornamentHtml) {
@@ -1288,10 +1255,8 @@
           searchDeckTopFrost.classList.add("hidden");
         }
       } else {
-        toggleLabel.textContent = "Seasonal: OFF";
+        toggleLabel.textContent = "Themes: OFF";
         statusDot.className = "w-2 h-2 rounded-full bg-slate-500";
-        badge.textContent = "OEM";
-        headerSeasonalTag.className = "hidden";
         searchOrnament.classList.add("hidden");
         headerEdgeStrip.classList.add("hidden");
         searchDeckBottomPile.classList.add("hidden");
@@ -1993,7 +1958,7 @@
         seasonalEnabled = !seasonalEnabled;
         localStorage.setItem(SEASONAL_ENABLED_KEY, String(seasonalEnabled));
         applySeasonalTheme();
-        showToast(seasonalEnabled ? `Seasonal theme active: ${SEASON_LABELS[getResolvedTheme()]}` : "Seasonal themes off (OEM Petronas)");
+        showToast(seasonalEnabled ? `Theme: ${SEASON_LABELS[getResolvedTheme()]}` : "Themes: OFF");
       });
 
       document.getElementById("seasonalPickerBtn").addEventListener("click", (e) => {
