@@ -20,7 +20,7 @@ const IMAGE_ASSETS = {
 };
 
 // =========================================================================
-// BRAND EMBLEMS & WHEEL ARTWORK CONFIGURATION
+// BRAND EMBLEMS, GHOST WATERMARKS & WHEEL ARTWORK CONFIGURATION
 // =========================================================================
 const MB_HEADER_EMBLEM = `
   <img src="${IMAGE_ASSETS.logos.mb}" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
@@ -35,29 +35,49 @@ const SMART_HEADER_EMBLEM = `
   <span style="display:none" class="font-mono text-xs font-extrabold text-petronas tracking-tight">smart</span>
 `;
 
-function renderCornerBrandBadge(size = "sm") {
-  const isSmart = activeBrand === "smart";
-  const boxCls = size === "lg"
-    ? "w-7 h-7 rounded-full bg-slate-950 border border-petronas/70 flex items-center justify-center shadow-md"
-    : "w-5 h-5 rounded-full bg-slate-950 border border-petronas/70 flex items-center justify-center shadow-sm";
-
-  if (isSmart) {
+function renderGhostBrandWatermark(variant = "card") {
+  if (activeBrand === "smart") {
+    if (variant === "spotlight") {
+      return `
+        <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center opacity-[0.06] select-none z-0" aria-hidden="true">
+          <span class="font-mono text-7xl sm:text-8xl font-black tracking-tighter text-white">smart</span>
+        </div>
+      `;
+    }
     return `
-      <span class="pointer-events-none absolute -bottom-1 -right-1 ${boxCls}" aria-hidden="true">
-        <img src="${IMAGE_ASSETS.logos.smart}" alt="" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
-        <span style="display:none" class="font-mono text-[8px] font-black text-petronas leading-none">s</span>
-      </span>
+      <div class="pointer-events-none absolute -right-1 -bottom-2 opacity-[0.06] select-none z-0" aria-hidden="true">
+        <span class="font-mono text-4xl font-black tracking-tighter text-white">smart</span>
+      </div>
+    `;
+  }
+
+  const starSvg = `
+    <svg viewBox="0 0 64 64" class="w-full h-full text-slate-200" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="28" />
+      <circle cx="32" cy="32" r="25.5" stroke-width="0.8" opacity="0.6" />
+      <path d="M32 4.5 L35.2 28.5 L55.8 45.8 L32 34.8 L8.2 45.8 L28.8 28.5 Z" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round" />
+    </svg>
+  `;
+
+  if (variant === "spotlight") {
+    return `
+      <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl z-0" aria-hidden="true">
+        <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-44 h-44 sm:w-52 sm:h-52 opacity-[0.07]">
+          ${starSvg}
+        </div>
+        <div class="absolute -right-6 top-1/2 -translate-y-1/2 w-44 h-44 sm:w-52 sm:h-52 opacity-[0.07]">
+          ${starSvg}
+        </div>
+      </div>
     `;
   }
 
   return `
-    <span class="pointer-events-none absolute -bottom-1 -right-1 ${boxCls}" aria-hidden="true">
-      <img src="${IMAGE_ASSETS.logos.mb}" alt="" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
-      <svg style="display:none" viewBox="0 0 64 64" class="w-3.5 h-3.5 text-petronas" fill="none" stroke="currentColor" stroke-width="3">
-        <circle cx="32" cy="32" r="27" />
-        <path d="M32 7 L32 32 L53.6 44.5 M32 32 L10.4 44.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </span>
+    <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl z-0" aria-hidden="true">
+      <div class="absolute -right-4 -bottom-4 w-24 h-24 opacity-[0.07]">
+        ${starSvg}
+      </div>
+    </div>
   `;
 }
 
@@ -80,7 +100,6 @@ function getWheelAssets() {
 
 function renderSpotlightWheelArtwork(hasSteel) {
   const w = getWheelAssets();
-  const badge = renderCornerBrandBadge("lg");
 
   if (hasSteel) {
     return `
@@ -92,7 +111,6 @@ function renderSpotlightWheelArtwork(hasSteel) {
             class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
             onerror="this.style.display='none'"
           />
-          ${badge}
         </div>
         <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0">
           <img
@@ -101,7 +119,6 @@ function renderSpotlightWheelArtwork(hasSteel) {
             class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
             onerror="this.style.display='none'"
           />
-          ${badge}
         </div>
       </div>
     `;
@@ -116,7 +133,6 @@ function renderSpotlightWheelArtwork(hasSteel) {
           class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
           onerror="this.style.display='none'"
         />
-        ${badge}
       </div>
     </div>
   `;
@@ -124,11 +140,10 @@ function renderSpotlightWheelArtwork(hasSteel) {
 
 function renderCardWheelBadge(model, wheelAssets) {
   const hasSteel = Array.isArray(model.variants) && model.variants.some(v => v.steel && v.steel.trim() !== "");
-  const badge = renderCornerBrandBadge("sm");
 
   if (hasSteel) {
     return `
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="relative z-10 flex items-center gap-1.5 shrink-0">
         <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0">
           <img
             src="${wheelAssets.steelSrc}"
@@ -136,7 +151,6 @@ function renderCardWheelBadge(model, wheelAssets) {
             class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
             onerror="this.style.display='none'"
           />
-          ${badge}
         </div>
         <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0">
           <img
@@ -145,21 +159,19 @@ function renderCardWheelBadge(model, wheelAssets) {
             class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
             onerror="this.style.display='none'"
           />
-          ${badge}
         </div>
       </div>
     `;
   }
 
   return `
-    <div class="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0">
+    <div class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 shrink-0">
       <img
         src="${wheelAssets.alloySrc}"
         alt="${wheelAssets.alloyAlt}"
         class="w-full h-full object-contain rounded-full border border-petronas/40 bg-slate-900/80"
         onerror="this.style.display='none'"
       />
-      ${badge}
     </div>
   `;
 }
@@ -481,7 +493,7 @@ const BRAND_CONFIG = {
     titleHtml: `MERCEDES-BENZ <span class="text-petronas">WHEEL TORQUE</span>`,
     subtitle: "Passenger Vehicle Fastener Reference",
     badgeText: "WIS FASTENER REFERENCE • R.H VERIFIED",
-    footerStamp: "WIS WHEEL TORQUE TABLE v6.4",
+    footerStamp: "WIS WHEEL TORQUE TABLE v6.6",
     storageKey: "mb_wheel_torque_dualwheel_v7",
     recentKey: "mb_wheel_torque_recent_v1",
     searchPlaceholder: "Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)",
@@ -499,7 +511,7 @@ const BRAND_CONFIG = {
     titleHtml: `SMART <span class="text-petronas">WHEEL TORQUE</span>`,
     subtitle: "smart Passenger & Electric Reference (UK)",
     badgeText: "Just for you Dom 👍",
-    footerStamp: "SMART WHEEL TORQUE TABLE v6.4",
+    footerStamp: "SMART WHEEL TORQUE TABLE v6.6",
     storageKey: "smart_wheel_torque_v4",
     recentKey: "smart_wheel_torque_recent_v1",
     searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)... (Press /)",
@@ -1201,22 +1213,23 @@ function renderSpotlight(model) {
   spotlightEl.classList.remove("hidden");
   spotlightEl.innerHTML = `
     <div id="spotlightCard" class="seasonal-surface carbon-spotlight border-2 border-petronas/70 ring-1 ring-petronas/25 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
+      ${renderGhostBrandWatermark("spotlight")}
       ${topFrostHtml ? `<div class="seasonal-top-frost h-3.5">${topFrostHtml}</div>` : ""}
       ${ornamentHtml ? `<div class="seasonal-ornament pointer-events-none absolute -top-4 -left-3 w-12 h-12 z-20">${ornamentHtml}</div>` : ""}
       ${bottomPileHtml ? `<div class="seasonal-edge-strip ${spotlightPileHeight}">${bottomPileHtml}</div>` : ""}
 
-      <div id="printHeaderStamp" class="hidden items-center justify-between px-5 py-2 border-b border-gray-400 text-xs font-mono">
+      <div id="printHeaderStamp" class="relative z-10 hidden items-center justify-between px-5 py-2 border-b border-gray-400 text-xs font-mono">
         <span>${brandUpper} WHEEL TORQUE REFERENCE</span>
         <span>Printed: ${new Date().toLocaleDateString("en-GB")}</span>
       </div>
 
-      <div class="px-5 py-2.5 bg-slate-900/75 border-b border-slate-700/70 rounded-t-2xl flex items-center justify-center">
+      <div class="relative z-10 px-5 py-2.5 bg-slate-900/75 border-b border-slate-700/70 rounded-t-2xl flex items-center justify-center">
         <span class="px-3 py-0.5 rounded-full bg-petronas/15 border border-petronas/45 text-petronas font-mono text-[11px] font-bold uppercase tracking-wider">
           ACTIVE SPEC SHEET — CURRENT MODEL: ${escapeHtml(model.code)} (${escapeHtml(model.name.split(" ")[0])})
         </span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-6 ${spotlightBottomPad} items-center">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-6 ${spotlightBottomPad} items-center">
         <div class="lg:col-span-4 flex items-center justify-center">
           ${renderSpotlightWheelArtwork(hasAnySteel)}
         </div>
@@ -1299,10 +1312,11 @@ function renderApp() {
 
     return `
       <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="seasonal-surface carbon-panel group cursor-pointer hover:border-petronas/75 border ${isSelected ? 'border-petronas ring-1 ring-petronas/40' : 'border-steelBorder'} rounded-2xl p-4 ${cardBottomPad} flex items-center justify-between gap-3 transition-all duration-200 shadow-lg">
+        ${renderGhostBrandWatermark("card")}
         ${cardTopFrostHtml ? `<div class="seasonal-top-frost h-2.5">${cardTopFrostHtml}</div>` : ""}
         ${cardBottomPileHtml ? `<div class="seasonal-edge-strip ${cardPileHeight}">${cardBottomPileHtml}</div>` : ""}
 
-        <div class="min-w-0 space-y-2">
+        <div class="relative z-10 min-w-0 space-y-2">
           <div>
             <h3 class="font-extrabold text-white text-base group-hover:text-petronas transition truncate">Chassis ${escapeHtml(model.code)}</h3>
             <p class="text-xs text-slate-300 truncate">${escapeHtml(model.name)} (${escapeHtml(model.years)})</p>
