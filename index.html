@@ -1,17 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark" data-theme="petronas">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wheel Torque Specification Lookup</title>
-  <!-- Tailwind CSS -->
+  <title>Mercedes-Benz Wheel Torque Specification Lookup</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -19,139 +15,117 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            obsidian: 'var(--bg-base)',
-            slateDark: 'var(--bg-dark)',
-            slateCard: 'var(--bg-card)',
-            steelBorder: 'var(--border-steel)',
-            petronas: 'var(--accent)',
-            petronasDim: 'var(--accent-dim)',
-            racingRed: '#ef4444',
-            silverChrome: 'var(--chrome)',
+            obsidian: '#0b0e12',
+            carbon: '#131820',
+            carbonLight: '#1b222d',
+            steelBorder: '#2b3648',
+            petronas: '#00d2be',
+            petronasDark: '#009e90',
+            racingRed: '#ef4444'
           }
         }
       }
     };
   </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-petronas selection:text-obsidian">
+<body class="bg-obsidian text-slate-100 min-h-screen antialiased selection:bg-petronas selection:text-obsidian">
+  <canvas id="seasonalCanvas" aria-hidden="true"></canvas>
 
-  <!-- Background Seasonal Particle Canvas -->
-  <canvas id="seasonalCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-95" aria-hidden="true"></canvas>
+  <header class="amg-silver-header seasonal-surface sticky top-0 z-30 border-b border-slate-400/30 backdrop-blur-md transition-all duration-300">
+    <div id="headerEdgeStrip" class="seasonal-edge-strip h-4 hidden"></div>
 
-  <!-- Header -->
-  <header class="brushed-metal relative z-40 backdrop-blur-md min-h-[68px]">
-    <div id="headerEdgeStrip" class="seasonal-edge-strip h-3.5 hidden"></div>
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="carbon-emblem-badge relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-slate-400/50 flex items-center justify-center shadow-inner shrink-0 p-1 wheel-glow">
-          <div id="brandHeaderEmblem" class="w-full h-full flex items-center justify-center"></div>
-        </div>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <h1 id="headerTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-white uppercase truncate drop-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brandHeaderEmblem" class="w-12 h-12 rounded-full bg-slate-900/90 border border-slate-300/35 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-1"></div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 id="headerTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
               Mercedes-Benz <span class="text-petronas">Wheel Torque</span>
             </h1>
-            <span id="verifiedBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-black/55 text-slate-200 border border-petronas/40 backdrop-blur-sm">
+            <span id="verifiedBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-900/75 text-slate-200 border border-slate-400/30">
               <span class="w-1.5 h-1.5 rounded-full bg-petronas"></span>
               <span>WIS Fastener Reference • R.H Verified</span>
             </span>
           </div>
-          <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-300 font-medium truncate">Passenger Vehicle Fastener Reference</p>
+          <p id="headerSubtitle" class="text-xs text-slate-300/90">Passenger Vehicle Fastener Reference</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <!-- Brand Switcher -->
-        <div class="inline-flex rounded-xl bg-obsidian/95 p-0.5 border border-slate-600/70 shadow-inner" role="group" aria-label="Vehicle brand view">
-          <button id="brandMbBtn" type="button" class="px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian">
-            Mercedes-Benz
-          </button>
-          <button id="brandSmartBtn" type="button" class="px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">
-            smart
-          </button>
+      <div class="flex items-center gap-2 flex-wrap no-print">
+        <div class="inline-flex rounded-full bg-slate-950/85 p-1 border border-slate-400/25" role="group" aria-label="Vehicle Manufacturer">
+          <button id="brandMbBtn" class="px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm">Mercedes-Benz</button>
+          <button id="brandSmartBtn" class="px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">smart</button>
         </div>
 
-        <!-- Unit Switcher -->
-        <div class="inline-flex rounded-xl bg-obsidian/95 p-0.5 border border-slate-600/70 shadow-inner" role="group" aria-label="Torque unit toggle">
-          <button id="unitNmBtn" type="button" class="px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian">
-            Nm
-          </button>
-          <button id="unitLbftBtn" type="button" class="px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">
-            lb-ft
-          </button>
+        <div class="inline-flex rounded-full bg-slate-950/85 p-1 border border-slate-400/25" role="group" aria-label="Torque Unit">
+          <button id="unitNmBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm">Nm</button>
+          <button id="unitLbftBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">lb-ft</button>
         </div>
 
-        <!-- Theme Master Toggle + Picker -->
-        <div class="relative inline-flex items-center rounded-xl bg-obsidian/95 border border-slate-600/70 p-0.5 shadow-inner">
-          <button id="seasonalToggleBtn" type="button" title="Toggle Themes On or Off" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold text-slate-200 hover:bg-slate-800/80 transition">
+        <div class="relative inline-flex items-center rounded-full bg-slate-950/85 border border-slate-400/25">
+          <button id="seasonalToggleBtn" title="Toggle UK Seasonal Theme" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-l-full font-mono text-[11px] sm:text-xs font-bold text-slate-200 hover:text-petronas transition">
             <span id="seasonalStatusDot" class="w-2 h-2 rounded-full bg-petronas"></span>
             <span id="seasonalToggleLabel">PETRONAS F1</span>
           </button>
-          <button id="seasonalPickerBtn" type="button" title="Choose Theme" aria-label="Choose Theme" class="px-1.5 py-1 rounded-lg text-slate-300 hover:text-petronas hover:bg-slate-800/80 border-l border-slate-700 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          <button id="seasonalPickerBtn" title="Choose Season or Theme" aria-label="Choose Season or Theme" class="px-2 py-1.5 border-l border-slate-700/80 text-slate-400 hover:text-white rounded-r-full transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
           </button>
 
-          <!-- Theme Dropdown -->
-          <div id="seasonalDropdown" class="hidden absolute right-0 top-full mt-2 w-56 max-h-[80vh] overflow-y-auto bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
-            <button data-season="off" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+          <div id="seasonalDropdown" class="hidden absolute right-0 top-full mt-2 w-52 rounded-xl bg-carbon border border-steelBorder shadow-2xl py-1.5 z-50 text-xs">
+            <div class="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">Theme & UK Seasons</div>
+            <button data-season="off" class="season-opt w-full text-left px-3 py-2 text-slate-200 hover:bg-slate-800/80 flex items-center justify-between">
               <span>Petronas Carbon F1</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#00d2be] ring-2 ring-red-500/70"></span>
+              <span class="text-[10px] font-mono text-petronas">W11</span>
             </button>
-            <div class="border-t border-slate-800 my-1"></div>
-            <button data-season="auto" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Seasonal: Auto (UK)</span>
+            <button data-season="auto" class="season-opt w-full text-left px-3 py-2 text-slate-200 hover:bg-slate-800/80 flex items-center justify-between">
+              <span>Auto (UK Calendar)</span>
+              <span class="text-[10px] font-mono text-petronas">AUTO</span>
             </button>
-            <button data-season="christmas" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Christmas</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-sky-300 ring-2 ring-white/60"></span>
-            </button>
-            <button data-season="halloween" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Halloween</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-            </button>
-            <button data-season="bonfire" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Bonfire Night</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
-            </button>
-            <button data-season="spring" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Spring</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-pink-300/60"></span>
-            </button>
-            <button data-season="summer" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Summer</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 ring-2 ring-amber-300/60"></span>
-            </button>
-            <button data-season="autumn" class="season-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
-              <span>Autumn</span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-            </button>
+            <div class="my-1 border-t border-slate-800/80"></div>
+            <button data-season="spring" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Spring (Mar–May)</button>
+            <button data-season="summer" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Summer (Jun–Aug)</button>
+            <button data-season="autumn" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Autumn (Sep–Nov)</button>
+            <button data-season="halloween" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Halloween (Late Oct)</button>
+            <button data-season="bonfire" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Bonfire Night (Early Nov)</button>
+            <button data-season="christmas" class="season-opt w-full text-left px-3 py-1.5 text-slate-300 hover:bg-slate-800/80">Christmas (Dec–Jan 2)</button>
           </div>
         </div>
 
-        <!-- Settings Cog Menu -->
+        <button id="focusSearchBtn" title="Focus Search (/)" aria-label="Focus Search" class="hidden md:inline-flex p-2 rounded-full bg-slate-950/85 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-400/25 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </button>
+
         <div class="relative">
-          <button id="settingsCogBtn" type="button" title="Database Backup &amp; Reset" aria-label="Database Backup and Reset" class="p-2 rounded-xl bg-obsidian/95 hover:bg-slate-800 text-slate-200 border border-slate-600/70 transition active:scale-95 flex items-center justify-center">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <button id="settingsCogBtn" title="Backup & Reset Options" aria-label="Backup and Reset Options" class="p-2 rounded-full bg-slate-950/85 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-400/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
           </button>
 
-          <!-- Settings Dropdown -->
-          <div id="settingsDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-slateDark border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
-            <button id="menuExportBtn" type="button" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-2">
-              <svg class="w-4 h-4 text-petronas" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Export Combined JSON</span>
+          <div id="settingsDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-carbon border border-steelBorder shadow-2xl py-1.5 z-50 text-xs">
+            <div class="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/80">Database Tools</div>
+            <button id="menuExportBtn" class="w-full text-left px-3 py-2 text-slate-200 hover:bg-slate-800/80 flex items-center gap-2">
+              <span class="text-petronas font-mono">↓</span>
+              <span>Export Combined Backup (JSON)</span>
             </button>
-            <label class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer">
-              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              <span>Import JSON Backup</span>
-              <input type="file" id="importFileJson" accept=".json" class="hidden" />
+            <label for="importFileJson" class="w-full text-left px-3 py-2 text-slate-200 hover:bg-slate-800/80 flex items-center gap-2 cursor-pointer">
+              <span class="text-sky-400 font-mono">↑</span>
+              <span>Import Backup (JSON)</span>
             </label>
-            <div class="border-t border-slate-800 my-1"></div>
-            <button id="menuResetBtn" type="button" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-red-400 hover:bg-red-500/10 flex items-center gap-2">
-              <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              <span>Reset Current Brand</span>
+            <input type="file" id="importFileJson" accept=".json" class="hidden" />
+            <div class="my-1 border-t border-slate-800/80"></div>
+            <button id="menuResetBtn" class="w-full text-left px-3 py-2 text-red-400 hover:bg-red-500/10 flex items-center gap-2">
+              <span class="font-mono">↺</span>
+              <span>Reset Current Brand Defaults</span>
             </button>
           </div>
         </div>
@@ -159,102 +133,65 @@
     </div>
   </header>
 
-  <!-- Main -->
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-carbonLight border border-petronas/50 text-sm text-white shadow-2xl no-print">
+    <span class="w-2 h-2 rounded-full bg-petronas"></span>
+    <span id="toastMessage">Updated</span>
+  </div>
 
-    <!-- Search Deck -->
-    <section id="searchDeck" class="seasonal-surface carbon-panel border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-2xl transition-all duration-300">
-      <div id="searchDeckTopFrost" class="seasonal-top-frost h-3.5 hidden"></div>
-      <div id="searchDeckOrnament" class="seasonal-ornament hidden pointer-events-none absolute -top-4 -right-3 w-12 h-12 drop-shadow-lg z-20"></div>
-      <div id="searchDeckBottomPile" class="seasonal-edge-strip h-5 hidden"></div>
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <section class="seasonal-surface carbon-panel relative border border-steelBorder rounded-2xl p-4 sm:p-5 shadow-xl transition-all duration-300 no-print">
+      <div id="searchDeckTopFrost" class="seasonal-top-frost h-3 hidden"></div>
+      <div id="searchDeckOrnament" class="seasonal-ornament hidden pointer-events-none absolute -top-5 -left-3 w-14 h-14 drop-shadow-lg z-20"></div>
+      <div id="searchDeckBottomPile" class="seasonal-edge-strip h-7 hidden"></div>
 
-      <div class="relative flex-1">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <svg class="w-5 h-5 text-petronas" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-          </svg>
-        </div>
-        <input
-          id="searchInput"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          autofocus
-          placeholder="Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)"
-          class="w-full pl-12 pr-28 py-3.5 sm:py-4 rounded-xl bg-obsidian/95 border-2 border-slate-700/90 focus:border-petronas focus:ring-2 focus:ring-petronas/25 text-white placeholder-slate-400 font-mono text-sm sm:text-base outline-none transition"
-        />
-        <span id="shortcutHint" class="hidden sm:inline-flex items-center px-2 py-1 rounded bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-          [Press /]
-        </span>
-        <button
-          id="clearSearchBtn"
-          type="button"
-          class="hidden absolute inset-y-2 right-2 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-sans font-bold text-xs sm:text-sm tracking-wide uppercase transition flex items-center gap-1.5"
-        >
-          <span>Clear</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+      <div class="relative">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input id="searchInput" type="text" autocomplete="off" placeholder="Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)" class="w-full pl-11 pr-20 py-3 rounded-xl bg-obsidian/95 border border-steelBorder focus:border-petronas focus:ring-2 focus:ring-petronas/25 outline-none text-sm sm:text-base text-white placeholder-slate-500 transition" />
+        <span id="shortcutHint" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[10px] font-mono text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">[Press /]</span>
+        <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white">CLEAR</button>
       </div>
 
-      <!-- Categories -->
-      <div class="mt-4 flex items-center justify-between gap-3 flex-wrap">
-        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="categoryFilters" class="mt-3.5 flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-        <div class="text-xs font-mono text-slate-400">
-          Showing <span id="resultCount" class="text-petronas font-bold tabular-nums">0</span> series in database
+      <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-slate-400 font-mono mr-1">Quick Jump:</span>
+          <div id="quickChips" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+        <div class="text-slate-400 font-mono">
+          Showing <span id="resultCount" class="text-slate-100 font-bold">0</span> series in database
         </div>
       </div>
 
-      <!-- Recent Lookups Bar -->
-      <div id="recentLookupsRow" class="hidden mt-3 pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-petronas shrink-0">Recent:</span>
-          <div id="recentChips" class="flex items-center gap-1.5"></div>
+      <div id="recentLookupsRow" class="hidden mt-2.5 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-petronas/80 font-mono mr-1">RECENT:</span>
+          <div id="recentChips" class="flex items-center gap-1.5 flex-wrap"></div>
         </div>
-        <button id="clearRecentBtn" type="button" class="text-[11px] font-mono text-slate-500 hover:text-slate-300 shrink-0">Clear</button>
-      </div>
-
-      <!-- Quick Chips -->
-      <div class="mt-3 pt-3 border-t border-slate-800/90 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Quick Jump:</span>
-        <div id="quickChips" class="flex items-center gap-1.5"></div>
+        <button id="clearRecentBtn" class="text-[11px] font-mono text-slate-400 hover:text-red-400 transition">Clear recent</button>
       </div>
     </section>
 
-    <!-- Spotlight Panel -->
     <section id="spotlightSection" class="hidden"></section>
 
-    <!-- Models Grid -->
-    <section id="modelsGridSection" aria-label="Chassis Torque Specifications">
-      <div id="modelsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+    <section id="modelsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 no-print"></section>
 
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden carbon-panel border border-steelBorder rounded-2xl p-10 text-center max-w-lg mx-auto my-8">
-        <h3 class="text-lg font-bold text-white mb-1">No Matching Chassis Found</h3>
-        <p class="text-sm text-slate-400 mb-5">No series matched "<span id="emptyQueryText" class="font-mono text-petronas"></span>".</p>
-        <button id="emptyResetBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-600 transition">
-          Reset Search
-        </button>
-      </div>
+    <section id="emptyState" class="hidden seasonal-surface carbon-panel border border-steelBorder rounded-2xl p-10 text-center space-y-3 no-print">
+      <div class="w-12 h-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-petronas font-mono text-lg font-bold">?</div>
+      <h3 class="text-lg font-bold text-white">No matching chassis or model found</h3>
+      <p class="text-sm text-slate-400 max-w-md mx-auto">No entry matched "<span id="emptyQueryText" class="text-petronas font-mono"></span>". Try another chassis number, model name, or switch brands.</p>
+      <button id="emptyResetBtn" class="px-4 py-2 rounded-xl bg-petronas text-obsidian font-semibold text-sm hover:bg-petronasDark transition">Reset Search & Filters</button>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-slate-800/90 bg-obsidian/95 py-4 px-4 sm:px-6 mt-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Verify wheel bolt cleanliness &amp; calibrated torque wrench before final tightening.</span>
-      <span id="themeFooterCredit" class="font-mono text-[11px] text-slate-500 uppercase tracking-wider">MERCEDES-AMG PETRONAS CARBON EDITION</span>
-      <span id="footerStamp" class="font-mono text-slate-400">WIS WHEEL TORQUE TABLE</span>
-    </div>
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-slate-800/80 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+    <div class="font-mono text-[11px] text-slate-400">Verify wheel bolt cleanliness &amp; calibrated torque wrench before final tightening.</div>
+    <div id="themeFooterCredit" class="font-mono text-[11px] tracking-wider text-slate-300 uppercase">MERCEDES-AMG PETRONAS FORMULA ONE TEAM THEME</div>
+    <div class="font-mono text-[11px] text-slate-400" id="footerStamp">WIS WHEEL TORQUE TABLE</div>
   </footer>
-
-  <!-- Toast -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-petronas/50 text-white text-sm font-medium shadow-2xl">
-    <span class="w-2.5 h-2.5 rounded-full bg-petronas"></span>
-    <span id="toastMessage">Saved</span>
-  </div>
 
   <script src="app.js"></script>
 </body>
 </html>
-
