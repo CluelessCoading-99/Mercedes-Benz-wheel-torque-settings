@@ -23,7 +23,7 @@ const IMAGE_ASSETS = {
 // BRAND EMBLEMS & WHEEL ARTWORK CONFIGURATION
 // =========================================================================
 const MB_HEADER_EMBLEM = `
-  <img src="${IMAGE_ASSETS.logos.mb}" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+  <img src="${IMAGE_ASSETS.logos.mb}" alt="Mercedes-Benz Star" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
   <svg style="display:none" viewBox="0 0 64 64" class="w-8 h-8 text-slate-100 drop-shadow" fill="none" stroke="currentColor" stroke-width="2.6">
     <circle cx="32" cy="32" r="27" />
     <path d="M32 7 L32 32 L53.6 44.5 M32 32 L10.4 44.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -31,7 +31,7 @@ const MB_HEADER_EMBLEM = `
 `;
 
 const SMART_HEADER_EMBLEM = `
-  <img src="${IMAGE_ASSETS.logos.smart}" alt="smart Logo" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+  <img src="${IMAGE_ASSETS.logos.smart}" alt="smart Logo" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
   <span style="display:none" class="font-mono text-xs font-extrabold text-petronas tracking-tight">smart</span>
 `;
 
@@ -52,39 +52,50 @@ function getWheelAssets() {
   };
 }
 
-function renderWheelFallbackSvg(type = "alloy") {
-  const strokeCol = type === "steel" ? "#7dd3fc" : "#00d2be";
+function renderSpotlightWheelArtwork(hasSteel) {
+  const w = getWheelAssets();
+  const accentRing = activeBrand === "smart" ? "ring-sky-400/50" : "ring-lime-400/70";
+  const steelRing = activeBrand === "smart" ? "ring-petronas/50" : "ring-petronas/65";
+
+  if (hasSteel) {
+    return `
+      <div class="relative flex items-center justify-center py-2 px-1 min-h-[155px]">
+        <img
+          src="${w.steelSrc}"
+          alt="${w.steelAlt}"
+          class="w-32 h-32 sm:w-36 sm:h-36 object-contain rounded-full wheel-glow ring-2 ${steelRing} bg-slate-950/80 translate-x-7 -translate-y-1 opacity-95"
+          onerror="this.style.display='none'"
+        />
+        <img
+          src="${w.alloySrc}"
+          alt="${w.alloyAlt}"
+          class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full wheel-glow ring-2 ${accentRing} bg-slate-950/90 -translate-x-5 translate-y-1"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    `;
+  }
+
   return `
-    <svg viewBox="0 0 64 64" class="w-20 h-20 mx-auto wheel-glow" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="32" cy="32" r="27" stroke="#475569" stroke-width="4" fill="#0f172a"/>
-      <circle cx="32" cy="32" r="20" stroke="${strokeCol}" stroke-width="2" stroke-dasharray="6 4"/>
-      <circle cx="32" cy="32" r="7" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-      <line x1="32" y1="6" x2="32" y2="24" stroke="#94a3b8" stroke-width="2.5"/>
-      <line x1="32" y1="40" x2="32" y2="58" stroke="#94a3b8" stroke-width="2.5"/>
-      <line x1="6" y1="32" x2="24" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
-      <line x1="40" y1="32" x2="58" y2="32" stroke="#94a3b8" stroke-width="2.5"/>
-    </svg>
+    <div class="relative flex items-center justify-center py-2 px-1 min-h-[155px]">
+      <img
+        src="${w.alloySrc}"
+        alt="${w.alloyAlt}"
+        class="w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full wheel-glow ring-2 ${accentRing} bg-slate-950/90"
+        onerror="this.style.display='none'"
+      />
+    </div>
   `;
 }
 
-function renderAlloyWheelHero() {
-  const w = getWheelAssets();
+function renderCardWheelBadge(src, alt) {
   return `
-    <img src="${w.alloySrc}" alt="${w.alloyAlt}" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full mx-auto wheel-glow border-2 border-petronas/50 bg-slate-950" onerror="this.outerHTML=renderWheelFallbackSvg('alloy')" />
-  `;
-}
-
-function renderSteelWheelHero() {
-  const w = getWheelAssets();
-  return `
-    <img src="${w.steelSrc}" alt="${w.steelAlt}" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full mx-auto wheel-glow border-2 border-sky-400/40 bg-slate-950" onerror="this.outerHTML=renderWheelFallbackSvg('steel')" />
-  `;
-}
-
-function renderCompactWheelIcon() {
-  const w = getWheelAssets();
-  return `
-    <img src="${w.alloySrc}" alt="${w.alloyAlt}" class="w-10 h-10 object-cover rounded-full wheel-glow shrink-0 border border-slate-600/80 bg-slate-950" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-full bg-slate-800 border border-petronas/40 flex items-center justify-center font-mono text-[10px] text-petronas font-bold shrink-0\\'>WHL</span>'" />
+    <img
+      src="${src}"
+      alt="${alt}"
+      class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-full wheel-glow shrink-0 bg-slate-950/80 border border-slate-600/50"
+      onerror="this.style.display='none'"
+    />
   `;
 }
 
@@ -321,7 +332,7 @@ const INITIAL_MODELS = [
   { code: "172", years: "2011–2020", name: "SLK / SLC Roadster (R172)", category: "amg", aliases: ["R172", "SLC", "SLC43"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
   { code: "174", years: "2025–Present", name: "CLA-Class Electric (C174 / X174)", category: "eq", aliases: ["C174", "X174", "CLA", "EQ"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }, { condition: "Aluminum Hub Cover to Alloy Wheel", alloy: "27 Nm", steel: "" }] },
   { code: "176", years: "2012–2018", name: "A-Class (W176)", category: "passenger", aliases: ["W176", "A200", "A45"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
-  { code: "177", years: "2018–Present", name: "A-Class (W177 / V177)", category: "passenger", aliases: ["W177", "A35", "A45"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 130 Nm", steel: "" }] },
+  { code: "177", years: "2018–Present", name: "A-Class / AMG A35 / A45 (W177 / V177)", category: "passenger", aliases: ["W177", "A35", "A45"], variants: [{ condition: "Alloy / Steel Wheel", alloy: "75 then 150 Nm", steel: "150 Nm" }, { condition: "Hub Cover / Trim Cap", alloy: "27 Nm", steel: "" }] },
   { code: "178", years: "2025–Present", name: "CLA-Class Hybrid (C178 / X178)", category: "passenger", aliases: ["C178", "X178", "CLA", "Hybrid"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }] },
   { code: "190", years: "2014–2023", name: "Mercedes-AMG GT (C190)", category: "amg", aliases: ["C190", "R190", "AMG GT", "GTR"], variants: [{ condition: "Standard Bolt", alloy: "110 Nm", steel: "" }, { condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
   { code: "192", years: "2023–Present", name: "Mercedes-AMG GT Coupe (C192)", category: "amg", aliases: ["C192", "GT55", "GT63"], variants: [{ condition: "Alloy Wheel", alloy: "90 then 180 Nm", steel: "" }] },
@@ -402,10 +413,10 @@ const INITIAL_SMART_MODELS = [
 const BRAND_CONFIG = {
   mb: {
     label: "Mercedes-Benz",
-    titleHtml: `Mercedes-Benz <span class="text-petronas">Wheel Torque</span>`,
+    titleHtml: `MERCEDES-BENZ <span class="text-petronas">WHEEL TORQUE</span>`,
     subtitle: "Passenger Vehicle Fastener Reference",
-    badgeText: "WIS Fastener Reference • R.H Verified",
-    footerStamp: "WIS WHEEL TORQUE TABLE",
+    badgeText: "WIS FASTENER REFERENCE • R.H VERIFIED",
+    footerStamp: "WIS WHEEL TORQUE TABLE v6.4",
     storageKey: "mb_wheel_torque_dualwheel_v7",
     recentKey: "mb_wheel_torque_recent_v1",
     searchPlaceholder: "Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)",
@@ -420,10 +431,10 @@ const BRAND_CONFIG = {
   },
   smart: {
     label: "smart",
-    titleHtml: `smart <span class="text-petronas">Wheel Torque</span>`,
+    titleHtml: `SMART <span class="text-petronas">WHEEL TORQUE</span>`,
     subtitle: "smart Passenger & Electric Reference (UK)",
     badgeText: "Just for you Dom 👍",
-    footerStamp: "SMART WHEEL TORQUE TABLE",
+    footerStamp: "SMART WHEEL TORQUE TABLE v6.4",
     storageKey: "smart_wheel_torque_v4",
     recentKey: "smart_wheel_torque_recent_v1",
     searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)... (Press /)",
@@ -520,8 +531,8 @@ function applyBrandUI() {
 
   const mbBtn = document.getElementById("brandMbBtn");
   const smartBtn = document.getElementById("brandSmartBtn");
-  const activeCls = "px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm";
-  const idleCls = "px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white";
+  const activeCls = "px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm";
+  const idleCls = "px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white";
   mbBtn.className = activeBrand === "mb" ? activeCls : idleCls;
   smartBtn.className = activeBrand === "smart" ? activeCls : idleCls;
 
@@ -548,8 +559,8 @@ function renderCategoryPills() {
   container.innerHTML = cfg.categories.map(cat => {
     const isActive = cat.id === activeCategory;
     const cls = isActive
-      ? "cat-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition whitespace-nowrap bg-petronas/20 text-petronas border-petronas shadow-md shadow-petronas/15"
-      : "cat-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition whitespace-nowrap bg-obsidian/90 text-slate-300 border-steelBorder hover:border-slate-500";
+      ? "cat-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap bg-petronas/15 text-petronas border-petronas/70 shadow-sm"
+      : "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition whitespace-nowrap bg-slate-900/75 text-slate-300 border-slate-600/50 hover:border-slate-400";
     return `<button data-cat="${escapeHtml(cat.id)}" class="${cls}">${escapeHtml(cat.label)}</button>`;
   }).join("");
 
@@ -604,7 +615,7 @@ function applySeasonalTheme() {
   } else {
     toggleLabel.textContent = "PETRONAS F1";
     statusDot.className = "w-2 h-2 rounded-full bg-petronas";
-    footerCredit.textContent = "MERCEDES-AMG PETRONAS CARBON EDITION";
+    footerCredit.textContent = "MERCEDES-AMG PETRONAS FORMULA ONE TEAM THEME";
     searchOrnament.classList.add("hidden");
     headerEdgeStrip.classList.add("hidden");
     searchDeckBottomPile.classList.add("hidden");
@@ -910,8 +921,8 @@ function setTorqueUnit(unit) {
   localStorage.setItem(UNIT_STORAGE_KEY, unit);
   const nmBtn = document.getElementById("unitNmBtn");
   const lbBtn = document.getElementById("unitLbftBtn");
-  const activeCls = "px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm";
-  const idleCls = "px-2.5 py-1 rounded-lg font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white";
+  const activeCls = "px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm";
+  const idleCls = "px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white";
   nmBtn.className = unit === "nm" ? activeCls : idleCls;
   lbBtn.className = unit === "lbft" ? activeCls : idleCls;
   renderApp();
@@ -1040,23 +1051,25 @@ function formatTorqueBadge(torqueStr, type = "alloy", isHero = false) {
     if (isHero) {
       return `
         <div class="inline-flex flex-wrap items-center gap-2 tabular-nums">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-sm font-bold">1st: ${s1} ${unitLabel}</span>
-          <span class="text-petronas font-bold">→</span>
-          <span class="px-3 py-1 rounded-lg bg-petronas/20 border border-petronas/55 text-petronas font-mono text-base font-extrabold">Final: ${s2} ${unitLabel}</span>
+          <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold">${s1} ${unitLabel}</span>
+          <span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold">${s2} ${unitLabel}</span>
+          <span class="text-xs font-mono text-slate-300">1st: ${s1} ${unitLabel} → Final: ${s2} ${unitLabel}</span>
         </div>
       `;
     }
     return `
-      <div class="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums">
-        <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">1st: ${s1}</span>
-        <span class="text-slate-500">→</span>
-        <span class="px-2 py-0.5 rounded bg-petronas/15 text-petronas border border-petronas/45 font-bold">${s2} ${unitLabel}</span>
-      </div>
+      <span class="px-2 py-0.5 rounded bg-petronas/15 border border-petronas/40 text-petronas font-mono text-xs font-semibold tabular-nums">
+        Alloy: ${s1} then ${s2} ${unitLabel}
+      </span>
     `;
   }
 
   const displayVal = formatTorqueText(clean);
-  return `<span class="px-2.5 py-1 rounded-lg border bg-petronas/15 border-petronas/45 text-petronas font-mono text-sm font-bold tabular-nums">${escapeHtml(displayVal)}</span>`;
+  if (isHero) {
+    return `<span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold tabular-nums">${escapeHtml(displayVal)}</span>`;
+  }
+  const prefix = type === "steel" ? "Steel: " : "Alloy: ";
+  return `<span class="px-2 py-0.5 rounded bg-petronas/15 border border-petronas/40 text-petronas font-mono text-xs font-semibold tabular-nums">${prefix}${escapeHtml(displayVal)}</span>`;
 }
 
 function escapeHtml(str) {
@@ -1093,87 +1106,85 @@ function renderSpotlight(model) {
 
   recordRecentLookup(model.code);
   const hasAnySteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
+  const primaryVariant = model.variants[0] || { condition: "Wheel bolt", alloy: "", steel: "" };
+  const hubCoverVariant = model.variants.find(v => /hub\s*cover|trim\s*cap/i.test(v.condition));
+  const twoStageMatch = (primaryVariant.alloy || "").trim().match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+  const unitLabel = torqueUnit === "lbft" ? "lb-ft" : "Nm";
+
+  const stage1Html = twoStageMatch
+    ? `<span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold tabular-nums">${torqueUnit === "lbft" ? nmToLbft(twoStageMatch[1]) : twoStageMatch[1]} ${unitLabel}</span>`
+    : formatTorqueBadge(primaryVariant.alloy, "alloy", true);
+
+  const stage2Html = twoStageMatch
+    ? formatTorqueBadge(primaryVariant.alloy, "alloy", true)
+    : `<span class="text-slate-300 font-mono text-xs">${escapeHtml(formatTorqueText(primaryVariant.steel || primaryVariant.alloy))}</span>`;
+
+  const hubCoverHtml = hubCoverVariant
+    ? `<span class="font-mono text-xs text-slate-200">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
+    : `<span class="font-mono text-xs text-slate-400">Standard OEM cap / bolt spec</span>`;
+
   const resolvedTheme = getResolvedTheme();
   const ornamentHtml = seasonalEnabled && SEASON_ORNAMENTS[resolvedTheme] ? SEASON_ORNAMENTS[resolvedTheme] : "";
   const bottomPileHtml = seasonalEnabled ? renderSeasonalBottomPile(resolvedTheme, "spotlight") : "";
   const topFrostHtml = seasonalEnabled ? renderSeasonalTopRim(resolvedTheme) : "";
   const spotlightPileHeight = resolvedTheme === "christmas" ? "h-8" : "h-5";
-  const spotlightBottomPad = seasonalEnabled ? (resolvedTheme === "christmas" ? "pb-11" : "pb-8") : "pb-6";
-  const brandLabel = BRAND_CONFIG[activeBrand].label.toUpperCase();
+  const spotlightBottomPad = seasonalEnabled ? (resolvedTheme === "christmas" ? "pb-11" : "pb-8") : "pb-5";
+  const brandUpper = BRAND_CONFIG[activeBrand].label.toUpperCase();
 
   spotlightEl.classList.remove("hidden");
   spotlightEl.innerHTML = `
-    <div id="spotlightCard" class="seasonal-surface carbon-spotlight border-2 border-slate-300/45 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
+    <div id="spotlightCard" class="seasonal-surface carbon-spotlight border border-slate-400/35 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
       ${topFrostHtml ? `<div class="seasonal-top-frost h-3.5">${topFrostHtml}</div>` : ""}
       ${ornamentHtml ? `<div class="seasonal-ornament pointer-events-none absolute -top-4 -left-3 w-12 h-12 drop-shadow-lg z-20">${ornamentHtml}</div>` : ""}
       ${bottomPileHtml ? `<div class="seasonal-edge-strip ${spotlightPileHeight}">${bottomPileHtml}</div>` : ""}
 
       <div id="printHeaderStamp" class="hidden items-center justify-between px-5 py-2 border-b border-gray-400 text-xs font-mono">
-        <span>${brandLabel} WHEEL TORQUE REFERENCE</span>
+        <span>${brandUpper} WHEEL TORQUE REFERENCE</span>
         <span>Printed: ${new Date().toLocaleDateString("en-GB")}</span>
       </div>
 
-      <div class="px-5 py-2.5 bg-gradient-to-r from-petronas/15 via-slate-900/70 to-red-500/10 border-b border-slate-700/80 rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 pl-1">
-          <span class="px-2.5 py-0.5 rounded bg-petronas text-obsidian font-mono text-xs font-extrabold uppercase tracking-wide">Active Spec Sheet</span>
-          <span class="text-xs font-mono text-slate-200">${brandLabel} <strong class="text-petronas">${escapeHtml(model.code)}</strong></span>
-        </div>
-        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400">Chassis ${escapeHtml(model.code)} • ${escapeHtml(model.years)}</span>
+      <div class="px-5 py-2.5 bg-slate-900/75 border-b border-slate-700/70 rounded-t-2xl flex items-center justify-center">
+        <span class="px-3 py-0.5 rounded-full bg-petronas/15 border border-petronas/45 text-petronas font-mono text-[11px] font-bold uppercase tracking-wider">
+          ACTIVE SPEC SHEET — CURRENT MODEL: ${escapeHtml(model.code)} (${escapeHtml(model.name.split(" ")[0])})
+        </span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 ${spotlightBottomPad} items-center">
-        <div class="lg:col-span-4 bg-obsidian/90 border border-slate-700/80 rounded-xl p-5 text-center shadow-inner">
-          <div class="flex items-center justify-center gap-5">
-            <div>
-              ${renderAlloyWheelHero()}
-              <span class="block text-[10px] font-mono text-petronas mt-2 font-bold tracking-wider">ALLOY</span>
-            </div>
-            ${hasAnySteel ? `
-              <div class="h-20 w-px bg-slate-800"></div>
-              <div>
-                ${renderSteelWheelHero()}
-                <span class="block text-[10px] font-mono text-sky-300 mt-2 font-bold tracking-wider">STEEL</span>
-              </div>
-            ` : ""}
-          </div>
-          <div class="mt-3 pt-2.5 border-t border-slate-800/90 font-mono text-[11px] text-slate-300 font-bold tracking-wider">${brandLabel} WHEEL SPEC</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-6 ${spotlightBottomPad} items-center">
+        <div class="lg:col-span-4 flex items-center justify-center">
+          ${renderSpotlightWheelArtwork(hasAnySteel)}
         </div>
 
-        <div class="lg:col-span-8 space-y-3.5">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Chassis ${escapeHtml(model.code)} — ${escapeHtml(model.name)}</h2>
-            <span class="text-xs font-mono text-petronas font-semibold">${escapeHtml(model.years)}</span>
-          </div>
-          <div class="bg-obsidian/95 border border-slate-700/80 rounded-xl overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <tr class="border-b border-slate-800 text-slate-400 font-mono text-xs bg-slate-900/90">
-                <th class="p-3">Fastener / Variant</th>
-                <th class="p-3 text-petronas">Alloy Torque</th>
-                ${hasAnySteel ? `<th class="p-3 text-sky-300">Steel Torque</th>` : ""}
-              </tr>
-              ${model.variants.map(v => `
-                <tr class="border-b border-slate-800/60">
-                  <td class="p-3 font-semibold text-white">${escapeHtml(v.condition)}</td>
-                  <td class="p-3">${formatTorqueBadge(v.alloy, "alloy", true)}</td>
-                  ${hasAnySteel ? `<td class="p-3">${v.steel ? formatTorqueBadge(v.steel, "steel", true) : `<span class="text-slate-600 font-mono text-xs">—</span>`}</td>` : ""}
-                </tr>
-              `).join("")}
-            </table>
+        <div class="lg:col-span-8 space-y-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Chassis ${escapeHtml(model.code)} — ${escapeHtml(model.name)} (${escapeHtml(model.years)})
+          </h2>
+
+          <div class="rounded-xl border border-slate-700/80 bg-slate-950/60 divide-y divide-slate-800/90 text-xs sm:text-sm">
+            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Stage 1 (Initial Torque)</span>
+              <div class="col-span-7 sm:col-span-8">${stage1Html}</div>
+            </div>
+            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Stage 2 (Final Torque)</span>
+              <div class="col-span-7 sm:col-span-8">${stage2Html}</div>
+            </div>
+            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Hub Cover / Trim Cap</span>
+              <div class="col-span-7 sm:col-span-8">${hubCoverHtml}</div>
+            </div>
+            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Notes</span>
+              <span class="col-span-7 sm:col-span-8 text-slate-200 text-xs">Tighten crosswise in star sequence. Clean threads only. Do not oil.</span>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p class="text-[11px] font-mono text-slate-400">
-              Tighten wheel bolts/nuts evenly in a crosswise/star sequence. Clean threads only.
-            </p>
-            <div class="flex items-center gap-2 no-print">
-              <button onclick="printActiveSpec()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/95 hover:bg-slate-700 text-slate-100 border border-slate-600/80 text-xs font-mono font-semibold transition">
-                <svg class="w-3.5 h-3.5 text-petronas" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
-                <span>Print Spec Sheet</span>
-              </button>
-              <button onclick="closeSpotlight()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-500/15 text-slate-300 hover:text-red-300 border border-slate-700 hover:border-red-500/40 text-xs font-mono font-semibold transition">
-                <span>Close Spec</span>
-              </button>
-            </div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1 no-print">
+            <button onclick="printActiveSpec()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600/80 text-xs font-semibold transition">
+              <span>Print Spec Sheet</span>
+            </button>
+            <button onclick="closeSpotlight()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-red-500/15 text-slate-300 hover:text-red-300 border border-slate-700 hover:border-red-500/40 text-xs font-semibold transition">
+              <span>Close Spec</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1212,47 +1223,31 @@ function renderApp() {
   const cardBottomPad = seasonalEnabled ? (resolvedTheme === "christmas" ? "pb-8" : "pb-6") : "pb-4";
 
   gridEl.innerHTML = filtered.map(model => {
-    const hasSteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
-
-    const wheelBadgeGroup = hasSteel
-      ? `
-          <div class="flex items-center -space-x-2 shrink-0">
-            <img src="${wheelAssets.alloySrc}" alt="${wheelAssets.alloyAlt}" class="w-9 h-9 object-cover rounded-full wheel-glow ring-1 ring-petronas/50 bg-slate-950" onerror="this.style.display='none'" />
-            <img src="${wheelAssets.steelSrc}" alt="${wheelAssets.steelAlt}" class="w-9 h-9 object-cover rounded-full wheel-glow ring-1 ring-sky-400/50 bg-slate-950" onerror="this.style.display='none'" />
-          </div>
-        `
-      : renderCompactWheelIcon();
+    const isSelected = spotlightModel?.code === model.code;
+    const primary = model.variants[0] || { alloy: "", steel: "" };
+    const alloyBadge = formatTorqueBadge(primary.alloy, "alloy", false);
+    const steelBadge = primary.steel
+      ? `<span class="px-2 py-0.5 rounded bg-slate-800/95 border border-slate-600/70 text-slate-200 font-mono text-xs font-semibold tabular-nums">Steel: ${escapeHtml(formatTorqueText(primary.steel))}</span>`
+      : "";
 
     return `
-      <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="seasonal-surface carbon-panel group cursor-pointer hover:border-petronas/80 border ${spotlightModel?.code === model.code ? 'border-petronas ring-1 ring-petronas/40' : 'border-steelBorder'} rounded-2xl p-4 ${cardBottomPad} flex flex-col justify-between transition-all duration-300 shadow-lg">
+      <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="seasonal-surface carbon-panel group cursor-pointer hover:border-petronas/75 border ${isSelected ? 'border-petronas ring-1 ring-petronas/40' : 'border-steelBorder'} rounded-2xl p-4 ${cardBottomPad} flex items-center justify-between gap-3 transition-all duration-200 shadow-lg">
         ${cardTopFrostHtml ? `<div class="seasonal-top-frost h-2.5">${cardTopFrostHtml}</div>` : ""}
         ${cardBottomPileHtml ? `<div class="seasonal-edge-strip ${cardPileHeight}">${cardBottomPileHtml}</div>` : ""}
 
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-petronas/50 font-mono text-sm sm:text-base font-extrabold text-petronas shrink-0">${escapeHtml(model.code)}</span>
-            <div class="min-w-0">
-              <h3 class="font-bold text-white text-sm group-hover:text-petronas transition truncate">${escapeHtml(model.name)}</h3>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(model.years)}</span>
-                ${hasSteel ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono text-sky-300">ALLOY + STEEL</span>` : ""}
-              </div>
-            </div>
+        <div class="min-w-0 space-y-2">
+          <div>
+            <h3 class="font-extrabold text-white text-base group-hover:text-petronas transition truncate">Chassis ${escapeHtml(model.code)}</h3>
+            <p class="text-xs text-slate-300 truncate">${escapeHtml(model.name)} (${escapeHtml(model.years)})</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${wheelBadgeGroup}
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${alloyBadge}
+            ${steelBadge}
           </div>
         </div>
-        <div class="space-y-1.5">
-          ${model.variants.map(v => `
-            <div class="px-2.5 py-2 rounded-lg bg-obsidian/90 border border-slate-800/90 flex items-center justify-between gap-2 text-xs transition duration-300">
-              <span class="text-slate-300 font-medium truncate">${escapeHtml(v.condition)}</span>
-              <div class="flex items-center gap-2 shrink-0">
-                ${formatTorqueBadge(v.alloy, "alloy", false)}
-                ${v.steel ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-sky-300 font-mono font-bold tabular-nums" title="Steel Wheel">${escapeHtml(formatTorqueText(v.steel))}</span>` : ""}
-              </div>
-            </div>
-          `).join("")}
+
+        <div class="shrink-0">
+          ${renderCardWheelBadge(wheelAssets.alloySrc, wheelAssets.alloyAlt)}
         </div>
       </article>
     `;
@@ -1269,9 +1264,9 @@ function closeSpotlight() { selectedSpotlightCode = null; renderApp(); }
 function populateQuickChips() {
   const chips = BRAND_CONFIG[activeBrand].quickChips;
   document.getElementById("quickChips").innerHTML = chips.map(c => `
-    <button onclick="jumpToCode('${escapeHtml(c)}')" class="px-2.5 py-1 rounded-lg bg-obsidian/95 text-slate-200 hover:text-petronas border border-slate-700/90 hover:border-petronas/50 font-mono text-xs transition inline-flex items-center gap-1.5">
+    <button onclick="jumpToCode('${escapeHtml(c)}')" class="px-2.5 py-1 rounded-md bg-slate-900/90 text-slate-200 hover:text-petronas border border-slate-700/90 hover:border-petronas/50 font-mono text-xs transition inline-flex items-center gap-1.5">
       <span>${escapeHtml(c)}</span>
-      <span class="text-[9px] text-slate-500">WIS</span>
+      <span class="text-[9px] px-1 rounded bg-slate-800 text-slate-400">WIS</span>
     </button>
   `).join("");
 }
@@ -1295,13 +1290,18 @@ window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("brandMbBtn").addEventListener("click", () => switchBrand("mb"));
   document.getElementById("brandSmartBtn").addEventListener("click", () => switchBrand("smart"));
 
+  const focusSearch = () => {
+    const sInput = document.getElementById("searchInput");
+    sInput.focus();
+    sInput.select();
+  };
+  document.getElementById("focusSearchBtn")?.addEventListener("click", focusSearch);
+
   window.addEventListener("keydown", (e) => {
     const activeTag = document.activeElement?.tagName;
     if (e.key === "/" && activeTag !== "INPUT" && activeTag !== "TEXTAREA" && activeTag !== "SELECT") {
       e.preventDefault();
-      const sInput = document.getElementById("searchInput");
-      sInput.focus();
-      sInput.select();
+      focusSearch();
     } else if (e.key === "Escape") {
       document.getElementById("settingsDropdown").classList.add("hidden");
       document.getElementById("seasonalDropdown").classList.add("hidden");
