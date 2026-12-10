@@ -54,8 +54,12 @@ function getWheelAssets() {
 
 function renderSpotlightWheelArtwork(hasSteel) {
   const w = getWheelAssets();
-  const accentRing = activeBrand === "smart" ? "ring-sky-400/50" : "ring-lime-400/70";
-  const steelRing = activeBrand === "smart" ? "ring-petronas/50" : "ring-petronas/65";
+  const alloyHighlight = activeBrand === "smart"
+    ? "ring-2 ring-sky-400/80 shadow-[0_0_22px_rgba(56,189,248,0.35)]"
+    : "ring-2 ring-lime-400/85 shadow-[0_0_22px_rgba(163,230,53,0.32)]";
+  const steelHighlight = activeBrand === "smart"
+    ? "ring-2 ring-petronas/75 shadow-[0_0_20px_rgba(0,210,190,0.28)]"
+    : "ring-2 ring-petronas/80 shadow-[0_0_20px_rgba(0,210,190,0.3)]";
 
   if (hasSteel) {
     return `
@@ -63,13 +67,13 @@ function renderSpotlightWheelArtwork(hasSteel) {
         <img
           src="${w.steelSrc}"
           alt="${w.steelAlt}"
-          class="w-32 h-32 sm:w-36 sm:h-36 object-contain rounded-full wheel-glow ring-2 ${steelRing} bg-slate-950/80 translate-x-7 -translate-y-1 opacity-95"
+          class="w-32 h-32 sm:w-36 sm:h-36 object-contain rounded-full mix-blend-lighten ${steelHighlight} translate-x-7 -translate-y-1 opacity-95"
           onerror="this.style.display='none'"
         />
         <img
           src="${w.alloySrc}"
           alt="${w.alloyAlt}"
-          class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full wheel-glow ring-2 ${accentRing} bg-slate-950/90 -translate-x-5 translate-y-1"
+          class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full mix-blend-lighten ${alloyHighlight} -translate-x-5 translate-y-1"
           onerror="this.style.display='none'"
         />
       </div>
@@ -81,19 +85,39 @@ function renderSpotlightWheelArtwork(hasSteel) {
       <img
         src="${w.alloySrc}"
         alt="${w.alloyAlt}"
-        class="w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full wheel-glow ring-2 ${accentRing} bg-slate-950/90"
+        class="w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-full mix-blend-lighten ${alloyHighlight}"
         onerror="this.style.display='none'"
       />
     </div>
   `;
 }
 
-function renderCardWheelBadge(src, alt) {
+function renderCardWheelBadge(model, wheelAssets) {
+  const hasSteel = Array.isArray(model.variants) && model.variants.some(v => v.steel && v.steel.trim() !== "");
+  if (hasSteel) {
+    return `
+      <div class="relative flex items-center shrink-0">
+        <img
+          src="${wheelAssets.steelSrc}"
+          alt="${wheelAssets.steelAlt}"
+          class="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-full mix-blend-lighten border border-petronas/50 translate-x-3 opacity-90"
+          onerror="this.style.display='none'"
+        />
+        <img
+          src="${wheelAssets.alloySrc}"
+          alt="${wheelAssets.alloyAlt}"
+          class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-full mix-blend-lighten border border-slate-400/60 -translate-x-1"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    `;
+  }
+
   return `
     <img
-      src="${src}"
-      alt="${alt}"
-      class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-full wheel-glow shrink-0 bg-slate-950/80 border border-slate-600/50"
+      src="${wheelAssets.alloySrc}"
+      alt="${wheelAssets.alloyAlt}"
+      class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-full mix-blend-lighten shrink-0 border border-slate-500/50"
       onerror="this.style.display='none'"
     />
   `;
@@ -585,6 +609,12 @@ function applySeasonalTheme() {
   const searchDeckBottomPile = document.getElementById("searchDeckBottomPile");
   const searchDeckTopFrost = document.getElementById("searchDeckTopFrost");
   const footerCredit = document.getElementById("themeFooterCredit");
+
+  const headerEl = document.querySelector("header");
+  if (headerEl) {
+    headerEl.classList.remove("bg-white/95", "text-slate-900", "border-slate-200");
+    headerEl.classList.add("bg-slate-950/90", "border-steelBorder");
+  }
 
   if (seasonalEnabled) {
     toggleLabel.textContent = SEASON_LABELS[resolved].toUpperCase();
@@ -1115,9 +1145,11 @@ function renderSpotlight(model) {
     ? `<span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold tabular-nums">${torqueUnit === "lbft" ? nmToLbft(twoStageMatch[1]) : twoStageMatch[1]} ${unitLabel}</span>`
     : formatTorqueBadge(primaryVariant.alloy, "alloy", true);
 
-  const stage2Html = twoStageMatch
-    ? formatTorqueBadge(primaryVariant.alloy, "alloy", true)
-    : `<span class="text-slate-300 font-mono text-xs">${escapeHtml(formatTorqueText(primaryVariant.steel || primaryVariant.alloy))}</span>`;
+  const stage2Val = twoStageMatch
+    ? `${torqueUnit === "lbft" ? nmToLbft(twoStageMatch[2]) : twoStageMatch[2]} ${unitLabel}`
+    : formatTorqueText(primaryVariant.steel || primaryVariant.alloy);
+
+  const stage2Html = `<span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold tabular-nums">${escapeHtml(stage2Val)}</span>`;
 
   const hubCoverHtml = hubCoverVariant
     ? `<span class="font-mono text-xs text-slate-200">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
@@ -1133,7 +1165,7 @@ function renderSpotlight(model) {
 
   spotlightEl.classList.remove("hidden");
   spotlightEl.innerHTML = `
-    <div id="spotlightCard" class="seasonal-surface carbon-spotlight border border-slate-400/35 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
+    <div id="spotlightCard" class="seasonal-surface carbon-spotlight border-2 border-slate-200/80 ring-1 ring-slate-100/35 rounded-2xl overflow-visible shadow-2xl transition-all duration-300">
       ${topFrostHtml ? `<div class="seasonal-top-frost h-3.5">${topFrostHtml}</div>` : ""}
       ${ornamentHtml ? `<div class="seasonal-ornament pointer-events-none absolute -top-4 -left-3 w-12 h-12 drop-shadow-lg z-20">${ornamentHtml}</div>` : ""}
       ${bottomPileHtml ? `<div class="seasonal-edge-strip ${spotlightPileHeight}">${bottomPileHtml}</div>` : ""}
@@ -1246,9 +1278,7 @@ function renderApp() {
           </div>
         </div>
 
-        <div class="shrink-0">
-          ${renderCardWheelBadge(wheelAssets.alloySrc, wheelAssets.alloyAlt)}
-        </div>
+        ${renderCardWheelBadge(model, wheelAssets)}
       </article>
     `;
   }).join("");
