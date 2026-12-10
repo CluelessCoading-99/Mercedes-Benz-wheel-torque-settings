@@ -1,270 +1,212 @@
-/* =========================================================================
-   MERCEDES-AMG PETRONAS W11 CARBON FIBER + METALLIC STAR THEME
-   ========================================================================= */
 :root {
+  --bg-base: #0b0f14;
+  --bg-grad-a: rgba(0, 210, 190, 0.08);
+  --bg-grad-b: rgba(15, 23, 42, 0.95);
   --accent-primary: #00d2be;
-  --accent-secondary: #ef4444;
-  --accent-glow: rgba(0, 210, 190, 0.32);
-  --surface-tint: rgba(16, 22, 29, 0.92);
-  --surface-border: rgba(148, 163, 184, 0.22);
+  --accent-secondary: #009e8f;
 }
 
-/* Subtle seasonal accent adjustments when enabled */
 html[data-theme="christmas"] {
+  --bg-base: #07131f;
+  --bg-grad-a: rgba(56, 189, 248, 0.14);
+  --bg-grad-b: rgba(15, 41, 66, 0.95);
   --accent-primary: #38bdf8;
-  --accent-secondary: #ef4444;
-  --accent-glow: rgba(56, 189, 248, 0.34);
-  --surface-tint: rgba(16, 24, 38, 0.92);
-  --surface-border: rgba(186, 230, 253, 0.34);
+  --accent-secondary: #22c55e;
 }
+
 html[data-theme="spring"] {
-  --accent-primary: #34d399;
-  --accent-secondary: #f472b6;
-  --accent-glow: rgba(52, 211, 153, 0.32);
-  --surface-tint: rgba(16, 29, 25, 0.92);
-  --surface-border: rgba(110, 231, 183, 0.28);
+  --bg-base: #091712;
+  --bg-grad-a: rgba(244, 114, 182, 0.12);
+  --bg-grad-b: rgba(6, 78, 59, 0.75);
+  --accent-primary: #f472b6;
+  --accent-secondary: #34d399;
 }
+
 html[data-theme="summer"] {
+  --bg-base: #121108;
+  --bg-grad-a: rgba(250, 204, 21, 0.13);
+  --bg-grad-b: rgba(120, 53, 15, 0.55);
   --accent-primary: #facc15;
-  --accent-secondary: #00d2be;
-  --accent-glow: rgba(250, 204, 21, 0.32);
-  --surface-tint: rgba(26, 24, 16, 0.92);
-  --surface-border: rgba(253, 224, 71, 0.28);
+  --accent-secondary: #f59e0b;
 }
+
 html[data-theme="autumn"] {
+  --bg-base: #140d07;
+  --bg-grad-a: rgba(217, 119, 6, 0.15);
+  --bg-grad-b: rgba(120, 53, 15, 0.72);
   --accent-primary: #f59e0b;
-  --accent-secondary: #ea580c;
-  --accent-glow: rgba(245, 158, 11, 0.34);
-  --surface-tint: rgba(27, 20, 14, 0.92);
-  --surface-border: rgba(251, 191, 36, 0.28);
+  --accent-secondary: #d97706;
 }
+
 html[data-theme="halloween"] {
+  --bg-base: #0f0917;
+  --bg-grad-a: rgba(234, 88, 12, 0.14);
+  --bg-grad-b: rgba(59, 7, 100, 0.72);
   --accent-primary: #fb923c;
   --accent-secondary: #a855f7;
-  --accent-glow: rgba(251, 146, 60, 0.34);
-  --surface-tint: rgba(22, 15, 29, 0.93);
-  --surface-border: rgba(192, 132, 252, 0.3);
 }
+
 html[data-theme="bonfire"] {
-  --accent-primary: #f97316;
+  --bg-base: #160a06;
+  --bg-grad-a: rgba(249, 115, 22, 0.18);
+  --bg-grad-b: rgba(124, 45, 18, 0.75);
+  --accent-primary: #fb923c;
   --accent-secondary: #facc15;
-  --accent-glow: rgba(249, 115, 22, 0.38);
-  --surface-tint: rgba(29, 17, 12, 0.93);
-  --surface-border: rgba(251, 146, 60, 0.34);
 }
 
-/* Dark carbon backdrop with subtle Mercedes three-pointed star grid */
 body {
-  background-color: #090d11;
+  background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(0, 210, 190, 0.11), transparent 45%),
-    radial-gradient(circle at 88% 12%, rgba(148, 163, 184, 0.08), transparent 48%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.075' stroke-width='1.35'%3E%3Ccircle cx='56' cy='56' r='16'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M56 40 L56 56 L69.8 64 M56 56 L42.2 64'/%3E%3C/g%3E%3C/svg%3E"),
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.02) 0px,
-      rgba(255, 255, 255, 0.02) 2px,
-      rgba(0, 0, 0, 0.25) 2px,
-      rgba(0, 0, 0, 0.25) 4px
-    );
-  background-size: 100% 100%, 100% 100%, 112px 112px, 8px 8px;
-}
-
-/* Brushed AMG Petronas Silver top header bar */
-.amg-silver-header {
-  background-color: #1c242e;
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(226, 232, 240, 0.18) 0%,
-      rgba(148, 163, 184, 0.09) 48%,
-      rgba(15, 23, 32, 0.92) 100%
-    ),
-    radial-gradient(circle at 85% 50%, rgba(0, 210, 190, 0.12), transparent 45%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 5px
-    );
-  box-shadow:
-    inset 0 1px 0 0 rgba(248, 250, 252, 0.22),
-    0 8px 24px -8px rgba(0, 0, 0, 0.75);
-}
-
-/* Carbon-fiber panel */
-.carbon-panel {
-  background-color: var(--surface-tint);
-  background-image:
-    linear-gradient(160deg, rgba(226, 232, 240, 0.04) 0%, rgba(11, 15, 20, 0.45) 100%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 2px,
-      rgba(0, 0, 0, 0.22) 2px,
-      rgba(0, 0, 0, 0.22) 4px
-    );
-  background-size: 100% 100%, 8px 8px;
-  border-color: var(--surface-border);
-  box-shadow:
-    inset 0 1px 0 0 rgba(241, 245, 249, 0.07),
-    0 12px 26px -12px rgba(0, 0, 0, 0.7);
-}
-
-/* Spotlight spec sheet panel */
-.carbon-spotlight {
-  background-color: #11171f;
-  background-image:
-    linear-gradient(135deg, rgba(203, 213, 225, 0.08) 0%, rgba(13, 18, 25, 0.65) 55%, rgba(0, 210, 190, 0.05) 100%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.02) 0px,
-      rgba(255, 255, 255, 0.02) 2px,
-      rgba(0, 0, 0, 0.24) 2px,
-      rgba(0, 0, 0, 0.24) 4px
-    );
-  background-size: 100% 100%, 8px 8px;
-  box-shadow:
-    inset 0 1px 0 0 rgba(248, 250, 252, 0.14),
-    0 18px 40px -14px rgba(0, 0, 0, 0.82);
-}
-
-.wheel-glow {
-  filter: drop-shadow(0 0 12px var(--accent-glow));
+    radial-gradient(circle at 15% 10%, var(--bg-grad-a), transparent 45%),
+    linear-gradient(180deg, rgba(11, 15, 20, 0.88) 0%, var(--bg-grad-b) 100%);
+  background-attachment: fixed;
 }
 
 #seasonalCanvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 25;
+  z-index: 15;
 }
 
 .seasonal-surface {
   position: relative;
 }
 
+.carbon-spotlight,
+.carbon-panel {
+  background-color: rgba(18, 24, 33, 0.92);
+  background-image: linear-gradient(145deg, rgba(30, 41, 59, 0.45), rgba(11, 15, 20, 0.92));
+}
+
 .seasonal-edge-strip {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: 0;
   pointer-events: none;
   overflow: hidden;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
   z-index: 5;
-  border-bottom-left-radius: inherit;
-  border-bottom-right-radius: inherit;
 }
 
 .seasonal-edge-strip svg {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
 .seasonal-top-frost {
   position: absolute;
   left: 0;
   right: 0;
-  top: -1px;
+  top: 0;
   pointer-events: none;
   overflow: hidden;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
   z-index: 5;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
 }
 
 .seasonal-top-frost svg {
-  display: block;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
+/* Subtle ornament animations (no neon or wheel glow effects) */
 @keyframes hollyRock {
-  0%, 100% { transform: rotate(-3deg) translateY(0px); }
-  50% { transform: rotate(3.5deg) translateY(-1.5px); }
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
 }
 @keyframes berrySparkle {
-  0%, 100% { opacity: 0.45; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.25); }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 @keyframes leafBreeze {
-  0%, 100% { transform: rotate(-2.5deg) translateX(0px); }
-  50% { transform: rotate(3deg) translateX(1.5px); }
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-1.5px); }
 }
 @keyframes sunRaysSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform: rotate(0deg); transform-origin: 32px 32px; }
+  to { transform: rotate(360deg); transform-origin: 32px 32px; }
 }
 @keyframes sunCorePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%, 100% { transform: scale(1); transform-origin: 32px 32px; }
+  50% { transform: scale(1.04); transform-origin: 32px 32px; }
 }
 @keyframes pumpkinRock {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
 }
 @keyframes lanternFlicker {
   0%, 100% { opacity: 0.85; }
   50% { opacity: 1; }
 }
 @keyframes blossomDrift {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(6deg) scale(1.04); }
+  0%, 100% { transform: rotate(0deg); transform-origin: 32px 32px; }
+  50% { transform: rotate(6deg); transform-origin: 32px 32px; }
 }
-@keyframes bonfireOuterFlicker {
-  0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
-  25% { transform: scaleY(1.07) scaleX(0.96) skewX(-2.2deg); }
-  50% { transform: scaleY(0.95) scaleX(1.04) skewX(1.8deg); }
-  75% { transform: scaleY(1.05) scaleX(0.98) skewX(-1.2deg); }
+@keyframes bonfireOuter {
+  0%, 100% { transform: scaleY(1) skewX(0deg); transform-origin: 32px 42px; }
+  50% { transform: scaleY(1.06) skewX(1.5deg); transform-origin: 32px 42px; }
 }
-@keyframes bonfireInnerFlicker {
-  0%, 100% { transform: scaleY(1) translateY(0px); opacity: 0.95; }
-  40% { transform: scaleY(1.1) translateY(-1.5px); opacity: 1; }
-  75% { transform: scaleY(0.93) translateY(0.5px); opacity: 0.88; }
+@keyframes bonfireInner {
+  0%, 100% { transform: scaleY(1); transform-origin: 32px 42px; }
+  50% { transform: scaleY(1.08); transform-origin: 32px 42px; }
 }
-@keyframes bonfireEmberPulse {
-  0%, 100% { opacity: 0.65; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
+@keyframes bonfireEmber {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
 }
 
-.holly-rock { transform-origin: 32px 34px; animation: hollyRock 3.6s ease-in-out infinite; }
-.berry-sparkle { transform-box: fill-box; transform-origin: center; animation: berrySparkle 2.2s ease-in-out infinite; }
-.leaf-breeze { transform-origin: 28px 32px; animation: leafBreeze 4s ease-in-out infinite; }
-.sun-rays-spin { transform-origin: 32px 32px; animation: sunRaysSpin 28s linear infinite; }
-.sun-core-pulse { transform-origin: 32px 32px; animation: sunCorePulse 3.5s ease-in-out infinite; }
-.pumpkin-rock { transform-origin: 32px 36px; animation: pumpkinRock 3.2s ease-in-out infinite; }
-.lantern-flicker { animation: lanternFlicker 1.8s ease-in-out infinite; }
-.blossom-drift { transform-origin: 32px 32px; animation: blossomDrift 4.2s ease-in-out infinite; }
-.bonfire-flame-outer { transform-box: fill-box; transform-origin: bottom center; animation: bonfireOuterFlicker 1.35s ease-in-out infinite; }
-.bonfire-flame-inner { transform-box: fill-box; transform-origin: bottom center; animation: bonfireInnerFlicker 0.95s ease-in-out infinite; }
-.bonfire-ember-glow { transform-box: fill-box; transform-origin: center; animation: bonfireEmberPulse 1.7s ease-in-out infinite; }
+.holly-rock { animation: hollyRock 4s ease-in-out infinite; transform-origin: 32px 34px; }
+.berry-sparkle { animation: berrySparkle 2.4s ease-in-out infinite; }
+.leaf-breeze { animation: leafBreeze 4.2s ease-in-out infinite; transform-origin: 28px 30px; }
+.sun-rays-spin { animation: sunRaysSpin 28s linear infinite; }
+.sun-core-pulse { animation: sunCorePulse 3.6s ease-in-out infinite; }
+.pumpkin-rock { animation: pumpkinRock 3.8s ease-in-out infinite; transform-origin: 32px 36px; }
+.lantern-flicker { animation: lanternFlicker 2.2s ease-in-out infinite; }
+.blossom-drift { animation: blossomDrift 5s ease-in-out infinite; }
+.bonfire-flame-outer { animation: bonfireOuter 1.3s ease-in-out infinite; }
+.bonfire-flame-inner { animation: bonfireInner 0.95s ease-in-out infinite; }
+.bonfire-ember-glow { animation: bonfireEmber 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .holly-rock, .berry-sparkle, .leaf-breeze, .sun-rays-spin,
-  .sun-core-pulse, .pumpkin-rock, .lantern-flicker, .blossom-drift,
-  .bonfire-flame-outer, .bonfire-flame-inner, .bonfire-ember-glow {
+  .holly-rock,
+  .berry-sparkle,
+  .leaf-breeze,
+  .sun-rays-spin,
+  .sun-core-pulse,
+  .pumpkin-rock,
+  .lantern-flicker,
+  .blossom-drift,
+  .bonfire-flame-outer,
+  .bonfire-flame-inner,
+  .bonfire-ember-glow {
     animation: none !important;
   }
 }
 
 @media print {
-  @page { size: A4 portrait; margin: 12mm; }
-  body { background: #ffffff !important; color: #111827 !important; }
-  .no-print, header, #toastBanner, #seasonalCanvas { display: none !important; }
-  main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-  #spotlightSection { display: block !important; }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  #seasonalCanvas,
+  .no-print {
+    display: none !important;
+  }
+  #printHeaderStamp {
+    display: flex !important;
+  }
   #spotlightCard {
     background: #ffffff !important;
     color: #111827 !important;
-    border: 1.5px solid #374151 !important;
+    border: 1px solid #9ca3af !important;
     box-shadow: none !important;
-  }
-  #printHeaderStamp { display: flex !important; color: #374151 !important; }
-  #spotlightCard h2, #spotlightCard td, #spotlightCard th, #spotlightCard span, #spotlightCard p {
-    color: #111827 !important;
   }
 }
