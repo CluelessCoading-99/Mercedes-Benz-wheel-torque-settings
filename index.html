@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6.7" />
+  <link rel="stylesheet" href="styles.css?v=6.8" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -33,53 +33,53 @@
 <body class="min-h-screen text-slate-100 antialiased selection:bg-petronas/30 selection:text-petronas">
   <canvas id="seasonalCanvas" aria-hidden="true"></canvas>
 
-  <header class="seasonal-surface carbon-weave border-b border-steelBorder sticky top-0 z-30 backdrop-blur-md">
+  <header class="petronas-banner sticky top-0 z-30 backdrop-blur-md">
     <div id="headerEdgeStrip" class="seasonal-edge-strip h-3 hidden"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <div id="brandHeaderEmblem" class="w-11 h-11 rounded-xl bg-petronas/10 border border-petronas/40 flex items-center justify-center shrink-0 p-1"></div>
-          <div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h1 id="headerTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="brandHeaderEmblem" class="w-10 h-10 rounded-full bg-slate-950/80 border border-petronas/60 flex items-center justify-center shrink-0 p-1 shadow-md"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
                 MERCEDES-BENZ <span class="text-petronas">WHEEL TORQUE</span>
               </h1>
-              <span id="verifiedBadge" class="px-2.5 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider rounded-full bg-petronas/15 text-petronas border border-petronas/40 inline-flex items-center gap-1.5">
+              <span id="verifiedBadge" class="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded bg-slate-950/80 text-petronas border border-petronas/45 inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-petronas"></span>
                 <span>WIS FASTENER REFERENCE • R.H VERIFIED</span>
               </span>
             </div>
-            <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            <p id="headerSubtitle" class="text-[11px] text-slate-300/90 leading-tight mt-0.5">
               Passenger Vehicle Fastener Reference
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-end">
-          <div class="inline-flex rounded-full bg-slate-900/90 p-1 border border-slate-700/80" role="group" aria-label="Vehicle Brand">
-            <button type="button" id="brandMbBtn" class="px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm">
+        <div class="flex items-center gap-2 flex-wrap justify-start lg:justify-end">
+          <div class="inline-flex rounded-full bg-slate-950/85 p-0.5 border border-slate-700/80" role="group" aria-label="Vehicle Brand">
+            <button type="button" id="brandMbBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-bold transition bg-petronas text-obsidian shadow-sm">
               Mercedes-Benz
             </button>
-            <button type="button" id="brandSmartBtn" class="px-3 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">
+            <button type="button" id="brandSmartBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-bold transition text-slate-300 hover:text-white">
               smart
             </button>
           </div>
 
-          <div class="inline-flex rounded-full bg-slate-900/90 p-1 border border-slate-700/80" role="group" aria-label="Torque Unit">
-            <button type="button" id="unitNmBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition bg-petronas text-obsidian shadow-sm">
+          <div class="inline-flex rounded-full bg-slate-950/85 p-0.5 border border-slate-700/80" role="group" aria-label="Torque Unit">
+            <button type="button" id="unitNmBtn" class="px-2 py-1 rounded-full font-mono text-[11px] font-bold transition bg-petronas text-obsidian shadow-sm">
               Nm
             </button>
-            <button type="button" id="unitLbftBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-xs font-bold transition text-slate-300 hover:text-white">
+            <button type="button" id="unitLbftBtn" class="px-2 py-1 rounded-full font-mono text-[11px] font-bold transition text-slate-300 hover:text-white">
               lb-ft
             </button>
           </div>
 
-          <div class="relative inline-flex items-center rounded-full bg-slate-900/90 border border-slate-700/80">
-            <button type="button" id="seasonalToggleBtn" title="Toggle Petronas Carbon F1 or UK Seasonal Theme" class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-l-full text-xs font-mono font-semibold text-slate-200 hover:text-petronas transition">
+          <div class="relative inline-flex items-center rounded-full bg-slate-950/85 border border-slate-700/80">
+            <button type="button" id="seasonalToggleBtn" title="Toggle Petronas Carbon F1 or UK Seasonal Theme" class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-l-full text-[11px] font-mono font-semibold text-slate-200 hover:text-petronas transition">
               <span id="seasonalStatusDot" class="w-2 h-2 rounded-full bg-petronas"></span>
               <span id="seasonalToggleLabel">PETRONAS F1</span>
             </button>
-            <button type="button" id="seasonalPickerBtn" title="Choose Seasonal Theme" class="pr-2.5 pl-1.5 py-1.5 rounded-r-full text-xs text-slate-400 hover:text-petronas border-l border-slate-700/80 transition">
+            <button type="button" id="seasonalPickerBtn" title="Choose Seasonal Theme" class="pr-2 pl-1 py-1 rounded-r-full text-[11px] text-slate-400 hover:text-petronas border-l border-slate-700/80 transition">
               ▾
             </button>
             <div id="seasonalDropdown" class="hidden absolute right-0 top-full mt-2 w-52 rounded-xl bg-carbon border border-steelBorder shadow-2xl py-1.5 z-50 text-xs">
@@ -103,7 +103,7 @@
           </div>
 
           <div class="relative">
-            <button type="button" id="settingsCogBtn" title="Backup & Database Options" class="p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-700/80 transition">
+            <button type="button" id="settingsCogBtn" title="Backup & Database Options" class="p-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-700/80 transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -208,10 +208,10 @@
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-6 border-t border-steelBorder/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-400">
-    <span id="footerStamp">WIS WHEEL TORQUE TABLE v6.7</span>
+    <span id="footerStamp">WIS WHEEL TORQUE TABLE v6.8</span>
     <span id="themeFooterCredit">MERCEDES-AMG PETRONAS FORMULA ONE TEAM THEME</span>
   </footer>
 
-  <script src="app.js?v=6.7"></script>
+  <script src="app.js?v=6.8"></script>
 </body>
 </html>
