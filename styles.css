@@ -62,6 +62,40 @@ body {
   background-attachment: fixed;
 }
 
+/* Petronas F1 Motorsport Pit-Wall Banner */
+.petronas-banner {
+  position: relative;
+  background-color: #0b1117;
+  background-image:
+    linear-gradient(
+      108deg,
+      rgba(0, 210, 190, 0.34) 0%,
+      rgba(0, 168, 152, 0.22) 24%,
+      rgba(13, 27, 34, 0.92) 38%,
+      rgba(10, 15, 22, 0.98) 62%,
+      rgba(8, 12, 18, 1) 100%
+    );
+  border-top: 2px solid rgba(0, 210, 190, 0.85);
+  border-bottom: 1px solid rgba(0, 210, 190, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.petronas-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 210, 190, 0.28) 34.4%,
+    rgba(0, 210, 190, 0.08) 36%,
+    transparent 36.5%,
+    transparent 100%
+  );
+}
+
 /* Petronas F1 2x2 Twill Carbon Weave */
 .carbon-weave {
   background-color: #10161f;
@@ -155,7 +189,7 @@ html:not([data-theme="petronas"]) .carbon-panel {
   display: block;
 }
 
-/* Subtle ornament animations (no neon or wheel glow effects) */
+/* Subtle ornament animations */
 @keyframes hollyRock {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(3deg); }
