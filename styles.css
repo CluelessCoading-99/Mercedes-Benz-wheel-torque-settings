@@ -545,3 +545,82 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   align-self: stretch;
   padding: 0 10px;
 }
+
+/* ===== v7.4: match render header details ===== */
+:root {
+  --charcoal: linear-gradient(180deg, #343b43 0%, #232930 100%);
+  --tealglass: radial-gradient(ellipse 62% 105% at 50% 50%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 74%),
+                linear-gradient(180deg, #5fdfd0 0%, #1fb3a4 100%);
+}
+
+/* brighter brushed silver, like the render */
+.petronas-banner {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.9' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.002 0.75' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0.62'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,.20) 100%),
+    linear-gradient(100deg, #e3e7eb 0%, #c9cfd5 28%, #a7aeb5 58%, #7e868e 100%);
+}
+.petronas-banner::before {
+  height: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 80%, #fff) 0%, var(--accent-primary) 45%, color-mix(in srgb, var(--accent-primary) 68%, #000) 100%);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+
+/* title panel: thin silver bevel, carbon twill, teal glow along the bottom */
+.banner-metal {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.9' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.002 0.75' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0.62'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(115deg, #fbfcfd 0%, #a9b3be 24%, #f1f4f7 48%, #8a95a1 72%, #e1e6eb 100%);
+}
+.banner-metal::after {
+  inset: 4px 0 6px 0;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, calc(100% - var(--slant) - 6px) 100%, 0 100%);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--accent-primary) 80%, #fff) 0 2px, color-mix(in srgb, var(--accent-primary) 40%, transparent) 2px 6px, transparent 16px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.28) 0 2px, transparent 2px 4px),
+    linear-gradient(160deg, #272e36 0%, #151a20 55%, #0b0f13 100%);
+}
+
+/* verified badge: solid grey tag with globe icon, sits on top of the chamfer */
+.petronas-banner #verifiedBadge {
+  border-radius: .5rem; padding: 5px 11px; gap: 7px;
+  background: linear-gradient(180deg, #3b434b 0%, #2a3036 100%);
+  border: 1px solid rgba(255,255,255,.10);
+  color: #d3d9df; font-size: 12.5px; font-weight: 500; letter-spacing: .01em;
+  box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+  position: relative; z-index: 12;
+}
+.petronas-banner #verifiedBadge > span:first-child {
+  width: 14px; height: 14px; border-radius: 0; background: #cbd5e1;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18'/></svg>") center / contain no-repeat;
+}
+
+/* divider between the brand and unit pills */
+.header-divider {
+  width: 2px; height: 34px; margin: 0 8px; align-self: center; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(20,26,32,.55) 0 1px, rgba(255,255,255,.50) 1px 2px);
+}
+@media (max-width: 1023px) { .header-divider { display: none; } }
+
+/* charcoal controls with a glossy teal active segment */
+.petronas-banner [role="group"],
+.petronas-banner #themeSwitch,
+.petronas-banner #settingsCogBtn,
+.petronas-banner #headerSearchBtn {
+  background: var(--charcoal) !important;
+  border: 1px solid rgba(0,0,0,.50) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(255,255,255,.30), 0 3px 9px rgba(0,0,0,.40) !important;
+}
+.petronas-banner #themeSwitch { border-radius: .75rem; }
+.petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { border-radius: .75rem; }
+.petronas-banner [role="group"] button { color: #aeb6be; }
+.petronas-banner [role="group"] button.bg-petronas {
+  background: var(--tealglass) !important;
+  color: #05302b !important;
+  border: 1px solid rgba(195,255,248,.70);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+.petronas-banner #themeSwitch > #seasonalPickerBtn { border-left: 0 !important; padding: 0 12px 0 4px; }
