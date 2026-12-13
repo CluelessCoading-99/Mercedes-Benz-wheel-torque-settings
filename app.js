@@ -994,7 +994,7 @@ const BRAND_CONFIG = {
 
     recentKey: "mb_wheel_torque_recent_v1",
 
-    searchPlaceholder: "Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)",
+    searchPlaceholder: "Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year…",
 
     quickChips: ["177", "205", "206", "213", "447", "463", "638"],
 
@@ -1030,7 +1030,7 @@ const BRAND_CONFIG = {
 
     recentKey: "smart_wheel_torque_recent_v1",
 
-    searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)... (Press /)",
+    searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)…",
 
     quickChips: ["HX11", "HC11", "HY11", "450.3/4", "451.3/4", "452.3/4", "453", "454.0"],
 

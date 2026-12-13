@@ -419,3 +419,74 @@ html[data-theme="petronas"] .carbon-spotlight {
 html[data-theme="petronas"] #searchDeck,
 html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,184,.30); }
 .petronas-banner { border-bottom-color: rgba(203,213,225,.45); }
+
+/* ===== v7.2: silver header + render-matched pills ===== */
+.petronas-banner {
+  background-color: #596470;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+    linear-gradient(100deg, #dfe4e9 0%, #b3bcc6 22%, #818c97 48%, #4d5761 76%, #2b333b 100%);
+}
+.petronas-banner::before { height: 4px; }
+
+/* shared dark-glass look */
+.petronas-banner [role="group"],
+.petronas-banner #seasonalToggleBtn,
+.petronas-banner #seasonalPickerBtn,
+.petronas-banner #settingsCogBtn,
+.petronas-banner #headerSearchBtn {
+  background: linear-gradient(180deg, #1c242c 0%, #0c1116 100%) !important;
+  border: 1px solid rgba(203,213,225,.50) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.55) !important;
+}
+.petronas-banner [role="group"] { padding: 3px; border-radius: 9999px; }
+.petronas-banner [role="group"] button { padding: 7px 18px; font-size: 14px; color: #e5e9ee; }
+.petronas-banner [role="group"] button.bg-petronas {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 78%, #fff) 0%, var(--accent-primary) 100%) !important;
+  color: #04201d !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+.petronas-banner #seasonalToggleBtn { font-size: 14px; padding: 8px 12px 8px 14px; color: #f1f5f9; }
+.petronas-banner #settingsCogBtn,
+.petronas-banner #headerSearchBtn { padding: 9px; color: #e2e8f0; }
+.petronas-banner #seasonalToggleBtn, .petronas-banner #seasonalPickerBtn { border-radius: .8rem 0 0 .8rem; }
+.petronas-banner #seasonalPickerBtn { border-radius: 0 .8rem .8rem 0; border-left: 0 !important; }
+.petronas-banner #verifiedBadge {
+  background: linear-gradient(180deg, #2a323a, #171d23);
+  border: 1px solid rgba(203,213,225,.35);
+  color: #d5dbe2; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: .02em;
+}
+
+/* search deck */
+#shortcutHint { display: none !important; }
+#searchInput { padding-top: .8rem; padding-bottom: .8rem; font-size: 15px; border-radius: .9rem; }
+#focusSearchBtn { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; padding: 3px 9px; border-radius: .4rem; }
+#searchDeck .quick-label { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #cbd5e1; }
+
+/* category pills */
+#categoryFilters .cat-pill {
+  padding: 9px 20px; font-size: 14px; font-weight: 600; color: #e8ecf0;
+  background: linear-gradient(180deg, #161d24 0%, #0b1015 100%);
+  border: 1px solid rgba(148,163,184,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+#categoryFilters .cat-pill.active {
+  color: #04201d;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 78%, #fff) 0%, var(--accent-primary) 100%);
+  border-color: color-mix(in srgb, var(--accent-primary) 80%, #fff);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 16px color-mix(in srgb, var(--accent-primary) 50%, transparent);
+}
+
+/* quick-jump chips */
+#quickChips button {
+  font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 14px; color: #fff;
+  padding: 6px 10px; border-radius: .55rem; gap: 8px;
+  background: linear-gradient(180deg, #161d24 0%, #0b1015 100%);
+  border: 1px solid rgba(148,163,184,.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+#quickChips button span:last-child {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: .3rem; color: #94a3b8; background: rgba(148,163,184,.18);
+}
+#recentChips button { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13px; }
