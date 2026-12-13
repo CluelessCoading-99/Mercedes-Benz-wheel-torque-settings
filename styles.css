@@ -364,3 +364,58 @@ article .font-mono.tabular-nums { font-family: 'Inter', system-ui, sans-serif; f
   #spotlightCard img { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ===== v7.1 ===== */
+
+/* 1. Neutral black/silver base for the default F1 theme (teal only on accents) */
+:root { --bg-base: #05080b; --bg-grad-a: rgba(148,163,184,.075); --bg-grad-b: rgba(5,8,12,.98); }
+
+/* 2. Background on its own fixed layer (fixes black band when the mobile address bar moves) */
+html { background-color: var(--bg-base); min-height: 100%; }
+body { background: none !important; background-color: transparent !important; }
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: 100vh; height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.022) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.022) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.022) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.022) 75%),
+    radial-gradient(ellipse at 50% 0%, var(--bg-grad-a), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, var(--bg-grad-a), transparent 45%),
+    linear-gradient(180deg, var(--bg-base) 0%, var(--bg-grad-b) 100%);
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0, 0 0, 0 0;
+}
+body::before { inset: auto !important; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }
+#seasonalCanvas { height: 100vh; height: 100lvh; }
+
+/* 3. Header must not clip dropdowns */
+.petronas-banner { overflow: visible !important; }
+#settingsDropdown, #seasonalDropdown { z-index: 60; }
+
+/* 4. Neutral silver panels in the default theme */
+html[data-theme="petronas"] .carbon-weave,
+html[data-theme="petronas"] .carbon-panel {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.028) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.028) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.028) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.028) 75%),
+    linear-gradient(145deg, rgba(148,163,184,.07), rgba(8,12,17,.96));
+}
+html[data-theme="petronas"] .carbon-spotlight {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 6%, rgba(148,163,184,.06)), rgba(8,12,17,.96));
+}
+html[data-theme="petronas"] #searchDeck,
+html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,184,.30); }
+.petronas-banner { border-bottom-color: rgba(203,213,225,.45); }
