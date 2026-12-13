@@ -624,3 +624,32 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 .petronas-banner #themeSwitch > #seasonalPickerBtn { border-left: 0 !important; padding: 0 12px 0 4px; }
+
+/* ===== v7.5: full-width header row, badge beside title, muted brushing ===== */
+.petronas-banner > .relative.z-10 { max-width: none !important; padding-left: 28px; padding-right: 24px; }
+
+#titleRow { flex-wrap: nowrap; align-items: flex-end; gap: 12px; }
+#titleRow #headerTitle { white-space: nowrap; }
+#titleRow #verifiedBadge { margin-bottom: 3px; white-space: nowrap; flex-shrink: 0; }
+
+.petronas-banner [role="group"] button { padding: 6px 15px; font-size: 13.5px; }
+.petronas-banner #seasonalToggleBtn { font-size: 13.5px; padding: 7px 10px 7px 12px; }
+
+@media (min-width: 1280px) {
+  #headerControls { flex-wrap: nowrap; }
+}
+
+/* subtle brushed metal */
+.petronas-banner {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.9' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.55 0 0 0 -0.16'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.002 0.75' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.6 0 0 0.28'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,.18) 100%),
+    linear-gradient(100deg, #e3e7eb 0%, #c9cfd5 28%, #a7aeb5 58%, #7e868e 100%);
+}
+.banner-metal {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='240'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.9' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.55 0 0 0 -0.16'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.002 0.75' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.6 0 0 0.28'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(115deg, #fbfcfd 0%, #a9b3be 24%, #f1f4f7 48%, #8a95a1 72%, #e1e6eb 100%);
+}

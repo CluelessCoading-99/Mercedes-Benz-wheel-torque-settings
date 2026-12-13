@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7.4" />
+  <link rel="stylesheet" href="styles.css?v=7.5" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -41,7 +41,7 @@
         <div class="flex items-center gap-3 min-w-0">
           <div id="brandHeaderEmblem" class="w-10 h-10 rounded-full bg-slate-950/80 border border-petronas/60 flex items-center justify-center shrink-0 p-1 shadow-md"></div>
           <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
+            <div id="titleRow" class="flex items-center gap-2 flex-wrap">
               <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
                 MERCEDES-BENZ <span class="text-petronas">WHEEL TORQUE</span>
               </h1>
@@ -56,7 +56,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap justify-start lg:justify-end">
+        <div id="headerControls" class="flex items-center gap-2 flex-wrap justify-start lg:justify-end">
           <div class="inline-flex rounded-full bg-slate-950/85 p-0.5 border border-slate-700/80" role="group" aria-label="Vehicle Brand">
             <button type="button" id="brandMbBtn" class="px-2.5 py-1 rounded-full font-mono text-[11px] font-bold transition bg-petronas text-obsidian shadow-sm">
               Mercedes-Benz
@@ -219,7 +219,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=7.4"></script>
+  <script src="app.js?v=7.5"></script>
 </body>
 </html>
 
