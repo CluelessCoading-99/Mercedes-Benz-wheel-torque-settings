@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6.8" />
+  <link rel="stylesheet" href="styles.css?v=6.9" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -33,9 +33,10 @@
 <body class="min-h-screen text-slate-100 antialiased selection:bg-petronas/30 selection:text-petronas">
   <canvas id="seasonalCanvas" aria-hidden="true"></canvas>
 
-  <header class="petronas-banner sticky top-0 z-30 backdrop-blur-md">
+  <header class="petronas-banner sticky top-0 z-30">
+    <div class="banner-metal" aria-hidden="true"></div>
     <div id="headerEdgeStrip" class="seasonal-edge-strip h-3 hidden"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="brandHeaderEmblem" class="w-10 h-10 rounded-full bg-slate-950/80 border border-petronas/60 flex items-center justify-center shrink-0 p-1 shadow-md"></div>
@@ -102,6 +103,9 @@
             </div>
           </div>
 
+          <button type="button" id="headerSearchBtn" title="Search" class="p-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-700/80 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+          </button>
           <div class="relative">
             <button type="button" id="settingsCogBtn" title="Backup & Database Options" class="p-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 text-slate-300 hover:text-petronas border border-slate-700/80 transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -207,11 +211,15 @@
     </div>
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-6 border-t border-steelBorder/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-400">
-    <span id="footerStamp">WIS WHEEL TORQUE TABLE v6.8</span>
-    <span id="themeFooterCredit">MERCEDES-AMG PETRONAS FORMULA ONE TEAM THEME</span>
+  <footer class="site-footer mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] font-mono text-slate-400">
+      <span class="sm:flex-1 text-left">Verify wheel bolt cleanliness &amp; calibrated torque wrench before final tightening.</span>
+      <span id="themeFooterCredit" class="sm:flex-1 text-center">MERCEDES-AMG PETRONAS FORMULA ONE TEAM THEME</span>
+      <span id="footerStamp" class="sm:flex-1 text-right">WIS WHEEL TORQUE TABLE v6.8</span>
+    </div>
   </footer>
 
-  <script src="app.js?v=6.8"></script>
+  <script src="app.js?v=6.9"></script>
 </body>
 </html>
+

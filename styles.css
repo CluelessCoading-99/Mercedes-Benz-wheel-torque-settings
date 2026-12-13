@@ -1,239 +1,236 @@
 :root {
-  --bg-base: #0b0f14;
-  --bg-grad-a: rgba(0, 210, 190, 0.11);
-  --bg-grad-b: rgba(15, 23, 42, 0.95);
+  --bg-base: #070b0f;
+  --bg-grad-a: rgba(0, 210, 190, 0.10);
+  --bg-grad-b: rgba(8, 14, 20, 0.97);
   --accent-primary: #00d2be;
   --accent-secondary: #009e8f;
 }
 
-html[data-theme="christmas"] {
-  --bg-base: #07131f;
-  --bg-grad-a: rgba(56, 189, 248, 0.14);
-  --bg-grad-b: rgba(15, 41, 66, 0.95);
-  --accent-primary: #38bdf8;
-  --accent-secondary: #22c55e;
-}
+html[data-theme="christmas"] { --bg-base:#07131f; --bg-grad-a:rgba(56,189,248,.14); --bg-grad-b:rgba(15,41,66,.95); --accent-primary:#38bdf8; --accent-secondary:#22c55e; }
+html[data-theme="spring"]    { --bg-base:#091712; --bg-grad-a:rgba(244,114,182,.12); --bg-grad-b:rgba(6,78,59,.75); --accent-primary:#f472b6; --accent-secondary:#34d399; }
+html[data-theme="summer"]    { --bg-base:#121108; --bg-grad-a:rgba(250,204,21,.13); --bg-grad-b:rgba(120,53,15,.55); --accent-primary:#facc15; --accent-secondary:#f59e0b; }
+html[data-theme="autumn"]    { --bg-base:#140d07; --bg-grad-a:rgba(217,119,6,.15); --bg-grad-b:rgba(120,53,15,.72); --accent-primary:#f59e0b; --accent-secondary:#d97706; }
+html[data-theme="halloween"] { --bg-base:#0f0917; --bg-grad-a:rgba(234,88,12,.14); --bg-grad-b:rgba(59,7,100,.72); --accent-primary:#fb923c; --accent-secondary:#a855f7; }
+html[data-theme="bonfire"]   { --bg-base:#160a06; --bg-grad-a:rgba(249,115,22,.18); --bg-grad-b:rgba(124,45,18,.75); --accent-primary:#fb923c; --accent-secondary:#facc15; }
 
-html[data-theme="spring"] {
-  --bg-base: #091712;
-  --bg-grad-a: rgba(244, 114, 182, 0.12);
-  --bg-grad-b: rgba(6, 78, 59, 0.75);
-  --accent-primary: #f472b6;
-  --accent-secondary: #34d399;
-}
-
-html[data-theme="summer"] {
-  --bg-base: #121108;
-  --bg-grad-a: rgba(250, 204, 21, 0.13);
-  --bg-grad-b: rgba(120, 53, 15, 0.55);
-  --accent-primary: #facc15;
-  --accent-secondary: #f59e0b;
-}
-
-html[data-theme="autumn"] {
-  --bg-base: #140d07;
-  --bg-grad-a: rgba(217, 119, 6, 0.15);
-  --bg-grad-b: rgba(120, 53, 15, 0.72);
-  --accent-primary: #f59e0b;
-  --accent-secondary: #d97706;
-}
-
-html[data-theme="halloween"] {
-  --bg-base: #0f0917;
-  --bg-grad-a: rgba(234, 88, 12, 0.14);
-  --bg-grad-b: rgba(59, 7, 100, 0.72);
-  --accent-primary: #fb923c;
-  --accent-secondary: #a855f7;
-}
-
-html[data-theme="bonfire"] {
-  --bg-base: #160a06;
-  --bg-grad-a: rgba(249, 115, 22, 0.18);
-  --bg-grad-b: rgba(124, 45, 18, 0.75);
-  --accent-primary: #fb923c;
-  --accent-secondary: #facc15;
-}
-
+/* =========================================================
+   PAGE BACKGROUND: dark teal-black + carbon weave + glow
+   ========================================================= */
 body {
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 15% 10%, var(--bg-grad-a), transparent 45%),
-    linear-gradient(180deg, rgba(11, 15, 20, 0.88) 0%, var(--bg-grad-b) 100%);
+    linear-gradient(45deg, rgba(255,255,255,.022) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.022) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.022) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.022) 75%),
+    radial-gradient(ellipse at 50% 0%, var(--bg-grad-a), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, var(--bg-grad-a), transparent 45%),
+    linear-gradient(180deg, rgba(7,11,15,.9) 0%, var(--bg-grad-b) 100%);
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0, 0 0, 0 0;
   background-attachment: fixed;
 }
 
-/* Petronas F1 Motorsport Pit-Wall Banner */
-.petronas-banner {
-  position: relative;
-  background-color: #0b1117;
-  background-image:
-    linear-gradient(
-      108deg,
-      rgba(0, 210, 190, 0.34) 0%,
-      rgba(0, 168, 152, 0.22) 24%,
-      rgba(13, 27, 34, 0.92) 38%,
-      rgba(10, 15, 22, 0.98) 62%,
-      rgba(8, 12, 18, 1) 100%
-    );
-  border-top: 2px solid rgba(0, 210, 190, 0.85);
-  border-bottom: 1px solid rgba(0, 210, 190, 0.35);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+/* Faint Mercedes stars in the left / right margins */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><g fill='%2394a3b8' fill-opacity='0.16'><path transform='translate(14 12) scale(.34)' d='M32 3 L35.5 29 L57 45 L32 35 L7 45 L28.5 29 Z'/><path transform='translate(88 80) scale(.34)' d='M32 3 L35.5 29 L57 45 L32 35 L7 45 L28.5 29 Z'/></g></svg>");
+  background-size: 150px 150px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 9%, transparent 16%, transparent 84%, #000 91%, #000 100%);
+          mask-image: linear-gradient(90deg, #000 0, #000 9%, transparent 16%, transparent 84%, #000 91%, #000 100%);
 }
 
-.petronas-banner::after {
+/* =========================================================
+   HEADER: dark-metal slanted panel + teal accent line
+   ========================================================= */
+.petronas-banner {
+  --slant: 72px;
+  --panel-w: min(600px, 48%);
+  position: relative;
+  background-color: #070b10;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.0) 0%, rgba(0,0,0,.0) 100%),
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--accent-primary) 20%, transparent), transparent 55%),
+    linear-gradient(180deg, #0c1219 0%, #070b10 100%);
+  border-top: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  box-shadow: 0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow: hidden;
+}
+
+/* teal line running along the top, right of the metal panel */
+.petronas-banner::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: calc(var(--panel-w) - var(--slant));
+  right: 0;
+  height: 4px;
+  z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-    112deg,
-    transparent 0%,
-    transparent 34%,
-    rgba(0, 210, 190, 0.28) 34.4%,
-    rgba(0, 210, 190, 0.08) 36%,
-    transparent 36.5%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, var(--accent-primary) 0%, color-mix(in srgb, var(--accent-primary) 55%, transparent) 55%, color-mix(in srgb, var(--accent-primary) 15%, transparent) 100%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+.petronas-banner::after { display: none; }
+
+/* silver bevel + dark brushed inner panel */
+.banner-metal {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: var(--panel-w);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, #f4f7fa 0%, #98a3af 28%, #eef2f6 50%, #7b8692 74%, #d3dae1 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  filter: drop-shadow(0 0 10px rgba(0,0,0,.6));
+}
+.banner-metal::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0 3px 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #2b323a 0%, #161c23 55%, #0d1217 100%);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, calc(100% - var(--slant) - 5px) 100%, 0 100%);
 }
 
-/* Petronas F1 2x2 Twill Carbon Weave */
+/* Title: two lines, big, with soft shadow */
+#headerTitle {
+  font-size: 1.55rem;
+  line-height: 1.02;
+  letter-spacing: .035em;
+  text-shadow: 0 2px 6px rgba(0,0,0,.65);
+}
+#headerTitle span { display: block; text-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 45%, transparent); }
+
+/* Large star emblem (no ring) */
+#brandHeaderEmblem {
+  width: 4rem; height: 4rem;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
+}
+
+/* Header controls: darker rounded-rect pills */
+.petronas-banner [role="group"],
+.petronas-banner #seasonalToggleBtn,
+.petronas-banner #settingsCogBtn {
+  background-color: rgba(10, 15, 20, .92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.5);
+}
+
+@media (max-width: 1023px) {
+  .petronas-banner { --slant: 28px; --panel-w: 100%; }
+  .petronas-banner::before { left: 0; }
+  #headerTitle { font-size: 1.2rem; }
+  #brandHeaderEmblem { width: 3rem; height: 3rem; }
+}
+
+/* =========================================================
+   SEARCH DECK + CARDS: glowing edges like the render
+   ========================================================= */
+#searchInput {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-primary) 45%, transparent), 0 0 18px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+#searchDeck { border-color: rgba(148,163,184,.28); }
+
+#spotlightCard {
+  box-shadow: 0 0 0 3px rgba(148,163,184,.16), 0 0 34px color-mix(in srgb, var(--accent-primary) 28%, transparent), 0 18px 40px rgba(0,0,0,.6);
+}
+
+/* Carbon weave */
 .carbon-weave {
-  background-color: #10161f;
+  background-color: #0e141b;
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
-    linear-gradient(145deg, rgba(0, 210, 190, 0.07), rgba(11, 15, 20, 0.94));
+    linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 7%, transparent), rgba(11,15,20,.94));
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
 
-#seasonalCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 15;
-}
-
-.seasonal-surface {
-  position: relative;
-}
+#seasonalCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.seasonal-surface { position: relative; }
 
 .carbon-spotlight {
-  background-color: rgba(16, 22, 31, 0.95);
+  background-color: rgba(14, 20, 28, .96);
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
-    linear-gradient(145deg, rgba(0, 210, 190, 0.1), rgba(11, 15, 20, 0.95));
+    linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.03) 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 10%, transparent), rgba(11,15,20,.95));
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
 
 .carbon-panel {
-  background-color: rgba(16, 22, 31, 0.93);
+  background-color: rgba(14, 20, 28, .94);
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
-    linear-gradient(145deg, rgba(0, 210, 190, 0.05), rgba(11, 15, 20, 0.94));
+    linear-gradient(45deg, rgba(255,255,255,.025) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.025) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.025) 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 5%, transparent), rgba(11,15,20,.94));
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
 
-/* When a seasonal theme is active, blend to clean dark surface so seasonal palettes shine */
 html:not([data-theme="petronas"]) .carbon-spotlight,
 html:not([data-theme="petronas"]) .carbon-panel {
-  background-image: linear-gradient(145deg, rgba(30, 41, 59, 0.45), rgba(11, 15, 20, 0.92));
+  background-image: linear-gradient(145deg, rgba(30,41,59,.45), rgba(11,15,20,.92));
   background-size: 100% 100%;
 }
 
-.seasonal-edge-strip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-bottom-left-radius: 1rem;
-  border-bottom-right-radius: 1rem;
-  z-index: 5;
+/* =========================================================
+   FOOTER BAR
+   ========================================================= */
+.site-footer {
+  background: linear-gradient(180deg, #0a0f15, #06090d);
+  border-top: 1px solid rgba(148,163,184,.25);
 }
 
-.seasonal-edge-strip svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+/* =========================================================
+   SEASONAL EDGES / ORNAMENTS
+   ========================================================= */
+.seasonal-edge-strip {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  pointer-events: none; overflow: hidden;
+  border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;
+  z-index: 5;
 }
+.seasonal-edge-strip svg { width: 100%; height: 100%; display: block; }
+.petronas-banner .seasonal-edge-strip { border-radius: 0; z-index: 3; }
 
 .seasonal-top-frost {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-top-left-radius: 1rem;
-  border-top-right-radius: 1rem;
+  position: absolute; left: 0; right: 0; top: 0;
+  pointer-events: none; overflow: hidden;
+  border-top-left-radius: 1rem; border-top-right-radius: 1rem;
   z-index: 5;
 }
+.seasonal-top-frost svg { width: 100%; height: 100%; display: block; }
 
-.seasonal-top-frost svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Subtle ornament animations */
-@keyframes hollyRock {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(3deg); }
-}
-@keyframes berrySparkle {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
-@keyframes leafBreeze {
-  0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50% { transform: rotate(2.5deg) translateY(-1.5px); }
-}
-@keyframes sunRaysSpin {
-  from { transform: rotate(0deg); transform-origin: 32px 32px; }
-  to { transform: rotate(360deg); transform-origin: 32px 32px; }
-}
-@keyframes sunCorePulse {
-  0%, 100% { transform: scale(1); transform-origin: 32px 32px; }
-  50% { transform: scale(1.04); transform-origin: 32px 32px; }
-}
-@keyframes pumpkinRock {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
-}
-@keyframes lanternFlicker {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 1; }
-}
-@keyframes blossomDrift {
-  0%, 100% { transform: rotate(0deg); transform-origin: 32px 32px; }
-  50% { transform: rotate(6deg); transform-origin: 32px 32px; }
-}
-@keyframes bonfireOuter {
-  0%, 100% { transform: scaleY(1) skewX(0deg); transform-origin: 32px 42px; }
-  50% { transform: scaleY(1.06) skewX(1.5deg); transform-origin: 32px 42px; }
-}
-@keyframes bonfireInner {
-  0%, 100% { transform: scaleY(1); transform-origin: 32px 42px; }
-  50% { transform: scaleY(1.08); transform-origin: 32px 42px; }
-}
-@keyframes bonfireEmber {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
-}
+@keyframes hollyRock { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(3deg);} }
+@keyframes berrySparkle { 0%,100%{opacity:.45;} 50%{opacity:1;} }
+@keyframes leafBreeze { 0%,100%{transform:rotate(-2deg) translateY(0);} 50%{transform:rotate(2.5deg) translateY(-1.5px);} }
+@keyframes sunRaysSpin { from{transform:rotate(0deg);transform-origin:32px 32px;} to{transform:rotate(360deg);transform-origin:32px 32px;} }
+@keyframes sunCorePulse { 0%,100%{transform:scale(1);transform-origin:32px 32px;} 50%{transform:scale(1.04);transform-origin:32px 32px;} }
+@keyframes pumpkinRock { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(2deg);} }
+@keyframes lanternFlicker { 0%,100%{opacity:.85;} 50%{opacity:1;} }
+@keyframes blossomDrift { 0%,100%{transform:rotate(0deg);transform-origin:32px 32px;} 50%{transform:rotate(6deg);transform-origin:32px 32px;} }
+@keyframes bonfireOuter { 0%,100%{transform:scaleY(1) skewX(0deg);transform-origin:32px 42px;} 50%{transform:scaleY(1.06) skewX(1.5deg);transform-origin:32px 42px;} }
+@keyframes bonfireInner { 0%,100%{transform:scaleY(1);transform-origin:32px 42px;} 50%{transform:scaleY(1.08);transform-origin:32px 42px;} }
+@keyframes bonfireEmber { 0%,100%{opacity:.65;} 50%{opacity:1;} }
 
 .holly-rock { animation: hollyRock 4s ease-in-out infinite; transform-origin: 32px 34px; }
 .berry-sparkle { animation: berrySparkle 2.4s ease-in-out infinite; }
@@ -244,41 +241,40 @@ html:not([data-theme="petronas"]) .carbon-panel {
 .lantern-flicker { animation: lanternFlicker 2.2s ease-in-out infinite; }
 .blossom-drift { animation: blossomDrift 5s ease-in-out infinite; }
 .bonfire-flame-outer { animation: bonfireOuter 1.3s ease-in-out infinite; }
-.bonfire-flame-inner { animation: bonfireInner 0.95s ease-in-out infinite; }
+.bonfire-flame-inner { animation: bonfireInner .95s ease-in-out infinite; }
 .bonfire-ember-glow { animation: bonfireEmber 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .holly-rock,
-  .berry-sparkle,
-  .leaf-breeze,
-  .sun-rays-spin,
-  .sun-core-pulse,
-  .pumpkin-rock,
-  .lantern-flicker,
-  .blossom-drift,
-  .bonfire-flame-outer,
-  .bonfire-flame-inner,
-  .bonfire-ember-glow {
+  .holly-rock, .berry-sparkle, .leaf-breeze, .sun-rays-spin, .sun-core-pulse, .pumpkin-rock,
+  .lantern-flicker, .blossom-drift, .bonfire-flame-outer, .bonfire-flame-inner, .bonfire-ember-glow {
     animation: none !important;
   }
 }
 
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #111827 !important;
-  }
-  #seasonalCanvas,
-  .no-print {
-    display: none !important;
-  }
-  #printHeaderStamp {
-    display: flex !important;
-  }
-  #spotlightCard {
-    background: #ffffff !important;
-    color: #111827 !important;
-    border: 1px solid #9ca3af !important;
-    box-shadow: none !important;
-  }
+  body { background: #fff !important; color: #111827 !important; }
+  body::before, .petronas-banner, .banner-metal, #seasonalCanvas, .no-print { display: none !important; }
+  #printHeaderStamp { display: flex !important; }
+  #spotlightCard { background: #fff !important; color: #111827 !important; border: 1px solid #9ca3af !important; box-shadow: none !important; }
 }
+
+/* ===== Render-match refinements ===== */
+.petronas-banner #headerSubtitle { display: none; }
+.petronas-banner #verifiedBadge {
+  background: rgba(30, 38, 48, .85);
+  border-color: rgba(148, 163, 184, .35);
+  color: #cbd5e1;
+  align-self: flex-end;
+  margin-bottom: 2px;
+}
+.petronas-banner #verifiedBadge span:first-child { background: var(--accent-primary); }
+.petronas-banner .flex-wrap.items-center.gap-2 { align-items: flex-end; }
+
+/* Active category pill + selected card glow */
+.cat-pill.active { box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 45%, transparent); }
+article.ring-1 {
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 22px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+}
+
+/* Spec sheet: silver outer frame + teal inner edge */
+#spotlightCard { border-color: var(--accent-primary) !important; outline: 3px solid rgba(148,163,184,.22); outline-offset: 3px; border-radius: 1rem; }
