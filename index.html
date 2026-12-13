@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6.9" />
+  <link rel="stylesheet" href="styles.css?v=7.0" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -19,8 +19,8 @@
             mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            petronas: 'var(--accent-primary)',
-            petronasDark: 'var(--accent-secondary)',
+            petronas: 'rgb(var(--accent-rgb) / <alpha-value>)',
+            petronasDark: 'rgb(var(--accent2-rgb) / <alpha-value>)',
             obsidian: '#0b0f14',
             carbon: '#10161f',
             steelBorder: 'rgba(148, 163, 184, 0.22)'
@@ -193,7 +193,7 @@
       </div>
     </section>
 
-    <div class="flex items-center justify-between text-xs sm:text-sm text-slate-400 px-1">
+    <div id="resultsBar" class="flex items-center justify-between text-xs sm:text-sm text-slate-400 px-1">
       <div>Showing <span id="resultCount" class="font-mono font-bold text-petronas">0</span> series in database</div>
       <div class="hidden sm:block font-mono text-xs text-slate-400">Click any card to open spec sheet</div>
     </div>
@@ -219,7 +219,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=6.9"></script>
+  <script src="app.js?v=7.0"></script>
 </body>
 </html>
 

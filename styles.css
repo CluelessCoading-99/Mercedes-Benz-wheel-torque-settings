@@ -278,3 +278,89 @@ article.ring-1 {
 
 /* Spec sheet: silver outer frame + teal inner edge */
 #spotlightCard { border-color: var(--accent-primary) !important; outline: 3px solid rgba(148,163,184,.22); outline-offset: 3px; border-radius: 1rem; }
+
+/* ===== v7.0: theme colour channels (makes bg-petronas/15, border-petronas/40 etc. work) ===== */
+:root { --accent-rgb: 0 210 190; --accent2-rgb: 0 158 143; }
+html[data-theme="christmas"] { --accent-rgb: 56 189 248;  --accent2-rgb: 34 197 94; }
+html[data-theme="spring"]    { --accent-rgb: 244 114 182; --accent2-rgb: 52 211 153; }
+html[data-theme="summer"]    { --accent-rgb: 250 204 21;  --accent2-rgb: 245 158 11; }
+html[data-theme="autumn"]    { --accent-rgb: 245 158 11;  --accent2-rgb: 217 119 6; }
+html[data-theme="halloween"] { --accent-rgb: 251 146 60;  --accent2-rgb: 168 85 247; }
+html[data-theme="bonfire"]   { --accent-rgb: 251 146 60;  --accent2-rgb: 250 204 21; }
+
+/* ===== v7.0: silver header ===== */
+.petronas-banner {
+  background-color: #080c11;
+  background-image:
+    linear-gradient(105deg, rgba(226,232,240,.13) 0%, rgba(148,163,184,.05) 38%, transparent 62%),
+    linear-gradient(180deg, #121920 0%, #070b10 100%);
+  border-bottom: 1px solid rgba(148,163,184,.40);
+}
+.banner-metal {
+  background: linear-gradient(115deg, #fbfcfd 0%, #aab4bf 22%, #f3f6f9 46%, #8b96a2 70%, #e3e8ee 100%);
+}
+.banner-metal::after {
+  inset: 6px 0 6px 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, calc(100% - var(--slant) - 16px) 100%, 0 100%);
+}
+
+/* ===== v7.0: header pills like the render ===== */
+.petronas-banner [role="group"],
+.petronas-banner #seasonalToggleBtn,
+.petronas-banner #seasonalPickerBtn,
+.petronas-banner #settingsCogBtn,
+.petronas-banner #headerSearchBtn {
+  border-color: rgba(148,163,184,.38) !important;
+}
+.petronas-banner [role="group"] button,
+.petronas-banner #seasonalToggleBtn {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.petronas-banner [role="group"] button { padding: 6px 14px; }
+.petronas-banner #seasonalToggleBtn { text-transform: none; padding: 7px 10px 7px 12px; }
+.petronas-banner #settingsCogBtn,
+.petronas-banner #headerSearchBtn { border-radius: .75rem; padding: 8px; }
+.petronas-banner #seasonalToggleBtn { border-radius: .75rem 0 0 .75rem; }
+.petronas-banner #seasonalPickerBtn { border-radius: 0 .75rem .75rem 0; }
+.petronas-banner #seasonalToggleBtn, .petronas-banner #seasonalPickerBtn { }
+#seasonalToggleBtn + #seasonalPickerBtn { }
+.petronas-banner .relative.inline-flex.items-center { border-radius: .75rem; }
+
+/* palette icon in place of the status dot */
+#seasonalStatusDot {
+  width: 15px !important; height: 15px !important; border-radius: 0 !important;
+  animation: none !important;
+  background: var(--accent-primary) !important;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.1-2.2 5.1-5C22.5 5.7 17.8 2 12 2zM6.5 12a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.1-2.2 5.1-5C22.5 5.7 17.8 2 12 2zM6.5 12a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z'/></svg>") center / contain no-repeat;
+}
+
+/* torque badges on cards: sans, tinted teal, like the render */
+article .font-mono.tabular-nums { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; }
+.cat-pill { font-family: 'Inter', system-ui, sans-serif; }
+
+/* ===== v7.0: print ONLY the open spec sheet ===== */
+@media print {
+  header, footer, #seasonalCanvas, #searchDeck, #resultsBar, #modelsGrid, #emptyState, #toastBanner,
+  #spotlightCard .spec-label-wrap, #spotlightCard .no-print,
+  #spotlightCard .pointer-events-none, #spotlightCard .seasonal-edge-strip,
+  #spotlightCard .seasonal-top-frost, #spotlightCard .seasonal-ornament {
+    display: none !important;
+  }
+  main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  #spotlightSection { display: block !important; }
+  #spotlightCard {
+    background: #fff !important; color: #111827 !important;
+    border: 1px solid #6b7280 !important; outline: none !important;
+    box-shadow: none !important; padding-top: 0 !important;
+  }
+  #spotlightCard * {
+    color: #111827 !important; background: transparent !important;
+    border-color: #9ca3af !important; box-shadow: none !important; text-shadow: none !important;
+  }
+  #spotlightCard img { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
