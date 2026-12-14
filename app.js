@@ -834,7 +834,7 @@ const BRAND_CONFIG = {
 
     badgeText: "Just for you Dom 👍",
 
-    footerStamp: "SMART WHEEL TORQUE TABLE v6.6",
+    footerStamp: "SMART WHEEL TORQUE TABLE v7.4",
 
     storageKey: "smart_wheel_torque_v4",
 
