@@ -798,7 +798,7 @@ const BRAND_CONFIG = {
 
     badgeText: "WIS FASTENER REFERENCE • R.H VERIFIED",
 
-    footerStamp: "WIS WHEEL TORQUE TABLE v6.6",
+    footerStamp: "WIS WHEEL TORQUE TABLE v7.4",
 
     storageKey: "mb_wheel_torque_dualwheel_v7",
 
