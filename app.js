@@ -798,7 +798,7 @@ const BRAND_CONFIG = {
 
     badgeText: "WIS FASTENER REFERENCE • R.H VERIFIED",
 
-    footerStamp: "WIS WHEEL TORQUE TABLE v7.4",
+    footerStamp: "WIS WHEEL TORQUE TABLE v6.6",
 
     storageKey: "mb_wheel_torque_dualwheel_v7",
 
@@ -834,7 +834,7 @@ const BRAND_CONFIG = {
 
     badgeText: "Just for you Dom 👍",
 
-    footerStamp: "SMART WHEEL TORQUE TABLE v7.4",
+    footerStamp: "SMART WHEEL TORQUE TABLE v6.6",
 
     storageKey: "smart_wheel_torque_v4",
 
@@ -1004,6 +1004,16 @@ function getResolvedTheme() {
 
 
 
+function updateSearchPlaceholder() {
+  const input = document.getElementById("searchInput");
+  if (!input) return;
+  const small = window.matchMedia("(max-width: 640px)").matches;
+  input.placeholder = small
+    ? (activeBrand === "smart" ? "Search smart model or chassis…" : "Search chassis, model or year…")
+    : BRAND_CONFIG[activeBrand].searchPlaceholder;
+}
+window.matchMedia("(max-width: 640px)").addEventListener("change", updateSearchPlaceholder);
+
 function applyBrandUI() {
 
   const cfg = BRAND_CONFIG[activeBrand];
@@ -1018,7 +1028,7 @@ function applyBrandUI() {
 
   document.getElementById("footerStamp").textContent = cfg.footerStamp;
 
-  document.getElementById("searchInput").placeholder = cfg.searchPlaceholder;
+  updateSearchPlaceholder();
 
   document.getElementById("brandHeaderEmblem").innerHTML = activeBrand === "smart" ? SMART_HEADER_EMBLEM : MB_HEADER_EMBLEM;
 

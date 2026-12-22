@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7.6" />
+  <link rel="stylesheet" href="styles.css?v=7.7" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -33,11 +33,11 @@
 <body class="min-h-screen text-slate-100 antialiased selection:bg-petronas/30 selection:text-petronas">
   <canvas id="seasonalCanvas" aria-hidden="true"></canvas>
 
-  <header class="petronas-banner sticky top-0 z-30">
+  <header class="petronas-banner relative z-30">
     <div class="banner-metal" aria-hidden="true"></div>
     <div id="headerEdgeStrip" class="seasonal-edge-strip h-3 hidden"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div id="headerRow" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="brandHeaderEmblem" class="w-10 h-10 rounded-full bg-slate-950/80 border border-petronas/60 flex items-center justify-center shrink-0 p-1 shadow-md"></div>
           <div class="min-w-0">
@@ -219,8 +219,8 @@
     </div>
   </footer>
 
-  <script src="models.js?v=7.6"></script>
-  <script src="app.js?v=7.6"></script>
+  <script src="models.js?v=7.7"></script>
+  <script src="app.js?v=7.7"></script>
 </body>
 </html>
 

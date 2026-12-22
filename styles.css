@@ -671,3 +671,55 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     page-break-inside: avoid;
   }
 }
+
+/* ===== v7.7: header scrolls away; layout adapts to any screen width ===== */
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }
+.petronas-banner { position: relative !important; top: auto !important; }
+
+/* never let text wrap inside the pills */
+.petronas-banner [role="group"] button,
+.petronas-banner #seasonalToggleBtn,
+.petronas-banner #seasonalPickerBtn { white-space: nowrap; }
+.petronas-banner [role="group"], .petronas-banner #themeSwitch { flex-shrink: 0; }
+
+/* default (anything narrower than a wide laptop): title on top, controls underneath */
+#headerRow { flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 10px; }
+#headerControls { justify-content: flex-start !important; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1339px) {
+  .petronas-banner { --slant: 28px; --panel-w: 100%; }
+  .petronas-banner::before { left: 0; }
+  #headerTitle { font-size: 1.3rem; }
+  #brandHeaderEmblem { width: 3.2rem; height: 3.2rem; }
+}
+
+/* wide screens: single row like the render */
+@media (min-width: 1340px) {
+  #headerRow { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+  #headerControls { flex-wrap: nowrap; justify-content: flex-end !important; }
+}
+
+/* phones */
+@media (max-width: 639px) {
+  .petronas-banner > .relative.z-10 { padding-left: 14px; padding-right: 14px; }
+  #titleRow { flex-wrap: wrap !important; row-gap: 6px; }
+  #titleRow #verifiedBadge { white-space: normal; font-size: 11px; padding: 4px 9px; margin-bottom: 0; }
+  #headerTitle { font-size: 1.15rem; }
+  #brandHeaderEmblem { width: 2.8rem; height: 2.8rem; }
+  #headerControls { gap: 6px; }
+  .petronas-banner [role="group"] button { padding: 5px 11px; font-size: 12.5px; }
+  .petronas-banner #seasonalToggleBtn { font-size: 12.5px; padding: 6px 8px 6px 10px; }
+  .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { padding: 7px; }
+  #categoryFilters .cat-pill { padding: 7px 14px; font-size: 13px; }
+}
+
+/* touch screens have no "/" key */
+@media (hover: none) and (pointer: coarse) {
+  #focusSearchBtn { display: none !important; }
+  #clearSearchBtn { right: 10px !important; }
+  #searchInput { padding-right: 4.5rem; }
+}
+
+/* big monitors: scale everything up a little so it doesn't look small */
+@media (min-width: 2200px) { html { font-size: 18px; } }
+@media (min-width: 3000px) { html { font-size: 21px; } }
