@@ -616,3 +616,18 @@ body > main { flex: 1 0 auto; }
 .reminder-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 8px var(--accent-primary); }
 @media (max-width: 640px) { .home-hero { padding: 22px 18px; } .reminder-chip { font-size: 12px; padding: 5px 10px; } }
 @media print { .home-hero { display: none !important; } }
+
+/* Vehicle photo stage (spec sheet) */
+.vehicle-stage { width: 100%; }
+.vehicle-frame { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(148,163,184,.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.03); }
+.vehicle-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 38px 8px rgba(0,0,0,.55); }
+.vehicle-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--car-focus, 57%); opacity: 0; transition: opacity .28s ease; }
+.vehicle-img.is-on { opacity: 1; }
+.vehicle-tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 3px 10px; border-radius: 9999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--accent-primary); background: rgba(5,8,12,.78); border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, transparent); }
+.vehicle-hint { margin-top: 8px; text-align: center; font-size: 11.5px; color: #94a3b8; }
+.wheel-row { cursor: pointer; transition: background .15s ease; position: relative; }
+.wheel-row:hover { background: color-mix(in srgb, var(--accent-primary) 8%, transparent); }
+.wheel-row.active::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--accent-primary); }
+@media print { .vehicle-stage { display: none !important; } .legacy-wheels { display: block !important; } .wheel-row { background: none !important; } .wheel-row::before { display: none !important; } }

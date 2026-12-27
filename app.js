@@ -3,8 +3,14 @@
 // =========================================================================
 const ASSET_FOLDERS = {
   wheels: "Images/wheels",
-  logos: "Images/logos"
+  logos: "Images/logos",
+  cars: "Images/vehicles"
 };
+// Vehicle photos: Images/vehicles/<code>-alloy.<ext> and Images/vehicles/<code>-steel.<ext>
+// (code in lower case, "/" and "#" turned into "-" or removed, e.g. 450.3/4 -> 450.3-4-alloy.webp)
+// The steel photo is only needed for models that have a steel torque value.
+const CAR_IMAGE_EXT = "webp";
+const CAR_FOCUS_Y = "57%";   // how far down a tall photo to centre the crop (0% top, 100% bottom)
 const IMAGE_ASSETS = {
   logos: {
     mb: `${ASSET_FOLDERS.logos}/mb-star.jpg`,
@@ -89,6 +95,58 @@ function getWheelAssets() {
     steelAlt: "Mercedes-Benz Steel Wheel"
   };
 }
+function carImageBase(code) {
+  return String(code).toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function carImageSrc(code, wheel) {
+  return `${ASSET_FOLDERS.cars}/${carImageBase(code)}-${wheel}.${CAR_IMAGE_EXT}`;
+}
+
+let spotWheel = "alloy";
+
+function renderVehicleStage(model, hasSteel) {
+  const alt = escapeHtml(model.name);
+  return `
+    <div class="vehicle-stage" data-has-steel="${hasSteel ? "1" : "0"}">
+      <div class="vehicle-frame" style="--car-focus:${CAR_FOCUS_Y}">
+        <img class="vehicle-img is-on" data-wheel="alloy" src="${carImageSrc(model.code, "alloy")}" alt="${alt} with alloy wheels" onerror="vehicleImgFailed(this)" />
+        ${hasSteel ? `<img class="vehicle-img" data-wheel="steel" src="${carImageSrc(model.code, "steel")}" alt="${alt} with steel wheels" onerror="vehicleImgFailed(this)" />` : ""}
+        ${hasSteel ? `<span class="vehicle-tag no-print" aria-live="polite">Alloy wheels</span>` : ""}
+      </div>
+      ${hasSteel ? `<p class="vehicle-hint no-print">Hover or tap the Alloy / Steel rows to preview the wheels</p>` : ""}
+    </div>
+    <div class="legacy-wheels hidden">${renderSpotlightWheelArtwork(hasSteel)}</div>`;
+}
+
+function vehicleImgFailed(img) {
+  const col = img.closest(".vehicle-col");
+  if (!col) return;
+  if (img.dataset.wheel === "steel") {
+    img.remove();
+    col.querySelector(".vehicle-tag")?.remove();
+    col.querySelector(".vehicle-hint")?.remove();
+    col.querySelectorAll(".wheel-row").forEach(r => r.classList.remove("wheel-row"));
+    document.querySelectorAll("#spotlightCard .wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
+    return;
+  }
+  col.querySelector(".vehicle-stage")?.classList.add("hidden");
+  col.querySelector(".legacy-wheels")?.classList.remove("hidden");
+  document.querySelectorAll("#spotlightCard .wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
+}
+
+function showVehicleWheel(wheel, sticky) {
+  const card = document.getElementById("spotlightCard");
+  if (!card) return;
+  const img = card.querySelector(`.vehicle-img[data-wheel="${wheel}"]`);
+  if (!img) return;
+  if (sticky) spotWheel = wheel;
+  card.querySelectorAll(".vehicle-img").forEach(i => i.classList.toggle("is-on", i === img));
+  const tag = card.querySelector(".vehicle-tag");
+  if (tag) tag.textContent = wheel === "steel" ? "Steel wheels" : "Alloy wheels";
+  card.querySelectorAll(".wheel-row").forEach(r => r.classList.toggle("active", r.dataset.wheel === spotWheel));
+}
+
 function renderSpotlightWheelArtwork(hasSteel) {
   const w = getWheelAssets();
   if (hasSteel) {
@@ -473,6 +531,7 @@ function printActiveSpec() {
   window.print();
 }
 function renderSpotlight(model) {
+  if (model && renderSpotlight.lastCode !== model.code) { spotWheel = "alloy"; renderSpotlight.lastCode = model.code; }
   const spotlightEl = document.getElementById("spotlightSection");
   if (!model) {
     spotlightEl.classList.add("hidden");
@@ -488,8 +547,8 @@ function renderSpotlight(model) {
   const hubCoverHtml = hubCoverVariant
     ? `<span class="font-mono text-base sm:text-lg font-bold text-slate-100">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
     : `<span class="font-mono text-xs sm:text-sm text-slate-400">Standard OEM cap / bolt spec</span>`;
-  const tRow = (label, html) => `
-            <div class="grid grid-cols-12 items-center px-3.5 py-3 gap-2">
+  const tRow = (label, html, wheel) => `
+            <div class="grid grid-cols-12 items-center px-3.5 py-3 gap-2${wheel ? " wheel-row" : ""}"${wheel ? ` data-wheel="${wheel}"` : ""}>
               <span class="col-span-5 sm:col-span-4 text-slate-300 font-mono text-xs sm:text-sm leading-snug">${label}</span>
               <div class="col-span-7 sm:col-span-8">${html}</div>
             </div>`;
@@ -499,8 +558,9 @@ function renderSpotlight(model) {
   const wheelRows = (label, raw) => {
     const t = (raw || "").trim();
     const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
-    if (two) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1])) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`));
-    return tRow(`${label} \u2013 Final torque`, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false));
+    const w = label.startsWith("Steel") ? "steel" : "alloy";
+    if (two) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1]), w) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
+    return tRow(`${label} \u2013 Final torque`, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), w);
   };
   const plainRows = v => {
     const two = (v.alloy || "").trim().match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
@@ -532,10 +592,10 @@ function renderSpotlight(model) {
         </span>
       </div>
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-6 pt-8 sm:pt-9 pb-5 items-center">
-        <div class="lg:col-span-4 flex items-center justify-center">
-          ${renderSpotlightWheelArtwork(hasAnySteel)}
+        <div class="vehicle-col lg:col-span-5 flex flex-col items-center justify-center">
+          ${renderVehicleStage(model, hasAnySteel)}
         </div>
-        <div class="lg:col-span-8 space-y-3">
+        <div class="lg:col-span-7 space-y-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             Model ${escapeHtml(model.code)} — ${escapeHtml(model.name)} (${escapeHtml(model.years)}) ${fuelBadge(model, true)}
           </h2>
@@ -562,6 +622,7 @@ function renderSpotlight(model) {
       </div>
     </div>
   `;
+  showVehicleWheel(spotWheel, false);
 }
 // =========================================================================
 // BROWSER  (body type pills -> series pills -> generations)
@@ -969,6 +1030,19 @@ window.addEventListener("DOMContentLoaded", () => {
   applyBrandUI();
   setTorqueUnit(torqueUnit);
   navRemember();
+  const spotEl = document.getElementById("spotlightSection");
+  spotEl.addEventListener("mouseover", e => {
+    const row = e.target.closest(".wheel-row");
+    if (row) showVehicleWheel(row.dataset.wheel, false);
+  });
+  spotEl.addEventListener("mouseout", e => {
+    const row = e.target.closest(".wheel-row");
+    if (row && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".wheel-row"))) showVehicleWheel(spotWheel, false);
+  });
+  spotEl.addEventListener("click", e => {
+    const row = e.target.closest(".wheel-row");
+    if (row) showVehicleWheel(row.dataset.wheel, true);
+  });
   document.getElementById("brandMbBtn").addEventListener("click", () => switchBrand("mb"));
   document.getElementById("brandSmartBtn").addEventListener("click", () => switchBrand("smart"));
   const focusSearch = () => {
