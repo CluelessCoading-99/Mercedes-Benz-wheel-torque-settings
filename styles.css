@@ -630,4 +630,18 @@ body > main { flex: 1 0 auto; }
 .wheel-row { cursor: pointer; transition: background .15s ease; position: relative; }
 .wheel-row:hover { background: color-mix(in srgb, var(--accent-primary) 8%, transparent); }
 .wheel-row.active::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--accent-primary); }
-@media print { .vehicle-stage { display: none !important; } .legacy-wheels { display: block !important; } .wheel-row { background: none !important; } .wheel-row::before { display: none !important; } }
+@media print {
+  .wheel-row { background: none !important; }
+  .wheel-row::before { display: none !important; }
+  .vehicle-stage { display: block !important; width: 100%; max-width: 520px; margin: 0 auto; }
+  .vehicle-stage.hidden { display: none !important; }
+  .vehicle-img:not(.is-on) { display: none !important; }
+  .vehicle-img { transition: none !important; opacity: 1 !important; }
+  .vehicle-frame::after { display: none !important; }
+  #spotlightCard .vehicle-frame { background: #000 !important; border: 1px solid #6b7280 !important; }
+  #spotlightCard .vehicle-tag { background: #fff !important; color: #111827 !important; border: 1px solid #111827 !important; }
+  .vehicle-hint { display: none !important; }
+  .vehicle-stage:not(.hidden) ~ .legacy-wheels { display: none !important; }
+  .vehicle-stage.hidden ~ .legacy-wheels { display: block !important; }
+  .legacy-steel { display: none !important; }
+}

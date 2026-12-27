@@ -112,7 +112,7 @@ function renderVehicleStage(model, hasSteel) {
       <div class="vehicle-frame" style="--car-focus:${CAR_FOCUS_Y}">
         <img class="vehicle-img is-on" data-wheel="alloy" src="${carImageSrc(model.code, "alloy")}" alt="${alt} with alloy wheels" onerror="vehicleImgFailed(this)" />
         ${hasSteel ? `<img class="vehicle-img" data-wheel="steel" src="${carImageSrc(model.code, "steel")}" alt="${alt} with steel wheels" onerror="vehicleImgFailed(this)" />` : ""}
-        ${hasSteel ? `<span class="vehicle-tag no-print" aria-live="polite">Alloy wheels</span>` : ""}
+        ${hasSteel ? `<span class="vehicle-tag print-tag" aria-live="polite">Alloy wheels</span>` : ""}
       </div>
       ${hasSteel ? `<p class="vehicle-hint no-print">Hover or tap the Alloy / Steel rows to preview the wheels</p>` : ""}
     </div>
@@ -152,7 +152,7 @@ function renderSpotlightWheelArtwork(hasSteel) {
   if (hasSteel) {
     return `
       <div class="flex items-center justify-center gap-3 py-2 px-1 min-h-[155px]">
-        <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0">
+        <div class="legacy-steel relative w-32 h-32 sm:w-36 sm:h-36 shrink-0">
           <img
             src="${w.steelSrc}"
             alt="${w.steelAlt}"
@@ -528,8 +528,10 @@ function escapeHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function printActiveSpec() {
+  showVehicleWheel(spotWheel, false);
   window.print();
 }
+window.addEventListener("beforeprint", () => showVehicleWheel(spotWheel, false));
 function renderSpotlight(model) {
   if (model && renderSpotlight.lastCode !== model.code) { spotWheel = "alloy"; renderSpotlight.lastCode = model.code; }
   const spotlightEl = document.getElementById("spotlightSection");
