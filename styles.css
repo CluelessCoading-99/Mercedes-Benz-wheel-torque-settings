@@ -603,3 +603,16 @@ body > main { flex: 1 0 auto; }
   .series-pill.sub { padding: 7px 12px; font-size: 13px; }
 }
 @media print { #bodyPills, #seriesRow { display: none !important; } }
+
+/* Home screen */
+.home-hero { position: relative; overflow: hidden; border: 1px solid rgba(148,163,184,.28); border-radius: 1.1rem; padding: 30px 28px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 12%, transparent), rgba(11,15,20,.55) 60%); }
+.home-hero .home-hero-body { position: relative; z-index: 1; max-width: 62ch; }
+.home-hero .browse-sub { margin-top: 8px; }
+.home-title { font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 800; color: #fff; letter-spacing: -.01em; line-height: 1.15; margin-top: 4px; }
+.home-reminders { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.reminder-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; color: #cbd5e1;
+  background: rgba(15,23,32,.75); border: 1px solid rgba(148,163,184,.3); }
+.reminder-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 8px var(--accent-primary); }
+@media (max-width: 640px) { .home-hero { padding: 22px 18px; } .reminder-chip { font-size: 12px; padding: 5px 10px; } }
+@media print { .home-hero { display: none !important; } }

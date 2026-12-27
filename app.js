@@ -170,7 +170,7 @@ const BRAND_CONFIG = {
     footerStamp: "WIS WHEEL TORQUE TABLE v6.6",
     storageKey: "mb_wheel_torque_dualwheel_v7",
     recentKey: "mb_wheel_torque_recent_v1",
-    searchPlaceholder: "Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year…",
+    searchPlaceholder: "Type exact model code (e.g. 177, 205, 447, 638), model name, or year…",
     quickChips: ["177", "205", "206", "213", "447", "463", "638"],
     categories: [
       { id: "all", label: "All Passenger Models" },
@@ -188,7 +188,7 @@ const BRAND_CONFIG = {
     footerStamp: "SMART WHEEL TORQUE TABLE v6.6",
     storageKey: "smart_wheel_torque_v4",
     recentKey: "smart_wheel_torque_recent_v1",
-    searchPlaceholder: "Type smart model or chassis (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)…",
+    searchPlaceholder: "Type smart model code (e.g. HX11, HC11, HY11, #1, #3, #5, 450.3/4, 453)…",
     quickChips: ["HX11", "HC11", "HY11", "450.3/4", "451.3/4", "452.3/4", "453", "454.0"],
     categories: [
       { id: "all", label: "All smart Models" },
@@ -238,7 +238,7 @@ function updateSearchPlaceholder() {
   if (!input) return;
   const small = window.matchMedia("(max-width: 640px)").matches;
   input.placeholder = small
-    ? (activeBrand === "smart" ? "Search smart model or chassis…" : "Search chassis, model or year…")
+    ? (activeBrand === "smart" ? "Search smart model…" : "Search model or code…")
     : BRAND_CONFIG[activeBrand].searchPlaceholder;
 }
 window.matchMedia("(max-width: 640px)").addEventListener("change", updateSearchPlaceholder);
@@ -537,7 +537,7 @@ function renderSpotlight(model) {
         </div>
         <div class="lg:col-span-8 space-y-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            Chassis ${escapeHtml(model.code)} — ${escapeHtml(model.name)} (${escapeHtml(model.years)}) ${fuelBadge(model, true)}
+            Model ${escapeHtml(model.code)} — ${escapeHtml(model.name)} (${escapeHtml(model.years)}) ${fuelBadge(model, true)}
           </h2>
           <div class="rounded-xl border border-slate-700/80 bg-slate-950/60 divide-y divide-slate-800/90 text-xs sm:text-sm">
             ${torqueRowsHtml}
@@ -596,7 +596,7 @@ function fuelBadge(model, large) {
   const f = getFuel(model);
   if (!FUEL_LABELS[f]) return "";
   const bolt = f === "hybrid" ? "" : "\u26A1 ";
-  return `<span class="fuel-badge fuel-${f}${large ? " lg" : ""}" title="${f === "ev-option" ? "This chassis also covers an electric version" : f === "ev" ? "Fully electric" : "Hybrid"}">${bolt}${FUEL_LABELS[f]}</span>`;
+  return `<span class="fuel-badge fuel-${f}${large ? " lg" : ""}" title="${f === "ev-option" ? "This model also covers an electric version" : f === "ev" ? "Fully electric" : "Hybrid"}">${bolt}${FUEL_LABELS[f]}</span>`;
 }
 
 function startYear(model) {
@@ -648,6 +648,12 @@ function getGroupList() {
   return [...counts.keys()]
     .sort((x, y) => orderIndex(order, x) - orderIndex(order, y) || x.localeCompare(y))
     .map(name => ({ name, count: counts.get(name) }));
+}
+
+function getPopularModels() {
+  const codes = BRAND_CONFIG[activeBrand].quickChips || [];
+  const cur = getCurrentModels();
+  return codes.map(c => cur.find(m => m.code === c)).filter(Boolean);
 }
 
 function getAllModels() {
@@ -820,23 +826,23 @@ function renderApp() {
   const currentList = getCurrentModels();
   const q = searchQuery.trim();
   const mode = q ? "search" : (showAll ? "all" : (activeBody && activeSeries ? "series" : (activeBody ? "body" : "home")));
-  const list = mode === "search" ? getFilteredModels() : (mode === "all" ? (activeGroup ? getAllModels().filter(m => getGroupName(m) === activeGroup) : getAllModels()) : (mode === "series" ? getSeriesModels(activeSeries, activeBody) : []));
+  const list = mode === "home" ? getPopularModels() : mode === "search" ? getFilteredModels() : (mode === "all" ? (activeGroup ? getAllModels().filter(m => getGroupName(m) === activeGroup) : getAllModels()) : (mode === "series" ? getSeriesModels(activeSeries, activeBody) : []));
   const gridEl = document.getElementById("modelsGrid");
   const emptyEl = document.getElementById("emptyState");
   const headEl = document.getElementById("browseHeader");
   const total = currentList.length;
   const summaryEl = document.getElementById("resultSummary");
   if (mode === "home") {
-    summaryEl.innerHTML = `<span class="font-semibold text-petronas">${total}</span> chassis in database`;
+    summaryEl.innerHTML = `<span class="font-semibold text-petronas">${total}</span> models in database`;
   } else if (mode === "all") {
     summaryEl.innerHTML = activeGroup
-      ? `<span class="font-semibold text-petronas">${list.length}</span> chassis in ${escapeHtml(activeGroup)}`
-      : `Showing all <span class="font-semibold text-petronas">${total}</span> chassis`;
+      ? `<span class="font-semibold text-petronas">${list.length}</span> models in ${escapeHtml(activeGroup)}`
+      : `Showing all <span class="font-semibold text-petronas">${total}</span> models`;
   } else if (mode === "body") {
     const n = currentList.filter(m => getBodies(m).includes(activeBody)).length;
-    summaryEl.innerHTML = `<span class="font-semibold text-petronas">${n}</span> chassis in ${escapeHtml(activeBody)}`;
+    summaryEl.innerHTML = `<span class="font-semibold text-petronas">${n}</span> models in ${escapeHtml(activeBody)}`;
   } else {
-    summaryEl.innerHTML = `Showing <span class="font-semibold text-petronas">${list.length}</span> of ${total} chassis`;
+    summaryEl.innerHTML = `Showing <span class="font-semibold text-petronas">${list.length}</span> of ${total} models`;
   }
   document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
   const spotlightModel = selectedSpotlightCode
@@ -847,7 +853,7 @@ function renderApp() {
   renderBrowsePills();
   if (mode === "all") {
     headEl.classList.remove("hidden");
-    headEl.innerHTML = `<p class="browse-crumb">${activeGroup ? "Show all" : "Full list"}</p><h2 class="browse-title">${activeGroup ? escapeHtml(activeGroup) : "All chassis"}</h2><p class="browse-sub">${activeGroup ? "Select a generation to open its spec sheet." : "Grouped by letter, oldest to newest. Use Jump to above to show just one group."}</p>`;
+    headEl.innerHTML = `<p class="browse-crumb">${activeGroup ? "Show all" : "Full list"}</p><h2 class="browse-title">${activeGroup ? escapeHtml(activeGroup) : "All models"}</h2><p class="browse-sub">${activeGroup ? "Select a generation to open its spec sheet." : "Grouped by letter, oldest to newest. Use Jump to above to show just one group."}</p>`;
   } else if (mode === "series") {
     headEl.classList.remove("hidden");
     headEl.innerHTML = `<p class="browse-crumb">${escapeHtml(activeBody)}</p><h2 class="browse-title">${escapeHtml(activeSeries)}</h2><p class="browse-sub">Select a generation to open its spec sheet</p>`;
@@ -856,7 +862,21 @@ function renderApp() {
     headEl.innerHTML = `<div class="browse-prompt"><p class="browse-prompt-title">Now choose a series</p><p class="browse-sub">These are the series that include ${escapeHtml(activeBody)} models.</p></div>`;
   } else if (mode === "home") {
     headEl.classList.remove("hidden");
-    headEl.innerHTML = `<div class="browse-prompt"><p class="browse-prompt-title">Select a body type above</p><p class="browse-sub">Then choose the series and generation to open its wheel torque spec sheet. You can also search by chassis code, model name or year.</p></div>`;
+    headEl.innerHTML = `
+      <div class="home-hero">
+        ${renderGhostBrandWatermark("spotlight")}
+        <div class="home-hero-body">
+          <p class="browse-crumb">Wheel torque reference</p>
+          <h2 class="home-title">What are you working on?</h2>
+          <p class="browse-sub">Pick a body type above, tap <strong>Show all</strong> to see every model, or search by model code, name or year.</p>
+          <div class="home-reminders">
+            <span class="reminder-chip">Clean threads only</span>
+            <span class="reminder-chip">Do not oil</span>
+            <span class="reminder-chip">Tighten crosswise in star sequence</span>
+            <span class="reminder-chip">Use a calibrated torque wrench</span>
+          </div>
+        </div>
+      </div>`;
   } else {
     headEl.classList.add("hidden");
     headEl.innerHTML = "";
@@ -876,7 +896,9 @@ function renderApp() {
   const wheelAssets = getWheelAssets();
   const groupCounts = tally(list, getGroupName);
   gridEl.innerHTML = list.map((model, i) => {
-    const head = mode === "all" && !activeGroup && (i === 0 || getGroupName(list[i - 1]) !== getGroupName(model))
+    const head = mode === "home" && i === 0
+      ? `<div class="group-head"><span class="group-name">Popular models</span></div>`
+      : mode === "all" && !activeGroup && (i === 0 || getGroupName(list[i - 1]) !== getGroupName(model))
       ? `<div class="group-head"><span class="group-name">${escapeHtml(getGroupName(model))}</span><span class="series-count">${groupCounts.get(getGroupName(model))}</span></div>` : "";
     const isSelected = spotlightModel?.code === model.code;
     const primary = model.variants[0] || { alloy: "", steel: "" };
@@ -892,7 +914,7 @@ function renderApp() {
         ${renderGhostBrandWatermark("card")}
         <div class="relative z-10 min-w-0 space-y-2">
           <div>
-            <h3 class="font-extrabold text-white text-base group-hover:text-petronas transition truncate">Chassis ${escapeHtml(model.code)}</h3>
+            <h3 class="font-extrabold text-white text-base group-hover:text-petronas transition truncate">Model ${escapeHtml(model.code)}</h3>
             <p class="text-xs text-slate-300 truncate">${escapeHtml(model.name)}</p>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">

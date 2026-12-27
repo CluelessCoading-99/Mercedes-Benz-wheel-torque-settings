@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9.0" />
+  <link rel="stylesheet" href="styles.css?v=9.1" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -123,7 +123,7 @@
             type="text"
             id="searchInput"
             autocomplete="off"
-            placeholder="Type exact chassis code (e.g. 177, 205, 447, 638), model name, or year... (Press /)"
+            placeholder="Type exact model code (e.g. 177, 205, 447, 638), model name, or year... (Press /)"
             class="w-full pl-10 pr-32 py-3 rounded-xl bg-slate-950/85 border border-slate-700/90 focus:border-petronas focus:outline-none text-sm text-white placeholder-slate-400 transition"
           />
           <button
@@ -178,8 +178,8 @@
     <section id="modelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
     <div id="emptyState" class="hidden rounded-2xl border border-steelBorder carbon-panel p-10 text-center space-y-3">
-      <p class="text-base font-bold text-white">No matching chassis or model found for "<span id="emptyQueryText" class="text-petronas"></span>"</p>
-      <p class="text-xs text-slate-400">Try a chassis number (e.g. 177, 205, 447), a model name (e.g. GLC, Viano), a body type (e.g. SUV) or a year (e.g. 2019).</p>
+      <p class="text-base font-bold text-white">No matching model found for "<span id="emptyQueryText" class="text-petronas"></span>"</p>
+      <p class="text-xs text-slate-400">Try a model code (e.g. 177, 205, 447), a model name (e.g. GLC, Viano), a body type (e.g. SUV) or a year (e.g. 2019).</p>
       <div id="emptySuggestions" class="pt-1"></div>
       <button type="button" id="emptyResetBtn" class="px-4 py-2 rounded-xl bg-petronas text-obsidian font-mono text-xs font-bold hover:opacity-90 transition">
         Reset Search &amp; Filters
@@ -195,8 +195,8 @@
     </div>
   </footer>
 
-  <script src="models.js?v=9.0"></script>
-  <script src="app.js?v=9.0"></script>
+  <script src="models.js?v=9.1"></script>
+  <script src="app.js?v=9.1"></script>
 </body>
 </html>
 
