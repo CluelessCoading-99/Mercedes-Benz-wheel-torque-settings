@@ -5,14 +5,6 @@
   --accent-primary: #00d2be;
   --accent-secondary: #009e8f;
 }
-
-html[data-theme="christmas"] { --bg-base:#07131f; --bg-grad-a:rgba(56,189,248,.14); --bg-grad-b:rgba(15,41,66,.95); --accent-primary:#38bdf8; --accent-secondary:#22c55e; }
-html[data-theme="spring"]    { --bg-base:#091712; --bg-grad-a:rgba(244,114,182,.12); --bg-grad-b:rgba(6,78,59,.75); --accent-primary:#f472b6; --accent-secondary:#34d399; }
-html[data-theme="summer"]    { --bg-base:#121108; --bg-grad-a:rgba(250,204,21,.13); --bg-grad-b:rgba(120,53,15,.55); --accent-primary:#facc15; --accent-secondary:#f59e0b; }
-html[data-theme="autumn"]    { --bg-base:#140d07; --bg-grad-a:rgba(217,119,6,.15); --bg-grad-b:rgba(120,53,15,.72); --accent-primary:#f59e0b; --accent-secondary:#d97706; }
-html[data-theme="halloween"] { --bg-base:#0f0917; --bg-grad-a:rgba(234,88,12,.14); --bg-grad-b:rgba(59,7,100,.72); --accent-primary:#fb923c; --accent-secondary:#a855f7; }
-html[data-theme="bonfire"]   { --bg-base:#160a06; --bg-grad-a:rgba(249,115,22,.18); --bg-grad-b:rgba(124,45,18,.75); --accent-primary:#fb923c; --accent-secondary:#facc15; }
-
 /* =========================================================
    PAGE BACKGROUND: dark teal-black + carbon weave + glow
    ========================================================= */
@@ -30,7 +22,6 @@ body {
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0, 0 0, 0 0;
   background-attachment: fixed;
 }
-
 /* Faint Mercedes stars in the left / right margins */
 body::before {
   content: "";
@@ -44,7 +35,6 @@ body::before {
   -webkit-mask-image: linear-gradient(90deg, #000 0, #000 9%, transparent 16%, transparent 84%, #000 91%, #000 100%);
           mask-image: linear-gradient(90deg, #000 0, #000 9%, transparent 16%, transparent 84%, #000 91%, #000 100%);
 }
-
 /* =========================================================
    HEADER: dark-metal slanted panel + teal accent line
    ========================================================= */
@@ -62,7 +52,6 @@ body::before {
   box-shadow: 0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06);
   overflow: hidden;
 }
-
 /* teal line running along the top, right of the metal panel */
 .petronas-banner::before {
   content: "";
@@ -77,7 +66,6 @@ body::before {
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 55%, transparent);
 }
 .petronas-banner::after { display: none; }
-
 /* silver bevel + dark brushed inner panel */
 .banner-metal {
   position: absolute;
@@ -98,7 +86,6 @@ body::before {
     linear-gradient(160deg, #2b323a 0%, #161c23 55%, #0d1217 100%);
   clip-path: polygon(0 0, calc(100% - 8px) 0, calc(100% - var(--slant) - 5px) 100%, 0 100%);
 }
-
 /* Title: two lines, big, with soft shadow */
 #headerTitle {
   font-size: 1.55rem;
@@ -107,7 +94,6 @@ body::before {
   text-shadow: 0 2px 6px rgba(0,0,0,.65);
 }
 #headerTitle span { display: block; text-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 45%, transparent); }
-
 /* Large star emblem (no ring) */
 #brandHeaderEmblem {
   width: 4rem; height: 4rem;
@@ -117,22 +103,17 @@ body::before {
   padding: 0;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
 }
-
 /* Header controls: darker rounded-rect pills */
-.petronas-banner [role="group"],
-.petronas-banner #seasonalToggleBtn,
-.petronas-banner #settingsCogBtn {
+.petronas-banner [role="group"], .petronas-banner #settingsCogBtn {
   background-color: rgba(10, 15, 20, .92);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.5);
 }
-
 @media (max-width: 1023px) {
   .petronas-banner { --slant: 28px; --panel-w: 100%; }
   .petronas-banner::before { left: 0; }
   #headerTitle { font-size: 1.2rem; }
   #brandHeaderEmblem { width: 3rem; height: 3rem; }
 }
-
 /* =========================================================
    SEARCH DECK + CARDS: glowing edges like the render
    ========================================================= */
@@ -141,11 +122,7 @@ body::before {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-primary) 45%, transparent), 0 0 18px color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 #searchDeck { border-color: rgba(148,163,184,.28); }
-
-#spotlightCard {
-  box-shadow: 0 0 0 3px rgba(148,163,184,.16), 0 0 34px color-mix(in srgb, var(--accent-primary) 28%, transparent), 0 18px 40px rgba(0,0,0,.6);
-}
-
+#spotlightCard { box-shadow: 0 0 0 3px rgba(148,163,184,.16), 0 0 34px color-mix(in srgb, var(--accent-primary) 28%, transparent), 0 18px 40px rgba(0,0,0,.6); }
 /* Carbon weave */
 .carbon-weave {
   background-color: #0e141b;
@@ -158,10 +135,6 @@ body::before {
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
-
-#seasonalCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
-.seasonal-surface { position: relative; }
-
 .carbon-spotlight {
   background-color: rgba(14, 20, 28, .96);
   background-image:
@@ -173,7 +146,6 @@ body::before {
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
-
 .carbon-panel {
   background-color: rgba(14, 20, 28, .94);
   background-image:
@@ -185,13 +157,6 @@ body::before {
   background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 100% 100%;
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0;
 }
-
-html:not([data-theme="petronas"]) .carbon-spotlight,
-html:not([data-theme="petronas"]) .carbon-panel {
-  background-image: linear-gradient(145deg, rgba(30,41,59,.45), rgba(11,15,20,.92));
-  background-size: 100% 100%;
-}
-
 /* =========================================================
    FOOTER BAR
    ========================================================= */
@@ -199,65 +164,16 @@ html:not([data-theme="petronas"]) .carbon-panel {
   background: linear-gradient(180deg, #0a0f15, #06090d);
   border-top: 1px solid rgba(148,163,184,.25);
 }
-
 /* =========================================================
    SEASONAL EDGES / ORNAMENTS
    ========================================================= */
-.seasonal-edge-strip {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  pointer-events: none; overflow: hidden;
-  border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem;
-  z-index: 5;
-}
-.seasonal-edge-strip svg { width: 100%; height: 100%; display: block; }
-.petronas-banner .seasonal-edge-strip { border-radius: 0; z-index: 3; }
-
-.seasonal-top-frost {
-  position: absolute; left: 0; right: 0; top: 0;
-  pointer-events: none; overflow: hidden;
-  border-top-left-radius: 1rem; border-top-right-radius: 1rem;
-  z-index: 5;
-}
-.seasonal-top-frost svg { width: 100%; height: 100%; display: block; }
-
-@keyframes hollyRock { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(3deg);} }
-@keyframes berrySparkle { 0%,100%{opacity:.45;} 50%{opacity:1;} }
-@keyframes leafBreeze { 0%,100%{transform:rotate(-2deg) translateY(0);} 50%{transform:rotate(2.5deg) translateY(-1.5px);} }
-@keyframes sunRaysSpin { from{transform:rotate(0deg);transform-origin:32px 32px;} to{transform:rotate(360deg);transform-origin:32px 32px;} }
-@keyframes sunCorePulse { 0%,100%{transform:scale(1);transform-origin:32px 32px;} 50%{transform:scale(1.04);transform-origin:32px 32px;} }
-@keyframes pumpkinRock { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(2deg);} }
-@keyframes lanternFlicker { 0%,100%{opacity:.85;} 50%{opacity:1;} }
-@keyframes blossomDrift { 0%,100%{transform:rotate(0deg);transform-origin:32px 32px;} 50%{transform:rotate(6deg);transform-origin:32px 32px;} }
-@keyframes bonfireOuter { 0%,100%{transform:scaleY(1) skewX(0deg);transform-origin:32px 42px;} 50%{transform:scaleY(1.06) skewX(1.5deg);transform-origin:32px 42px;} }
-@keyframes bonfireInner { 0%,100%{transform:scaleY(1);transform-origin:32px 42px;} 50%{transform:scaleY(1.08);transform-origin:32px 42px;} }
-@keyframes bonfireEmber { 0%,100%{opacity:.65;} 50%{opacity:1;} }
-
-.holly-rock { animation: hollyRock 4s ease-in-out infinite; transform-origin: 32px 34px; }
-.berry-sparkle { animation: berrySparkle 2.4s ease-in-out infinite; }
-.leaf-breeze { animation: leafBreeze 4.2s ease-in-out infinite; transform-origin: 28px 30px; }
-.sun-rays-spin { animation: sunRaysSpin 28s linear infinite; }
-.sun-core-pulse { animation: sunCorePulse 3.6s ease-in-out infinite; }
-.pumpkin-rock { animation: pumpkinRock 3.8s ease-in-out infinite; transform-origin: 32px 36px; }
-.lantern-flicker { animation: lanternFlicker 2.2s ease-in-out infinite; }
-.blossom-drift { animation: blossomDrift 5s ease-in-out infinite; }
-.bonfire-flame-outer { animation: bonfireOuter 1.3s ease-in-out infinite; }
-.bonfire-flame-inner { animation: bonfireInner .95s ease-in-out infinite; }
-.bonfire-ember-glow { animation: bonfireEmber 2s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .holly-rock, .berry-sparkle, .leaf-breeze, .sun-rays-spin, .sun-core-pulse, .pumpkin-rock,
-  .lantern-flicker, .blossom-drift, .bonfire-flame-outer, .bonfire-flame-inner, .bonfire-ember-glow {
-    animation: none !important;
-  }
-}
-
 @media print {
+  .fuel-badge { color: #000 !important; background: #fff !important; border: 1px solid #000 !important; }
   body { background: #fff !important; color: #111827 !important; }
-  body::before, .petronas-banner, .banner-metal, #seasonalCanvas, .no-print { display: none !important; }
+  body::before, .petronas-banner, .banner-metal, .no-print { display: none !important; }
   #printHeaderStamp { display: flex !important; }
   #spotlightCard { background: #fff !important; color: #111827 !important; border: 1px solid #9ca3af !important; box-shadow: none !important; }
 }
-
 /* ===== Render-match refinements ===== */
 .petronas-banner #headerSubtitle { display: none; }
 .petronas-banner #verifiedBadge {
@@ -269,25 +185,12 @@ html:not([data-theme="petronas"]) .carbon-panel {
 }
 .petronas-banner #verifiedBadge span:first-child { background: var(--accent-primary); }
 .petronas-banner .flex-wrap.items-center.gap-2 { align-items: flex-end; }
-
 /* Active category pill + selected card glow */
-.cat-pill.active { box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 45%, transparent); }
-article.ring-1 {
-  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 22px color-mix(in srgb, var(--accent-primary) 40%, transparent);
-}
-
+article.ring-1 { box-shadow: 0 0 0 1px var(--accent-primary), 0 0 22px color-mix(in srgb, var(--accent-primary) 40%, transparent); }
 /* Spec sheet: silver outer frame + teal inner edge */
 #spotlightCard { border-color: var(--accent-primary) !important; outline: 3px solid rgba(148,163,184,.22); outline-offset: 3px; border-radius: 1rem; }
-
 /* ===== v7.0: theme colour channels (makes bg-petronas/15, border-petronas/40 etc. work) ===== */
 :root { --accent-rgb: 0 210 190; --accent2-rgb: 0 158 143; }
-html[data-theme="christmas"] { --accent-rgb: 56 189 248;  --accent2-rgb: 34 197 94; }
-html[data-theme="spring"]    { --accent-rgb: 244 114 182; --accent2-rgb: 52 211 153; }
-html[data-theme="summer"]    { --accent-rgb: 250 204 21;  --accent2-rgb: 245 158 11; }
-html[data-theme="autumn"]    { --accent-rgb: 245 158 11;  --accent2-rgb: 217 119 6; }
-html[data-theme="halloween"] { --accent-rgb: 251 146 60;  --accent2-rgb: 168 85 247; }
-html[data-theme="bonfire"]   { --accent-rgb: 251 146 60;  --accent2-rgb: 250 204 21; }
-
 /* ===== v7.0: silver header ===== */
 .petronas-banner {
   background-color: #080c11;
@@ -296,59 +199,31 @@ html[data-theme="bonfire"]   { --accent-rgb: 251 146 60;  --accent2-rgb: 250 204
     linear-gradient(180deg, #121920 0%, #070b10 100%);
   border-bottom: 1px solid rgba(148,163,184,.40);
 }
-.banner-metal {
-  background: linear-gradient(115deg, #fbfcfd 0%, #aab4bf 22%, #f3f6f9 46%, #8b96a2 70%, #e3e8ee 100%);
-}
+.banner-metal { background: linear-gradient(115deg, #fbfcfd 0%, #aab4bf 22%, #f3f6f9 46%, #8b96a2 70%, #e3e8ee 100%); }
 .banner-metal::after {
   inset: 6px 0 6px 0;
   clip-path: polygon(0 0, calc(100% - 16px) 0, calc(100% - var(--slant) - 16px) 100%, 0 100%);
 }
-
 /* ===== v7.0: header pills like the render ===== */
-.petronas-banner [role="group"],
-.petronas-banner #seasonalToggleBtn,
-.petronas-banner #seasonalPickerBtn,
-.petronas-banner #settingsCogBtn,
-.petronas-banner #headerSearchBtn {
-  border-color: rgba(148,163,184,.38) !important;
-}
-.petronas-banner [role="group"] button,
-.petronas-banner #seasonalToggleBtn {
+.petronas-banner [role="group"], .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { border-color: rgba(148,163,184,.38) !important; }
+.petronas-banner [role="group"] button {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0;
 }
 .petronas-banner [role="group"] button { padding: 6px 14px; }
-.petronas-banner #seasonalToggleBtn { text-transform: none; padding: 7px 10px 7px 12px; }
 .petronas-banner #settingsCogBtn,
 .petronas-banner #headerSearchBtn { border-radius: .75rem; padding: 8px; }
-.petronas-banner #seasonalToggleBtn { border-radius: .75rem 0 0 .75rem; }
-.petronas-banner #seasonalPickerBtn { border-radius: 0 .75rem .75rem 0; }
-.petronas-banner #seasonalToggleBtn, .petronas-banner #seasonalPickerBtn { }
-#seasonalToggleBtn + #seasonalPickerBtn { }
 .petronas-banner .relative.inline-flex.items-center { border-radius: .75rem; }
-
 /* palette icon in place of the status dot */
-#seasonalStatusDot {
-  width: 15px !important; height: 15px !important; border-radius: 0 !important;
-  animation: none !important;
-  background: var(--accent-primary) !important;
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.1-2.2 5.1-5C22.5 5.7 17.8 2 12 2zM6.5 12a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z'/></svg>") center / contain no-repeat;
-          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.1-2.2 5.1-5C22.5 5.7 17.8 2 12 2zM6.5 12a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z'/></svg>") center / contain no-repeat;
-}
-
 /* torque badges on cards: sans, tinted teal, like the render */
 article .font-mono.tabular-nums { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; }
-.cat-pill { font-family: 'Inter', system-ui, sans-serif; }
-
 /* ===== v7.0: print ONLY the open spec sheet ===== */
 @media print {
-  header, footer, #seasonalCanvas, #searchDeck, #resultsBar, #modelsGrid, #emptyState, #toastBanner,
-  #spotlightCard .spec-label-wrap, #spotlightCard .no-print,
-  #spotlightCard .pointer-events-none, #spotlightCard .seasonal-edge-strip,
-  #spotlightCard .seasonal-top-frost, #spotlightCard .seasonal-ornament {
+  header, footer, #searchDeck, #modelsGrid, #emptyState, #toastBanner, #spotlightCard .spec-label-wrap, #spotlightCard .no-print, #spotlightCard .pointer-events-none {
     display: none !important;
+  
   }
   main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
   #spotlightSection { display: block !important; }
@@ -356,20 +231,19 @@ article .font-mono.tabular-nums { font-family: 'Inter', system-ui, sans-serif; f
     background: #fff !important; color: #111827 !important;
     border: 1px solid #6b7280 !important; outline: none !important;
     box-shadow: none !important; padding-top: 0 !important;
+  
   }
   #spotlightCard * {
     color: #111827 !important; background: transparent !important;
     border-color: #9ca3af !important; box-shadow: none !important; text-shadow: none !important;
+  
   }
   #spotlightCard img { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-
 /* ===== v7.1 ===== */
-
 /* 1. Neutral black/silver base for the default F1 theme (teal only on accents) */
 :root { --bg-base: #05080b; --bg-grad-a: rgba(148,163,184,.075); --bg-grad-b: rgba(5,8,12,.98); }
-
 /* 2. Background on its own fixed layer (fixes black band when the mobile address bar moves) */
 html { background-color: var(--bg-base); min-height: 100%; }
 body { background: none !important; background-color: transparent !important; }
@@ -392,12 +266,9 @@ body::after {
   background-position: 0 0, 0 4px, 4px -4px, -4px 0, 0 0, 0 0, 0 0;
 }
 body::before { inset: auto !important; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }
-#seasonalCanvas { height: 100vh; height: 100lvh; }
-
 /* 3. Header must not clip dropdowns */
 .petronas-banner { overflow: visible !important; }
-#settingsDropdown, #seasonalDropdown { z-index: 60; }
-
+#settingsDropdown { z-index: 60; }
 /* 4. Neutral silver panels in the default theme */
 html[data-theme="petronas"] .carbon-weave,
 html[data-theme="petronas"] .carbon-panel {
@@ -419,7 +290,6 @@ html[data-theme="petronas"] .carbon-spotlight {
 html[data-theme="petronas"] #searchDeck,
 html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,184,.30); }
 .petronas-banner { border-bottom-color: rgba(203,213,225,.45); }
-
 /* ===== v7.2: silver header + render-matched pills ===== */
 .petronas-banner {
   background-color: #596470;
@@ -428,13 +298,8 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     linear-gradient(100deg, #dfe4e9 0%, #b3bcc6 22%, #818c97 48%, #4d5761 76%, #2b333b 100%);
 }
 .petronas-banner::before { height: 4px; }
-
 /* shared dark-glass look */
-.petronas-banner [role="group"],
-.petronas-banner #seasonalToggleBtn,
-.petronas-banner #seasonalPickerBtn,
-.petronas-banner #settingsCogBtn,
-.petronas-banner #headerSearchBtn {
+.petronas-banner [role="group"], .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn {
   background: linear-gradient(180deg, #1c242c 0%, #0c1116 100%) !important;
   border: 1px solid rgba(203,213,225,.50) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.55) !important;
@@ -446,37 +311,19 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   color: #04201d !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
-.petronas-banner #seasonalToggleBtn { font-size: 14px; padding: 8px 12px 8px 14px; color: #f1f5f9; }
 .petronas-banner #settingsCogBtn,
 .petronas-banner #headerSearchBtn { padding: 9px; color: #e2e8f0; }
-.petronas-banner #seasonalToggleBtn, .petronas-banner #seasonalPickerBtn { border-radius: .8rem 0 0 .8rem; }
-.petronas-banner #seasonalPickerBtn { border-radius: 0 .8rem .8rem 0; border-left: 0 !important; }
 .petronas-banner #verifiedBadge {
   background: linear-gradient(180deg, #2a323a, #171d23);
   border: 1px solid rgba(203,213,225,.35);
   color: #d5dbe2; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: .02em;
 }
-
 /* search deck */
 #shortcutHint { display: none !important; }
 #searchInput { padding-top: .8rem; padding-bottom: .8rem; font-size: 15px; border-radius: .9rem; }
 #focusSearchBtn { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; padding: 3px 9px; border-radius: .4rem; }
 #searchDeck .quick-label { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #cbd5e1; }
-
 /* category pills */
-#categoryFilters .cat-pill {
-  padding: 9px 20px; font-size: 14px; font-weight: 600; color: #e8ecf0;
-  background: linear-gradient(180deg, #161d24 0%, #0b1015 100%);
-  border: 1px solid rgba(148,163,184,.45);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-}
-#categoryFilters .cat-pill.active {
-  color: #04201d;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 78%, #fff) 0%, var(--accent-primary) 100%);
-  border-color: color-mix(in srgb, var(--accent-primary) 80%, #fff);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 16px color-mix(in srgb, var(--accent-primary) 50%, transparent);
-}
-
 /* quick-jump chips */
 #quickChips button {
   font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 14px; color: #fff;
@@ -490,14 +337,12 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   padding: 2px 6px; border-radius: .3rem; color: #94a3b8; background: rgba(148,163,184,.18);
 }
 #recentChips button { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13px; }
-
 /* ===== v7.3: brushed metal, glossy pill centres, single-piece theme button ===== */
 :root {
   --glass: radial-gradient(ellipse 85% 140% at 50% 50%, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,0) 75%),
            linear-gradient(180deg, #1c242c 0%, #0a0f14 100%);
   --tealglass: radial-gradient(ellipse 80% 140% at 50% 42%, color-mix(in srgb, var(--accent-primary) 45%, #fff) 0%, var(--accent-primary) 50%, color-mix(in srgb, var(--accent-primary) 72%, #000) 100%);
 }
-
 /* brushed silver header */
 .petronas-banner {
   background-image:
@@ -515,44 +360,18 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     linear-gradient(115deg, #fbfcfd 0%, #aab4bf 22%, #f3f6f9 46%, #8b96a2 70%, #e3e8ee 100%);
   background-size: 480px 240px, 520px 260px, 100% 100%;
 }
-
 /* glossy centres */
-.petronas-banner [role="group"],
-.petronas-banner #themeSwitch,
-.petronas-banner #settingsCogBtn,
-.petronas-banner #headerSearchBtn { background: var(--glass) !important; }
+.petronas-banner [role="group"], .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { background: var(--glass) !important; }
 .petronas-banner [role="group"] button.bg-petronas { background: var(--tealglass) !important; }
-#categoryFilters .cat-pill { background: var(--glass); }
-#categoryFilters .cat-pill.active { background: var(--tealglass); }
 #quickChips button { background: var(--glass); }
 #recentChips button { background-image: radial-gradient(ellipse 85% 140% at 50% 50%, rgba(255,255,255,.12), transparent 75%); }
-
 /* theme button = one pill */
-.petronas-banner #themeSwitch {
-  border-radius: .85rem;
-  border: 1px solid rgba(203,213,225,.50) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.55) !important;
-}
-.petronas-banner #themeSwitch > button {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-.petronas-banner #themeSwitch > #seasonalToggleBtn { border-radius: .85rem 0 0 .85rem !important; }
-.petronas-banner #themeSwitch > #seasonalPickerBtn {
-  border-radius: 0 .85rem .85rem 0 !important;
-  border-left: 1px solid rgba(203,213,225,.28) !important;
-  align-self: stretch;
-  padding: 0 10px;
-}
-
 /* ===== v7.4: match render header details ===== */
 :root {
   --charcoal: linear-gradient(180deg, #343b43 0%, #232930 100%);
   --tealglass: radial-gradient(ellipse 62% 105% at 50% 50%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 74%),
                 linear-gradient(180deg, #5fdfd0 0%, #1fb3a4 100%);
 }
-
 /* brighter brushed silver, like the render */
 .petronas-banner {
   background-image:
@@ -566,7 +385,6 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 80%, #fff) 0%, var(--accent-primary) 45%, color-mix(in srgb, var(--accent-primary) 68%, #000) 100%);
   box-shadow: 0 0 16px color-mix(in srgb, var(--accent-primary) 55%, transparent);
 }
-
 /* title panel: thin silver bevel, carbon twill, teal glow along the bottom */
 .banner-metal {
   background-image:
@@ -583,7 +401,6 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     repeating-linear-gradient(-45deg, rgba(0,0,0,.28) 0 2px, transparent 2px 4px),
     linear-gradient(160deg, #272e36 0%, #151a20 55%, #0b0f13 100%);
 }
-
 /* verified badge: solid grey tag with globe icon, sits on top of the chamfer */
 .petronas-banner #verifiedBadge {
   border-radius: .5rem; padding: 5px 11px; gap: 7px;
@@ -597,24 +414,20 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   width: 14px; height: 14px; border-radius: 0; background: #cbd5e1;
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18'/></svg>") center / contain no-repeat;
 }
-
 /* divider between the brand and unit pills */
 .header-divider {
   width: 2px; height: 34px; margin: 0 8px; align-self: center; border-radius: 2px;
   background: linear-gradient(90deg, rgba(20,26,32,.55) 0 1px, rgba(255,255,255,.50) 1px 2px);
 }
-@media (max-width: 1023px) { .header-divider { display: none; } }
-
+@media (max-width: 1023px) {
+  .header-divider { display: none; }
+}
 /* charcoal controls with a glossy teal active segment */
-.petronas-banner [role="group"],
-.petronas-banner #themeSwitch,
-.petronas-banner #settingsCogBtn,
-.petronas-banner #headerSearchBtn {
+.petronas-banner [role="group"], .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn {
   background: var(--charcoal) !important;
   border: 1px solid rgba(0,0,0,.50) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(255,255,255,.30), 0 3px 9px rgba(0,0,0,.40) !important;
 }
-.petronas-banner #themeSwitch { border-radius: .75rem; }
 .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { border-radius: .75rem; }
 .petronas-banner [role="group"] button { color: #aeb6be; }
 .petronas-banner [role="group"] button.bg-petronas {
@@ -623,22 +436,15 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
   border: 1px solid rgba(195,255,248,.70);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
-.petronas-banner #themeSwitch > #seasonalPickerBtn { border-left: 0 !important; padding: 0 12px 0 4px; }
-
 /* ===== v7.5: full-width header row, badge beside title, muted brushing ===== */
 .petronas-banner > .relative.z-10 { max-width: none !important; padding-left: 28px; padding-right: 24px; }
-
 #titleRow { flex-wrap: nowrap; align-items: flex-end; gap: 12px; }
 #titleRow #headerTitle { white-space: nowrap; }
 #titleRow #verifiedBadge { margin-bottom: 3px; white-space: nowrap; flex-shrink: 0; }
-
 .petronas-banner [role="group"] button { padding: 6px 15px; font-size: 13.5px; }
-.petronas-banner #seasonalToggleBtn { font-size: 13.5px; padding: 7px 10px 7px 12px; }
-
 @media (min-width: 1280px) {
   #headerControls { flex-wrap: nowrap; }
 }
-
 /* subtle brushed metal */
 .petronas-banner {
   background-image:
@@ -653,7 +459,6 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.002 0.75' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.6 0 0 0.28'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
     linear-gradient(115deg, #fbfcfd 0%, #a9b3be 24%, #f1f4f7 48%, #8a95a1 72%, #e1e6eb 100%);
 }
-
 /* ===== v7.6: print only the selected spec on a clean white page ===== */
 @media print {
   @page { margin: 12mm; }
@@ -662,6 +467,7 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     background-image: none !important;
     height: auto !important;
     min-height: 0 !important;
+  
   }
   body::before, body::after { display: none !important; content: none !important; }
   #spotlightCard, #spotlightCard.carbon-spotlight {
@@ -669,20 +475,16 @@ html[data-theme="petronas"] article:not(.ring-1) { border-color: rgba(148,163,18
     background-image: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  
   }
 }
-
 /* ===== v7.7: header scrolls away; layout adapts to any screen width ===== */
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { overflow-x: clip; }
 .petronas-banner { position: relative !important; top: auto !important; }
-
 /* never let text wrap inside the pills */
-.petronas-banner [role="group"] button,
-.petronas-banner #seasonalToggleBtn,
-.petronas-banner #seasonalPickerBtn { white-space: nowrap; }
-.petronas-banner [role="group"], .petronas-banner #themeSwitch { flex-shrink: 0; }
-
+.petronas-banner [role="group"] button { white-space: nowrap; }
+.petronas-banner [role="group"] { flex-shrink: 0; }
 /* default (anything narrower than a wide laptop): title on top, controls underneath */
 #headerRow { flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 10px; }
 #headerControls { justify-content: flex-start !important; flex-wrap: wrap; gap: 8px; }
@@ -692,13 +494,11 @@ body { overflow-x: clip; }
   #headerTitle { font-size: 1.3rem; }
   #brandHeaderEmblem { width: 3.2rem; height: 3.2rem; }
 }
-
 /* wide screens: single row like the render */
 @media (min-width: 1340px) {
   #headerRow { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
   #headerControls { flex-wrap: nowrap; justify-content: flex-end !important; }
 }
-
 /* phones */
 @media (max-width: 639px) {
   .petronas-banner > .relative.z-10 { padding-left: 14px; padding-right: 14px; }
@@ -708,18 +508,94 @@ body { overflow-x: clip; }
   #brandHeaderEmblem { width: 2.8rem; height: 2.8rem; }
   #headerControls { gap: 6px; }
   .petronas-banner [role="group"] button { padding: 5px 11px; font-size: 12.5px; }
-  .petronas-banner #seasonalToggleBtn { font-size: 12.5px; padding: 6px 8px 6px 10px; }
   .petronas-banner #settingsCogBtn, .petronas-banner #headerSearchBtn { padding: 7px; }
-  #categoryFilters .cat-pill { padding: 7px 14px; font-size: 13px; }
 }
-
 /* touch screens have no "/" key */
 @media (hover: none) and (pointer: coarse) {
   #focusSearchBtn { display: none !important; }
   #clearSearchBtn { right: 10px !important; }
   #searchInput { padding-right: 4.5rem; }
 }
-
 /* big monitors: scale everything up a little so it doesn't look small */
-@media (min-width: 2200px) { html { font-size: 18px; } }
-@media (min-width: 3000px) { html { font-size: 21px; } }
+@media (min-width: 2200px) {
+  html { font-size: 18px; }
+}
+@media (min-width: 3000px) {
+  html { font-size: 21px; }
+}
+
+/* ===== v8.0: series browser ===== */
+.series-pills { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.series-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 20px; border-radius: 9999px;
+  font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #eef2f6; white-space: nowrap;
+  background: var(--glass);
+  border: 1px solid rgba(148,163,184,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.series-pill:hover { border-color: rgb(var(--accent-rgb) / .75); transform: translateY(-1px); }
+.series-pill:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.series-pill .series-count {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; min-width: 22px; text-align: center;
+  padding: 2px 7px; border-radius: 9999px; color: #94a3b8; background: rgba(148,163,184,.18);
+}
+.series-pill.active {
+  color: #04201d; background: var(--tealglass);
+  border-color: color-mix(in srgb, var(--accent-primary) 80%, #fff);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 16px color-mix(in srgb, var(--accent-primary) 50%, transparent);
+}
+.series-pill.active .series-count { color: #04201d; background: rgba(4,32,29,.18); }
+
+#browseHeader { padding: 2px 4px; }
+.browse-title { font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: .01em; }
+.browse-title::after {
+  content: ""; display: block; width: 52px; height: 3px; margin-top: 7px; border-radius: 2px;
+  background: var(--accent-primary); box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
+}
+.browse-sub { font-size: 13px; color: #94a3b8; margin-top: 8px; }
+.browse-prompt { border: 1px dashed rgba(148,163,184,.35); border-radius: 1rem; padding: 26px 20px; text-align: center; }
+.browse-prompt-title { font-size: 1.1rem; font-weight: 700; color: #e2e8f0; }
+.browse-prompt .browse-sub { max-width: 46ch; margin: 8px auto 0; }
+
+.fuel-badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: .4rem; font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+  color: #5eead4; background: rgba(0,210,190,.14); border: 1px solid rgba(0,210,190,.5); white-space: nowrap;
+}
+.fuel-badge.fuel-hybrid { color: #a7f3d0; background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.45); }
+.fuel-badge.fuel-ev-option { color: #cbd5e1; background: rgba(148,163,184,.12); border-color: rgba(148,163,184,.4); }
+.fuel-badge.lg { font-size: 12.5px; padding: 3px 10px; vertical-align: middle; margin-left: 4px; position: relative; top: -2px; }
+.all-pill { border-style: dashed; }
+.all-pill.active { border-style: solid; }
+.years-chip {
+  padding: 2px 8px; border-radius: .4rem; font-family: 'Inter', system-ui, sans-serif; font-size: 11.5px; font-weight: 700;
+  color: #e2e8f0; background: rgba(148,163,184,.16); border: 1px solid rgba(148,163,184,.32);
+}
+@media (max-width: 639px) {
+  .series-pills { gap: 7px; }
+  .series-pill { padding: 8px 13px; font-size: 13.5px; }
+  .series-pill .series-count { display: none; }
+  .petronas-banner #headerSearchBtn { display: none; }
+}
+
+/* footer sits at the bottom of the screen even when the page is short */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main, body > footer { width: 100%; }
+body > main { flex: 1 0 auto; }
+@media print { #browseHeader, #seriesPills { display: none !important; } }
+
+.body-pill { padding: 13px 16px; font-size: 15.5px; }
+.series-pill.sub { padding: 8px 16px; font-size: 14px; }
+.series-pill.sub .series-count { font-size: 10.5px; padding: 1px 6px; }
+#seriesRow { width: 100%; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,.18); }
+.pill-row-label, .browse-crumb {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8;
+}
+.pill-row-label { margin: 0 0 9px 2px; }
+.browse-crumb { color: var(--accent-primary); margin-bottom: 4px; }
+@media (max-width: 639px) {
+  .body-pill { padding: 10px 17px; font-size: 14.5px; }
+  .series-pill.sub { padding: 7px 12px; font-size: 13px; }
+}
+@media print { #bodyPills, #seriesRow { display: none !important; } }
