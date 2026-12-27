@@ -473,8 +473,8 @@ function renderSpotlight(model) {
   };
   const alloyRaw = (primaryVariant.alloy || "").trim();
   const steelRaw = (primaryVariant.steel || "").trim();
-  const wheelsDiffer = steelRaw !== "" && steelRaw !== alloyRaw;
-  const torqueRowsHtml = wheelsDiffer
+  const hasSteelSpec = steelRaw !== "";
+  const torqueRowsHtml = hasSteelSpec
     ? wheelRows("Alloy wheel", alloyRaw) + wheelRows("Steel wheel", steelRaw)
     : tRow("Stage 1 (Initial Torque)", stage1Html) + tRow("Stage 2 (Final Torque)", stage2Html);
   const brandUpper = BRAND_CONFIG[activeBrand].label.toUpperCase();
