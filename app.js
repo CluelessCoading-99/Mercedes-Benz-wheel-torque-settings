@@ -207,6 +207,8 @@ let smartModelsData = [];
 let activeBody = null;
 let activeSeries = null;
 let showAll = false;
+let navRestoring = false;
+let navCurKey = "";
 let activeGroup = null;
 let searchQuery = "";
 let selectedSpotlightCode = null;
@@ -258,6 +260,42 @@ function applyBrandUI() {
   renderBrowsePills();
   populateQuickChips();
 }
+
+// =========================================================================
+// BACK BUTTON SUPPORT  (browser history keeps each step of the browser)
+// =========================================================================
+function navSnap() {
+  return { b: activeBrand, body: activeBody, series: activeSeries, all: showAll, group: activeGroup, spot: selectedSpotlightCode, q: searchQuery };
+}
+function navPush() {
+  if (navRestoring) return;
+  const snap = navSnap();
+  const key = JSON.stringify(snap);
+  if (key === navCurKey) return;
+  try { history.pushState(snap, ""); navCurKey = key; } catch (err) { /* history not available */ }
+}
+function navRemember() {
+  if (navRestoring) return;
+  const snap = navSnap();
+  try { history.replaceState(snap, ""); navCurKey = JSON.stringify(snap); } catch (err) { /* ignore */ }
+}
+function navRestore(s) {
+  if (!s || typeof s !== "object") return;
+  navRestoring = true;
+  try {
+    if (s.b && s.b !== activeBrand) switchBrand(s.b);
+    activeBody = s.body || null;
+    activeSeries = s.series || null;
+    showAll = !!s.all;
+    activeGroup = s.group || null;
+    searchQuery = s.q || "";
+    selectedSpotlightCode = s.spot || null;
+    document.getElementById("searchInput").value = searchQuery;
+    renderApp();
+    navCurKey = JSON.stringify(navSnap());
+  } finally { navRestoring = false; }
+}
+window.addEventListener("popstate", e => navRestore(e.state));
 function switchBrand(brand) {
   if (brand !== "mb" && brand !== "smart") return;
   activeBrand = brand;
@@ -272,6 +310,7 @@ function switchBrand(brand) {
   document.getElementById("searchInput").value = "";
   applyBrandUI();
   renderApp();
+  navPush();
 }
 // =========================================================================
 // UNIT CONVERSION (Nm <-> lb-ft)
@@ -445,38 +484,39 @@ function renderSpotlight(model) {
   const hasAnySteel = model.variants.some(v => v.steel && v.steel.trim() !== "");
   const primaryVariant = model.variants[0] || { condition: "Wheel bolt", alloy: "", steel: "" };
   const hubCoverVariant = model.variants.find(v => /hub\s*cover|trim\s*cap/i.test(v.condition));
-  const twoStageMatch = (primaryVariant.alloy || "").trim().match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
   const unitLabel = torqueUnit === "lbft" ? "lb-ft" : "Nm";
-  const stage1Html = twoStageMatch
-    ? `<span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold tabular-nums">${torqueUnit === "lbft" ? nmToLbft(twoStageMatch[1]) : twoStageMatch[1]} ${unitLabel}</span>`
-    : formatTorqueBadge(primaryVariant.alloy, "alloy", true);
-  const stage2Val = twoStageMatch
-    ? `${torqueUnit === "lbft" ? nmToLbft(twoStageMatch[2]) : twoStageMatch[2]} ${unitLabel}`
-    : formatTorqueText(primaryVariant.steel || primaryVariant.alloy);
-  const stage2Html = `<span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold tabular-nums">${escapeHtml(stage2Val)}</span>`;
   const hubCoverHtml = hubCoverVariant
-    ? `<span class="font-mono text-xs text-slate-200">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
-    : `<span class="font-mono text-xs text-slate-400">Standard OEM cap / bolt spec</span>`;
+    ? `<span class="font-mono text-base sm:text-lg font-bold text-slate-100">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
+    : `<span class="font-mono text-xs sm:text-sm text-slate-400">Standard OEM cap / bolt spec</span>`;
   const tRow = (label, html) => `
-            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
-              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">\u2022 ${label}</span>
+            <div class="grid grid-cols-12 items-center px-3.5 py-3 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-300 font-mono text-xs sm:text-sm leading-snug">${label}</span>
               <div class="col-span-7 sm:col-span-8">${html}</div>
             </div>`;
   const conv = n => (torqueUnit === "lbft" ? nmToLbft(n) : n);
-  const chipAmber = n => `<span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold tabular-nums">${conv(n)} ${unitLabel}</span>`;
-  const chipTeal = txt => `<span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold tabular-nums">${escapeHtml(txt)}</span>`;
+  const chipAmber = n => `<span class="torque-chip inline-block px-3.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xl sm:text-3xl font-extrabold tabular-nums leading-tight">${conv(n)} ${unitLabel}</span>`;
+  const chipTeal = txt => `<span class="torque-chip inline-block px-3.5 py-1 rounded-lg bg-petronas/15 border border-petronas/55 text-petronas font-mono text-xl sm:text-3xl font-extrabold tabular-nums leading-tight">${escapeHtml(txt)}</span>`;
   const wheelRows = (label, raw) => {
     const t = (raw || "").trim();
     const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
     if (two) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1])) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`));
     return tRow(`${label} \u2013 Final torque`, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false));
   };
-  const alloyRaw = (primaryVariant.alloy || "").trim();
-  const steelRaw = (primaryVariant.steel || "").trim();
-  const hasSteelSpec = steelRaw !== "";
-  const torqueRowsHtml = hasSteelSpec
-    ? wheelRows("Alloy wheel", alloyRaw) + wheelRows("Steel wheel", steelRaw)
-    : tRow("Stage 1 (Initial Torque)", stage1Html) + tRow("Stage 2 (Final Torque)", stage2Html);
+  const plainRows = v => {
+    const two = (v.alloy || "").trim().match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+    const s1 = two ? chipAmber(two[1]) : ((v.alloy || "").trim() ? chipTeal(formatTorqueText(v.alloy)) : formatTorqueBadge("", "alloy", false));
+    const s2 = chipTeal(two ? `${conv(two[2])} ${unitLabel}` : formatTorqueText(v.steel || v.alloy));
+    return tRow("Stage 1 (Initial Torque)", s1) + tRow("Stage 2 (Final Torque)", s2);
+  };
+  const rowsFor = v => (v.steel || "").trim()
+    ? wheelRows("Alloy wheel", v.alloy) + wheelRows("Steel wheel", v.steel)
+    : plainRows(v);
+  const condVariants = model.variants.filter(v => v !== hubCoverVariant);
+  const showConditions = (model.showVariants || SHOWVAR_BY_CODE[model.code]) && condVariants.length > 1;
+  const torqueRowsHtml = showConditions
+    ? condVariants.map(v => `
+            <div class="px-3.5 py-2.5 bg-petronas/10 text-petronas font-mono text-xs sm:text-sm font-bold">When: ${escapeHtml(v.condition)}</div>` + rowsFor(v)).join("")
+    : rowsFor(primaryVariant);
   const brandUpper = BRAND_CONFIG[activeBrand].label.toUpperCase();
   spotlightEl.classList.remove("hidden");
   spotlightEl.innerHTML = `
@@ -502,11 +542,11 @@ function renderSpotlight(model) {
           <div class="rounded-xl border border-slate-700/80 bg-slate-950/60 divide-y divide-slate-800/90 text-xs sm:text-sm">
             ${torqueRowsHtml}
             <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
-              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Hub Cover / Trim Cap</span>
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">Hub Cover / Trim Cap</span>
               <div class="col-span-7 sm:col-span-8">${hubCoverHtml}</div>
             </div>
             <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
-              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Notes</span>
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">Notes</span>
               <span class="col-span-7 sm:col-span-8 text-slate-200 text-xs">Tighten crosswise in star sequence. Clean threads only. Do not oil.</span>
             </div>
           </div>
@@ -529,10 +569,12 @@ function renderSpotlight(model) {
 const SERIES_BY_CODE = {};
 const BODIES_BY_CODE = {};
 const FUEL_BY_CODE = {};
+const SHOWVAR_BY_CODE = {};
 [...INITIAL_MODELS, ...INITIAL_SMART_MODELS].forEach(m => {
   if (m.series) SERIES_BY_CODE[m.code] = m.series;
   if (m.bodies) BODIES_BY_CODE[m.code] = m.bodies;
   if (m.fuel) FUEL_BY_CODE[m.code] = m.fuel;
+  if (m.showVariants) SHOWVAR_BY_CODE[m.code] = true;
 });
 
 function getSeries(model) {
@@ -656,6 +698,7 @@ function selectGroup(name) {
   selectedSpotlightCode = null;
   renderApp();
   document.getElementById("browseHeader")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  navPush();
 }
 
 function toggleShowAll() {
@@ -668,6 +711,7 @@ function toggleShowAll() {
   selectedSpotlightCode = null;
   renderApp();
   if (showAll) document.getElementById("browseHeader")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  navPush();
 }
 
 function selectBody(name) {
@@ -680,6 +724,7 @@ function selectBody(name) {
   selectedSpotlightCode = null;
   renderApp();
   if (activeBody) document.getElementById("seriesRow")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  navPush();
 }
 
 function selectSeries(name) {
@@ -691,20 +736,84 @@ function selectSeries(name) {
   selectedSpotlightCode = null;
   renderApp();
   if (activeSeries) document.getElementById("browseHeader")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  navPush();
+}
+
+const SEARCH_TOKEN_RE = /[^a-z0-9.]+/;
+
+function searchTokens(m) {
+  const fuel = getFuel(m);
+  const fuelWords = fuel === "ev" ? ["ev", "electric"] : fuel === "ev-option" ? ["ev"] : fuel === "hybrid" ? ["hybrid"] : [];
+  return [m.code, `w${m.code}`, m.name, getSeries(m), ...getBodies(m), ...(m.aliases || []), ...fuelWords]
+    .join(" ").toLowerCase().split(SEARCH_TOKEN_RE).filter(Boolean);
+}
+
+function yearInRange(m, yr) {
+  const nums = String(m.years || "").match(/\d{4}|present/gi) || [];
+  if (!nums.length) return false;
+  const from = Number(nums[0]);
+  const last = nums[nums.length - 1];
+  const to = /present/i.test(last) ? new Date().getFullYear() : Number(last);
+  return yr >= from && yr <= to;
+}
+
+// score one search term against one model (0 = no match)
+function nearMatch(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
+function termScore(m, term, tokens, loose) {
+  const code = String(m.code).toLowerCase();
+  const bare = term.replace(/^#/, "");
+  if (/^(19|20)\d\d$/.test(bare)) return yearInRange(m, Number(bare)) ? 60 : (code.startsWith(bare) ? 40 : 0);
+  if (code === bare) return 300;
+  if (/^\d+(\.\d+)?$/.test(bare)) return code.startsWith(bare) ? 150 : 0;
+  if (tokens.includes(bare)) return 100;
+  if (bare.length >= 4 && tokens.some(t => t.startsWith(bare))) return 50;
+  if (bare.length >= 4 && tokens.join(" ").includes(bare)) return 10;
+  if (loose) {
+    const parts = bare.split(/[^a-z0-9.]+/).filter(Boolean);
+    let sum = 0;
+    for (const p of parts) {
+      if (p.length === 1) { if (tokens.includes(p)) sum += 3; }
+      else if (tokens.some(t => t.startsWith(p))) sum += 8;
+      else if (p.length >= 3 && tokens.some(t => nearMatch(p, t))) sum += 4;
+    }
+    return sum;
+  }
+  return 0;
+}
+
+function scoreModel(m, q, loose) {
+  const terms = q.split(/\s+/).filter(Boolean);
+  const tokens = searchTokens(m);
+  let total = 0;
+  for (const term of terms) {
+    const sc = termScore(m, term, tokens, loose);
+    if (!sc) { if (loose) continue; return 0; }
+    total += sc;
+  }
+  return total;
 }
 
 function getFilteredModels() {
-  const sourceList = getCurrentModels();
   const q = searchQuery.trim().toLowerCase();
-  return sourceList.filter(m => {
-    if (!q) return true;
-    if (/^#?\d+(\.\d+)?$/.test(q)) {
-      const normalizedCode = m.code.toLowerCase();
-      return normalizedCode === q || normalizedCode === q.replace(/^#/, "") || normalizedCode.startsWith(q);
-    }
-    const haystack = [m.code, `w${m.code}`, m.name, m.years || "", getSeries(m), ...getBodies(m), ...(m.aliases || [])].join(" ").toLowerCase();
-    return q.split(/\s+/).every(term => haystack.includes(term));
-  });
+  const list = getCurrentModels();
+  if (!q) return list;
+  return list.map(m => ({ m, s: scoreModel(m, q, false) })).filter(x => x.s > 0)
+    .sort((x, y) => y.s - x.s).map(x => x.m);
+}
+
+function getSuggestions(q) {
+  return getCurrentModels().map(m => ({ m, s: scoreModel(m, q.trim().toLowerCase(), true) })).filter(x => x.s > 0)
+    .sort((x, y) => y.s - x.s).slice(0, 5).map(x => x.m);
 }
 
 function renderApp() {
@@ -756,6 +865,11 @@ function renderApp() {
     gridEl.innerHTML = "";
     emptyEl.classList.remove("hidden");
     document.getElementById("emptyQueryText").textContent = searchQuery;
+    const sugg = getSuggestions(searchQuery);
+    const suggEl = document.getElementById("emptySuggestions");
+    suggEl.innerHTML = sugg.length
+      ? `<p class="text-xs text-slate-400 mb-2">Closest matches</p><div class="flex flex-wrap justify-center gap-2">` + sugg.map(m => `<button type="button" onclick="selectSpotlight('${escapeHtml(m.code)}')" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 hover:border-petronas/60 text-slate-200 text-xs font-semibold transition">${escapeHtml(m.code)} <span class="text-slate-400 font-normal">${escapeHtml(m.name)}</span></button>`).join("") + `</div>`
+      : "";
     return;
   }
   emptyEl.classList.add("hidden");
@@ -766,8 +880,11 @@ function renderApp() {
       ? `<div class="group-head"><span class="group-name">${escapeHtml(getGroupName(model))}</span><span class="series-count">${groupCounts.get(getGroupName(model))}</span></div>` : "";
     const isSelected = spotlightModel?.code === model.code;
     const primary = model.variants[0] || { alloy: "", steel: "" };
-    const alloyBadge = formatTorqueBadge(primary.alloy, "alloy", false);
-    const steelBadge = primary.steel
+    const variesFlag = (model.showVariants || SHOWVAR_BY_CODE[model.code]) && model.variants.filter(v => !/hub\s*cover|trim\s*cap/i.test(v.condition)).length > 1;
+    const alloyBadge = variesFlag
+      ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-semibold">Varies \u2013 see conditions</span>`
+      : formatTorqueBadge(primary.alloy, "alloy", false);
+    const steelBadge = variesFlag ? "" : primary.steel
       ? `<span class="px-2 py-0.5 rounded bg-slate-800/95 border border-slate-600/70 text-slate-200 font-mono text-xs font-semibold tabular-nums">Steel: ${escapeHtml(formatTorqueText(primary.steel))}</span>`
       : "";
     return head + `
@@ -805,9 +922,10 @@ function selectSpotlight(code) {
   selectedSpotlightCode = code;
   renderApp();
   document.getElementById("spotlightSection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  navPush();
 }
 
-function closeSpotlight() { selectedSpotlightCode = null; renderApp(); }
+function closeSpotlight() { selectedSpotlightCode = null; renderApp(); navPush(); }
 
 function populateQuickChips() {
   const chips = BRAND_CONFIG[activeBrand].quickChips;
@@ -828,6 +946,7 @@ window.addEventListener("DOMContentLoaded", () => {
   loadDatabase();
   applyBrandUI();
   setTorqueUnit(torqueUnit);
+  navRemember();
   document.getElementById("brandMbBtn").addEventListener("click", () => switchBrand("mb"));
   document.getElementById("brandSmartBtn").addEventListener("click", () => switchBrand("smart"));
   const focusSearch = () => {
@@ -935,7 +1054,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!btn) return;
     if (btn.dataset.group) selectGroup(btn.dataset.group); else selectSeries(btn.dataset.series);
   });
-  document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; selectedSpotlightCode = null; renderApp(); });
+  document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; selectedSpotlightCode = null; renderApp(); navRemember(); });
   document.getElementById("clearSearchBtn").addEventListener("click", () => { document.getElementById("searchInput").value = ""; searchQuery = ""; renderApp(); });
   document.getElementById("emptyResetBtn").addEventListener("click", () => {
     document.getElementById("searchInput").value = "";

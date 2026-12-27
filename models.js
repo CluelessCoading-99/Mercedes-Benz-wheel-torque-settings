@@ -59,7 +59,7 @@ const INITIAL_MODELS = [
 
   { code: "205", years: "2014–2021", name: "C-Class (W205)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate", "Coupe", "Convertible"], aliases: ["W205", "C43", "C63"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 130 Nm", steel: "" }] },
 
-  { code: "206", years: "2021–Present", name: "C-Class (W206)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate"], aliases: ["W206", "S206", "C43"], variants: [{ condition: "Engine 254 / 654", alloy: "65 then 130 Nm", steel: "" }, { condition: "Engine 139 / ME10", alloy: "75 then 150 Nm", steel: "" }] },
+  { code: "206", years: "2021–Present", name: "C-Class (W206)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate"], aliases: ["W206", "S206", "C43"], showVariants: true, variants: [{ condition: "Engines 254 / 654 without ME10 (hybrid)", alloy: "65 then 130 Nm", steel: "" }, { condition: "Engines 254 / 654 / 139 with ME10 (hybrid)", alloy: "75 then 150 Nm", steel: "" }] },
 
   { code: "207", years: "2009–2017", name: "E-Class Coupe / Cabrio (C207)", category: "passenger", series: "E-Class", bodies: ["Coupe", "Convertible"], aliases: ["C207", "A207"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
 
@@ -253,3 +253,9 @@ const SERIES_GROUPS = [
   { name: "Van / MPV", series: ["V-Class / Viano", "R-Class"] },
   { name: "EQ Electric", series: ["EQ Electric"] }
 ];
+
+// =========================================================================
+// showVariants: true  -> the spec sheet lists EVERY condition of that model
+// (e.g. different engines) under a "When: ..." heading, and its card says
+// "Varies - see conditions". Without it only the first variant is shown.
+// =========================================================================
