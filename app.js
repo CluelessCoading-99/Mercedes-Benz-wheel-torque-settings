@@ -207,6 +207,7 @@ let smartModelsData = [];
 let activeBody = null;
 let activeSeries = null;
 let showAll = false;
+let activeGroup = null;
 let searchQuery = "";
 let selectedSpotlightCode = null;
 let lastRecordedSpotlightCode = null;
@@ -264,6 +265,7 @@ function switchBrand(brand) {
   activeBody = null;
   activeSeries = null;
   showAll = false;
+  activeGroup = null;
   searchQuery = "";
   selectedSpotlightCode = null;
   lastRecordedSpotlightCode = null;
@@ -455,6 +457,26 @@ function renderSpotlight(model) {
   const hubCoverHtml = hubCoverVariant
     ? `<span class="font-mono text-xs text-slate-200">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
     : `<span class="font-mono text-xs text-slate-400">Standard OEM cap / bolt spec</span>`;
+  const tRow = (label, html) => `
+            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
+              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">\u2022 ${label}</span>
+              <div class="col-span-7 sm:col-span-8">${html}</div>
+            </div>`;
+  const conv = n => (torqueUnit === "lbft" ? nmToLbft(n) : n);
+  const chipAmber = n => `<span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/45 text-amber-300 font-mono text-xs font-bold tabular-nums">${conv(n)} ${unitLabel}</span>`;
+  const chipTeal = txt => `<span class="px-2.5 py-0.5 rounded bg-petronas/15 border border-petronas/50 text-petronas font-mono text-xs font-bold tabular-nums">${escapeHtml(txt)}</span>`;
+  const wheelRows = (label, raw) => {
+    const t = (raw || "").trim();
+    const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+    if (two) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1])) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`));
+    return tRow(`${label} \u2013 Final torque`, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false));
+  };
+  const alloyRaw = (primaryVariant.alloy || "").trim();
+  const steelRaw = (primaryVariant.steel || "").trim();
+  const wheelsDiffer = steelRaw !== "" && steelRaw !== alloyRaw;
+  const torqueRowsHtml = wheelsDiffer
+    ? wheelRows("Alloy wheel", alloyRaw) + wheelRows("Steel wheel", steelRaw)
+    : tRow("Stage 1 (Initial Torque)", stage1Html) + tRow("Stage 2 (Final Torque)", stage2Html);
   const brandUpper = BRAND_CONFIG[activeBrand].label.toUpperCase();
   spotlightEl.classList.remove("hidden");
   spotlightEl.innerHTML = `
@@ -478,14 +500,7 @@ function renderSpotlight(model) {
             Chassis ${escapeHtml(model.code)} — ${escapeHtml(model.name)} (${escapeHtml(model.years)}) ${fuelBadge(model, true)}
           </h2>
           <div class="rounded-xl border border-slate-700/80 bg-slate-950/60 divide-y divide-slate-800/90 text-xs sm:text-sm">
-            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
-              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Stage 1 (Initial Torque)</span>
-              <div class="col-span-7 sm:col-span-8">${stage1Html}</div>
-            </div>
-            <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
-              <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Stage 2 (Final Torque)</span>
-              <div class="col-span-7 sm:col-span-8">${stage2Html}</div>
-            </div>
+            ${torqueRowsHtml}
             <div class="grid grid-cols-12 items-center px-3.5 py-2 gap-2">
               <span class="col-span-5 sm:col-span-4 text-slate-400 font-mono text-xs">• Hub Cover / Trim Cap</span>
               <div class="col-span-7 sm:col-span-8">${hubCoverHtml}</div>
@@ -573,10 +588,32 @@ function getSeriesList(body) {
     .map(name => ({ name, count: counts.get(name) }));
 }
 
+const GROUP_BY_SERIES = {};
+SERIES_GROUPS.forEach(g => g.series.forEach(s => { GROUP_BY_SERIES[s] = g.name; }));
+
+function getGroupName(model) {
+  const s = getSeries(model);
+  return activeBrand === "smart" ? s : (GROUP_BY_SERIES[s] || "Other");
+}
+
+function getGroupOrder() {
+  return activeBrand === "smart" ? SERIES_ORDER_SMART : SERIES_GROUPS.map(g => g.name);
+}
+
+function getGroupList() {
+  const counts = tally(getCurrentModels(), getGroupName);
+  const order = getGroupOrder();
+  return [...counts.keys()]
+    .sort((x, y) => orderIndex(order, x) - orderIndex(order, y) || x.localeCompare(y))
+    .map(name => ({ name, count: counts.get(name) }));
+}
+
 function getAllModels() {
-  const order = activeBrand === "smart" ? SERIES_ORDER_SMART : SERIES_ORDER_MB;
+  const gOrder = getGroupOrder();
+  const sOrder = activeBrand === "smart" ? SERIES_ORDER_SMART : SERIES_ORDER_MB;
   return [...getCurrentModels()].sort((x, y) =>
-    orderIndex(order, getSeries(x)) - orderIndex(order, getSeries(y)) ||
+    orderIndex(gOrder, getGroupName(x)) - orderIndex(gOrder, getGroupName(y)) ||
+    orderIndex(sOrder, getSeries(x)) - orderIndex(sOrder, getSeries(y)) ||
     startYear(x) - startYear(y) ||
     String(x.code).localeCompare(String(y.code), undefined, { numeric: true }));
 }
@@ -599,8 +636,14 @@ function renderBrowsePills() {
   const searching = Boolean(searchQuery.trim());
   const allPill = `<button type="button" data-all="1" aria-pressed="${!searching && showAll}" class="series-pill body-pill all-pill${!searching && showAll ? " active" : ""}"><span>Show all</span><span class="series-count">${getCurrentModels().length}</span></button>`;
   bodyEl.innerHTML = allPill + getBodyList().map(b => pillHtml("body", b.name, b.count, !searching && !showAll && b.name === activeBody, "body-pill")).join("");
-  if (activeBody && !searching && !showAll) {
+  const labelEl = document.getElementById("seriesRowLabel");
+  if (showAll && !searching) {
     rowEl.classList.remove("hidden");
+    labelEl.textContent = "Jump to";
+    seriesEl.innerHTML = getGroupList().map(g => pillHtml("group", g.name, g.count, g.name === activeGroup, "sub")).join("");
+  } else if (activeBody && !searching) {
+    rowEl.classList.remove("hidden");
+    labelEl.textContent = "Series";
     seriesEl.innerHTML = getSeriesList(activeBody).map(s => pillHtml("series", s.name, s.count, s.name === activeSeries, "sub")).join("");
   } else {
     rowEl.classList.add("hidden");
@@ -608,8 +651,16 @@ function renderBrowsePills() {
   }
 }
 
+function selectGroup(name) {
+  activeGroup = activeGroup === name ? null : name;
+  selectedSpotlightCode = null;
+  renderApp();
+  document.getElementById("browseHeader")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function toggleShowAll() {
   showAll = !showAll;
+  activeGroup = null;
   activeBody = null;
   activeSeries = null;
   searchQuery = "";
@@ -621,6 +672,7 @@ function toggleShowAll() {
 
 function selectBody(name) {
   showAll = false;
+  activeGroup = null;
   activeBody = activeBody === name ? null : name;
   activeSeries = null;
   searchQuery = "";
@@ -632,6 +684,7 @@ function selectBody(name) {
 
 function selectSeries(name) {
   showAll = false;
+  activeGroup = null;
   activeSeries = activeSeries === name ? null : name;
   searchQuery = "";
   document.getElementById("searchInput").value = "";
@@ -658,7 +711,7 @@ function renderApp() {
   const currentList = getCurrentModels();
   const q = searchQuery.trim();
   const mode = q ? "search" : (showAll ? "all" : (activeBody && activeSeries ? "series" : (activeBody ? "body" : "home")));
-  const list = mode === "search" ? getFilteredModels() : (mode === "all" ? getAllModels() : (mode === "series" ? getSeriesModels(activeSeries, activeBody) : []));
+  const list = mode === "search" ? getFilteredModels() : (mode === "all" ? (activeGroup ? getAllModels().filter(m => getGroupName(m) === activeGroup) : getAllModels()) : (mode === "series" ? getSeriesModels(activeSeries, activeBody) : []));
   const gridEl = document.getElementById("modelsGrid");
   const emptyEl = document.getElementById("emptyState");
   const headEl = document.getElementById("browseHeader");
@@ -667,7 +720,9 @@ function renderApp() {
   if (mode === "home") {
     summaryEl.innerHTML = `<span class="font-semibold text-petronas">${total}</span> chassis in database`;
   } else if (mode === "all") {
-    summaryEl.innerHTML = `Showing all <span class="font-semibold text-petronas">${total}</span> chassis`;
+    summaryEl.innerHTML = activeGroup
+      ? `<span class="font-semibold text-petronas">${list.length}</span> chassis in ${escapeHtml(activeGroup)}`
+      : `Showing all <span class="font-semibold text-petronas">${total}</span> chassis`;
   } else if (mode === "body") {
     const n = currentList.filter(m => getBodies(m).includes(activeBody)).length;
     summaryEl.innerHTML = `<span class="font-semibold text-petronas">${n}</span> chassis in ${escapeHtml(activeBody)}`;
@@ -683,7 +738,7 @@ function renderApp() {
   renderBrowsePills();
   if (mode === "all") {
     headEl.classList.remove("hidden");
-    headEl.innerHTML = `<p class="browse-crumb">Full list</p><h2 class="browse-title">All chassis</h2><p class="browse-sub">Grouped by series, oldest to newest. Select a generation to open its spec sheet.</p>`;
+    headEl.innerHTML = `<p class="browse-crumb">${activeGroup ? "Show all" : "Full list"}</p><h2 class="browse-title">${activeGroup ? escapeHtml(activeGroup) : "All chassis"}</h2><p class="browse-sub">${activeGroup ? "Select a generation to open its spec sheet." : "Grouped by letter, oldest to newest. Use Jump to above to show just one group."}</p>`;
   } else if (mode === "series") {
     headEl.classList.remove("hidden");
     headEl.innerHTML = `<p class="browse-crumb">${escapeHtml(activeBody)}</p><h2 class="browse-title">${escapeHtml(activeSeries)}</h2><p class="browse-sub">Select a generation to open its spec sheet</p>`;
@@ -705,14 +760,17 @@ function renderApp() {
   }
   emptyEl.classList.add("hidden");
   const wheelAssets = getWheelAssets();
-  gridEl.innerHTML = list.map(model => {
+  const groupCounts = tally(list, getGroupName);
+  gridEl.innerHTML = list.map((model, i) => {
+    const head = mode === "all" && !activeGroup && (i === 0 || getGroupName(list[i - 1]) !== getGroupName(model))
+      ? `<div class="group-head"><span class="group-name">${escapeHtml(getGroupName(model))}</span><span class="series-count">${groupCounts.get(getGroupName(model))}</span></div>` : "";
     const isSelected = spotlightModel?.code === model.code;
     const primary = model.variants[0] || { alloy: "", steel: "" };
     const alloyBadge = formatTorqueBadge(primary.alloy, "alloy", false);
     const steelBadge = primary.steel
       ? `<span class="px-2 py-0.5 rounded bg-slate-800/95 border border-slate-600/70 text-slate-200 font-mono text-xs font-semibold tabular-nums">Steel: ${escapeHtml(formatTorqueText(primary.steel))}</span>`
       : "";
-    return `
+    return head + `
       <article onclick="selectSpotlight('${escapeHtml(model.code)}')" class="carbon-panel group cursor-pointer hover:border-petronas/75 border ${isSelected ? 'border-petronas ring-1 ring-petronas/40' : 'border-steelBorder'} rounded-2xl p-4 pb-4 flex items-center justify-between gap-3 transition-all duration-200 shadow-lg relative overflow-hidden">
         ${renderGhostBrandWatermark("card")}
         <div class="relative z-10 min-w-0 space-y-2">
@@ -874,7 +932,8 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("seriesPills").addEventListener("click", (e) => {
     const btn = e.target.closest(".series-pill");
-    if (btn) selectSeries(btn.dataset.series);
+    if (!btn) return;
+    if (btn.dataset.group) selectGroup(btn.dataset.group); else selectSeries(btn.dataset.series);
   });
   document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; selectedSpotlightCode = null; renderApp(); });
   document.getElementById("clearSearchBtn").addEventListener("click", () => { document.getElementById("searchInput").value = ""; searchQuery = ""; renderApp(); });

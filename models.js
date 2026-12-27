@@ -236,3 +236,20 @@ const BODY_ORDER = ["Hatchback", "Saloon", "Estate", "Coupe", "Convertible", "SU
 //   ev-option  = chassis also covers an electric version -> "EV version" badge
 // Leave the field out for ordinary petrol / diesel models.
 // =========================================================================
+
+// =========================================================================
+// SHOW ALL GROUPS - the letter groups used by the "Show all" pill
+// (like XENTRY: A / B, C, E, S ...). Each group lists the series inside it.
+// A series not listed here appears under "Other". smart uses one group per series.
+// =========================================================================
+const SERIES_GROUPS = [
+  { name: "A / B", series: ["A-Class", "B-Class"] },
+  { name: "C", series: ["C-Class"] },
+  { name: "CL / CLA / CLS", series: ["CLA", "CL / CLK / CLE", "CLS"] },
+  { name: "E", series: ["E-Class"] },
+  { name: "S / Maybach", series: ["S-Class / Maybach"] },
+  { name: "SUV", series: ["GLA / GLB", "GLC / GLK", "M-Class / GLE / GLS", "G-Class"] },
+  { name: "Sports", series: ["SL", "SLK / SLC", "AMG GT / SLS / SLR"] },
+  { name: "Van / MPV", series: ["V-Class / Viano", "R-Class"] },
+  { name: "EQ Electric", series: ["EQ Electric"] }
+];
