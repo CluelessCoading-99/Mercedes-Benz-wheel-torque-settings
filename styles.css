@@ -628,6 +628,7 @@ body > main { flex: 1 0 auto; }
   letter-spacing: .06em; text-transform: uppercase; color: var(--accent-primary); background: rgba(5,8,12,.78); border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, transparent); }
 .vehicle-hint { margin-top: 8px; text-align: center; font-size: 11.5px; color: #94a3b8; }
 .wheel-row { cursor: pointer; transition: background .15s ease; position: relative; }
+.gen-head { cursor: pointer; }
 .wheel-row:hover { background: color-mix(in srgb, var(--accent-primary) 8%, transparent); }
 .wheel-row.active::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--accent-primary); }
 @media print {

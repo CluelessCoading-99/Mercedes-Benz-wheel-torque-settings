@@ -150,7 +150,7 @@ const INITIAL_MODELS = [
   { code: "460", years: "1979–1992", name: "G-Class Classic (W460)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W460", "G-Wagen"], variants: [{ condition: "Wheel bolts", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Wheel nuts", alloy: "150 Nm", steel: "180 Nm" }] },
 
 
-  { code: "463", years: "1989–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W463", "G63", "G500"], variants: [{ condition: "Gen 1 (1989–2018)", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Gen 2 (2019–Present)", alloy: "150 Nm", steel: "180 Nm" }] },
+  { code: "463", years: "1989–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W463", "G63", "G500"], variants: [{ condition: "Gen 1 (1989–2018)", photo: "gen1", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Gen 2 (2019–Present)", photo: "gen2", alloy: "150 Nm", steel: "180 Nm" }] },
 
   { code: "465", years: "2024–Present", name: "G-Class Electric / Hybrid (W465)", category: "suv", series: "G-Class", bodies: ["SUV"], fuel: "ev", aliases: ["W465", "G580", "EQG", "Electric G"], variants: [{ condition: "Alloy Wheel", alloy: "150 Nm", steel: "" }] },
 

@@ -105,16 +105,45 @@ function carImageSrc(code, wheel) {
 
 let spotWheel = "alloy";
 
+// Photos a model needs: one set (alloy + optional steel) normally, or one set per
+// variant that has a `photo` tag (e.g. 463 gen1 / gen2 -> 463-gen1-alloy.webp ...).
+function vehiclePhotoSets(model) {
+  const hub = v => /hub\s*cover|trim\s*cap/i.test(v.condition);
+  const vs = model.variants.filter(v => !hub(v));
+  const tagged = vs.filter(v => v.photo);
+  if (!tagged.length) return [{ photo: "", label: "", steel: vs.some(v => (v.steel || "").trim()) }];
+  const seen = new Set(), sets = [];
+  tagged.forEach(v => {
+    if (seen.has(v.photo)) return;
+    seen.add(v.photo);
+    sets.push({ photo: v.photo, label: v.condition.replace(/\s*\(.*\)\s*$/, ""), steel: !!(v.steel || "").trim() });
+  });
+  return sets;
+}
+
 function renderVehicleStage(model, hasSteel) {
   const alt = escapeHtml(model.name);
+  const sets = vehiclePhotoSets(model);
+  const multi = sets.length > 1 || sets[0].photo;
+  const anySteel = sets.some(s => s.steel);
+  let imgs = "";
+  sets.forEach((s, i) => {
+    const lab = escapeHtml(s.label);
+    ["alloy", "steel"].forEach(w => {
+      if (w === "steel" && !s.steel) return;
+      const key = s.photo ? `${s.photo}-${w}` : w;
+      const first = i === 0 && w === "alloy";
+      imgs += `<img class="vehicle-img${first ? " is-on" : ""}" data-key="${key}" data-wheel="${w}" data-photo="${s.photo}" data-label="${lab}" src="${carImageSrc(model.code, key)}" alt="${alt}${lab ? " " + lab : ""} with ${w} wheels" decoding="async" fetchpriority="${first ? "high" : "low"}" onerror="vehicleImgFailed(this)" />`;
+    });
+  });
+  const showTag = anySteel || multi;
   return `
-    <div class="vehicle-stage" data-has-steel="${hasSteel ? "1" : "0"}">
+    <div class="vehicle-stage" data-has-steel="${anySteel ? "1" : "0"}">
       <div class="vehicle-frame" style="--car-focus:${CAR_FOCUS_Y}">
-        <img class="vehicle-img is-on" data-wheel="alloy" src="${carImageSrc(model.code, "alloy")}" alt="${alt} with alloy wheels" decoding="async" fetchpriority="high" onerror="vehicleImgFailed(this)" />
-        ${hasSteel ? `<img class="vehicle-img" data-wheel="steel" src="${carImageSrc(model.code, "steel")}" alt="${alt} with steel wheels" decoding="async" fetchpriority="low" onerror="vehicleImgFailed(this)" />` : ""}
-        ${hasSteel ? `<span class="vehicle-tag print-tag" aria-live="polite">Alloy wheels</span>` : ""}
+        ${imgs}
+        ${showTag ? `<span class="vehicle-tag print-tag" aria-live="polite">Alloy wheels</span>` : ""}
       </div>
-      ${hasSteel ? `<p class="vehicle-hint no-print">Hover or tap the Alloy / Steel rows to preview the wheels</p>` : ""}
+      ${showTag ? `<p class="vehicle-hint no-print">${multi ? "Hover or tap a generation or wheel row to preview the vehicle" : "Hover or tap the Alloy / Steel rows to preview the wheels"}</p>` : ""}
     </div>
     <div class="legacy-wheels hidden">${renderSpotlightWheelArtwork(hasSteel)}</div>`;
 }
@@ -122,37 +151,51 @@ function renderVehicleStage(model, hasSteel) {
 function vehicleImgFailed(img) {
   const col = img.closest(".vehicle-col");
   if (!col) return;
-  if (img.dataset.wheel === "steel") {
+  const card = document.getElementById("spotlightCard");
+  const key = img.dataset.key;
+  const isPrimary = img.dataset.wheel === "alloy" && !col.querySelector(".vehicle-img[data-wheel=\"alloy\"]:not([data-key=\"" + key + "\"])") ;
+  const dropRows = () => card && card.querySelectorAll(".wheel-row").forEach(r => {
+    if (r.dataset.wheel === img.dataset.wheel && (r.dataset.photo || "") === (img.dataset.photo || "")) r.classList.remove("wheel-row", "active");
+  });
+  if (img.dataset.wheel === "steel" || !isPrimary) {
     img.remove();
-    col.querySelector(".vehicle-tag")?.remove();
-    col.querySelector(".vehicle-hint")?.remove();
-    col.querySelectorAll(".wheel-row").forEach(r => r.classList.remove("wheel-row"));
-    document.querySelectorAll("#spotlightCard .wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
+    dropRows();
+    if (!col.querySelector(".vehicle-img[data-wheel=\"steel\"]") && !img.dataset.photo) {
+      col.querySelector(".vehicle-tag")?.remove();
+      col.querySelector(".vehicle-hint")?.remove();
+      card && card.querySelectorAll(".wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
+    }
     return;
   }
   col.querySelector(".vehicle-stage")?.classList.add("hidden");
   col.querySelector(".legacy-wheels")?.classList.remove("hidden");
-  document.querySelectorAll("#spotlightCard .wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
+  card && card.querySelectorAll(".wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
 }
 
 let vehicleWanted = "alloy";
+let spotPhoto = "";
+let vehicleWantedPhoto = "";
 
-function showVehicleWheel(wheel, sticky) {
+function showVehicleWheel(wheel, sticky, photo) {
   const card = document.getElementById("spotlightCard");
   if (!card) return;
-  const img = card.querySelector(`.vehicle-img[data-wheel="${wheel}"]`);
+  if (photo === undefined) photo = spotPhoto;
+  const find = (w, p) => card.querySelector(`.vehicle-img[data-wheel="${w}"][data-photo="${p}"]`);
+  let img = find(wheel, photo);
+  if (!img && wheel === "steel") { wheel = "alloy"; img = find(wheel, photo); }
   if (!img) return;
-  if (sticky) spotWheel = wheel;
+  if (sticky) { spotWheel = wheel; spotPhoto = photo; }
   vehicleWanted = wheel;
-  card.querySelectorAll(".wheel-row").forEach(r => r.classList.toggle("active", r.dataset.wheel === spotWheel));
+  vehicleWantedPhoto = photo;
+  card.querySelectorAll(".wheel-row").forEach(r => r.classList.toggle("active", r.dataset.wheel === spotWheel && (r.dataset.photo || "") === spotPhoto));
   const tag = card.querySelector(".vehicle-tag");
-  const name = wheel === "steel" ? "Steel wheels" : "Alloy wheels";
+  const name = (img.dataset.label ? img.dataset.label + " \u00b7 " : "") + (wheel === "steel" ? "Steel wheels" : "Alloy wheels");
   const stage = card.querySelector(".vehicle-stage");
   if (!img.complete || !img.naturalWidth) {
     // photo still downloading: keep the current photo on screen instead of fading to black
     if (tag) tag.textContent = name + " \u2013 loading\u2026";
     stage?.classList.add("is-loading");
-    img.addEventListener("load", () => { if (vehicleWanted === wheel) showVehicleWheel(wheel, false); }, { once: true });
+    img.addEventListener("load", () => { if (vehicleWanted === wheel && vehicleWantedPhoto === photo) showVehicleWheel(wheel, false, photo); }, { once: true });
     return;
   }
   stage?.classList.remove("is-loading");
@@ -547,7 +590,7 @@ function printActiveSpec() {
 }
 window.addEventListener("beforeprint", () => showVehicleWheel(spotWheel, false));
 function renderSpotlight(model) {
-  if (model && renderSpotlight.lastCode !== model.code) { spotWheel = "alloy"; renderSpotlight.lastCode = model.code; }
+  if (model && renderSpotlight.lastCode !== model.code) { spotWheel = "alloy"; spotPhoto = (vehiclePhotoSets(model)[0] || {}).photo || ""; renderSpotlight.lastCode = model.code; }
   const spotlightEl = document.getElementById("spotlightSection");
   if (!model) {
     spotlightEl.classList.add("hidden");
@@ -563,38 +606,39 @@ function renderSpotlight(model) {
   const hubCoverHtml = hubCoverVariant
     ? `<span class="font-mono text-base sm:text-lg font-bold text-slate-100">${escapeHtml(formatTorqueText(hubCoverVariant.alloy))}</span>`
     : `<span class="font-mono text-xs sm:text-sm text-slate-400">Standard OEM cap / bolt spec</span>`;
-  const tRow = (label, html, wheel) => `
-            <div class="grid grid-cols-12 items-center px-3.5 py-3 gap-2${wheel ? " wheel-row" : ""}"${wheel ? ` data-wheel="${wheel}"` : ""}>
+  const tRow = (label, html, wheel, photo) => `
+            <div class="grid grid-cols-12 items-center px-3.5 py-3 gap-2${wheel ? " wheel-row" : ""}"${wheel ? ` data-wheel="${wheel}" data-photo="${photo || ""}"` : ""}>
               <span class="col-span-5 sm:col-span-4 text-slate-300 font-mono text-xs sm:text-sm leading-snug">${label}</span>
               <div class="col-span-7 sm:col-span-8">${html}</div>
             </div>`;
   const conv = n => (torqueUnit === "lbft" ? nmToLbft(n) : n);
   const chipAmber = n => `<span class="torque-chip inline-block px-3.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xl sm:text-3xl font-extrabold tabular-nums leading-tight">${conv(n)} ${unitLabel}</span>`;
   const chipTeal = txt => `<span class="torque-chip inline-block px-3.5 py-1 rounded-lg bg-petronas/15 border border-petronas/55 text-petronas font-mono text-xl sm:text-3xl font-extrabold tabular-nums leading-tight">${escapeHtml(txt)}</span>`;
-  const wheelRows = (label, raw) => {
+  const wheelRows = (label, raw, photo) => {
     const t = (raw || "").trim();
     const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
     const w = label.startsWith("Steel") ? "steel" : "alloy";
-    if (two && two[1] !== two[2]) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1]), w) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
-    if (two) return tRow(label, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
-    return tRow(label, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), w);
+    if (two && two[1] !== two[2]) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1]), w, photo) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`), w, photo);
+    if (two) return tRow(label, chipTeal(`${conv(two[2])} ${unitLabel}`), w, photo);
+    return tRow(label, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), w, photo);
   };
   const plainRows = v => {
     const t = (v.alloy || "").trim();
     const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
-    if (two && two[1] !== two[2]) return tRow("Stage 1 (Initial Torque)", chipAmber(two[1])) + tRow("Stage 2 (Final Torque)", chipTeal(`${conv(two[2])} ${unitLabel}`));
+    const pw = v.photo ? "alloy" : undefined;
+    if (two && two[1] !== two[2]) return tRow("Stage 1 (Initial Torque)", chipAmber(two[1]), pw, v.photo) + tRow("Stage 2 (Final Torque)", chipTeal(`${conv(two[2])} ${unitLabel}`), pw, v.photo);
     // single torque (or both stages the same): show one row only
-    if (two) return tRow("Torque", chipTeal(`${conv(two[2])} ${unitLabel}`));
-    return tRow("Torque", t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false));
+    if (two) return tRow("Torque", chipTeal(`${conv(two[2])} ${unitLabel}`), pw, v.photo);
+    return tRow("Torque", t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), pw, v.photo);
   };
   const rowsFor = v => (v.steel || "").trim()
-    ? wheelRows("Alloy wheel", v.alloy) + wheelRows("Steel wheel", v.steel)
+    ? wheelRows("Alloy wheel", v.alloy, v.photo) + wheelRows("Steel wheel", v.steel, v.photo)
     : plainRows(v);
   const condVariants = model.variants.filter(v => v !== hubCoverVariant);
   const showConditions = (model.showVariants || SHOWVAR_BY_CODE[model.code]) && condVariants.length > 1;
   const torqueRowsHtml = showConditions
     ? condVariants.map(v => `
-            <div class="px-3.5 py-2.5 bg-petronas/10 text-petronas font-mono text-xs sm:text-sm font-bold">When: ${escapeHtml(v.condition)}</div>` + rowsFor(v)).join("")
+            <div class="px-3.5 py-2.5 bg-petronas/10 text-petronas font-mono text-xs sm:text-sm font-bold${v.photo ? " gen-head" : ""}"${v.photo ? ` data-photo="${v.photo}"` : ""}>When: ${escapeHtml(v.condition)}</div>` + rowsFor(v)).join("")
     : rowsFor(primaryVariant);
   const brandUpper = BRAND_CONFIG[activeBrand].label.toUpperCase();
   spotlightEl.classList.remove("hidden");
@@ -1050,17 +1094,21 @@ window.addEventListener("DOMContentLoaded", () => {
   setTorqueUnit(torqueUnit);
   navRemember();
   const spotEl = document.getElementById("spotlightSection");
+  const rowOf = e => e.target.closest(".wheel-row, .gen-head");
+  const rowView = row => row.classList.contains("gen-head")
+    ? [spotWheel, row.dataset.photo || ""]
+    : [row.dataset.wheel, row.dataset.photo || ""];
   spotEl.addEventListener("mouseover", e => {
-    const row = e.target.closest(".wheel-row");
-    if (row) showVehicleWheel(row.dataset.wheel, false);
+    const row = rowOf(e);
+    if (row) showVehicleWheel(...rowView(row).slice(0, 1), false, rowView(row)[1]);
   });
   spotEl.addEventListener("mouseout", e => {
-    const row = e.target.closest(".wheel-row");
-    if (row && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".wheel-row"))) showVehicleWheel(spotWheel, false);
+    const row = rowOf(e);
+    if (row && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".wheel-row, .gen-head"))) showVehicleWheel(spotWheel, false, spotPhoto);
   });
   spotEl.addEventListener("click", e => {
-    const row = e.target.closest(".wheel-row");
-    if (row) showVehicleWheel(row.dataset.wheel, true);
+    const row = rowOf(e);
+    if (row) showVehicleWheel(...rowView(row).slice(0, 1), true, rowView(row)[1]);
   });
   document.getElementById("brandMbBtn").addEventListener("click", () => switchBrand("mb"));
   document.getElementById("brandSmartBtn").addEventListener("click", () => switchBrand("smart"));
