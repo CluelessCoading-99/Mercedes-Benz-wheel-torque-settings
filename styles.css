@@ -645,3 +645,6 @@ body > main { flex: 1 0 auto; }
   .vehicle-stage.hidden ~ .legacy-wheels { display: block !important; }
   .legacy-steel { display: none !important; }
 }
+
+.vehicle-stage.is-loading .vehicle-tag { animation: tagPulse 1.1s ease-in-out infinite; }
+@keyframes tagPulse { 50% { opacity: .45; } }

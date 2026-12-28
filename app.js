@@ -110,8 +110,8 @@ function renderVehicleStage(model, hasSteel) {
   return `
     <div class="vehicle-stage" data-has-steel="${hasSteel ? "1" : "0"}">
       <div class="vehicle-frame" style="--car-focus:${CAR_FOCUS_Y}">
-        <img class="vehicle-img is-on" data-wheel="alloy" src="${carImageSrc(model.code, "alloy")}" alt="${alt} with alloy wheels" onerror="vehicleImgFailed(this)" />
-        ${hasSteel ? `<img class="vehicle-img" data-wheel="steel" src="${carImageSrc(model.code, "steel")}" alt="${alt} with steel wheels" onerror="vehicleImgFailed(this)" />` : ""}
+        <img class="vehicle-img is-on" data-wheel="alloy" src="${carImageSrc(model.code, "alloy")}" alt="${alt} with alloy wheels" decoding="async" fetchpriority="high" onerror="vehicleImgFailed(this)" />
+        ${hasSteel ? `<img class="vehicle-img" data-wheel="steel" src="${carImageSrc(model.code, "steel")}" alt="${alt} with steel wheels" decoding="async" fetchpriority="low" onerror="vehicleImgFailed(this)" />` : ""}
         ${hasSteel ? `<span class="vehicle-tag print-tag" aria-live="polite">Alloy wheels</span>` : ""}
       </div>
       ${hasSteel ? `<p class="vehicle-hint no-print">Hover or tap the Alloy / Steel rows to preview the wheels</p>` : ""}
@@ -135,16 +135,29 @@ function vehicleImgFailed(img) {
   document.querySelectorAll("#spotlightCard .wheel-row").forEach(r => r.classList.remove("wheel-row", "active"));
 }
 
+let vehicleWanted = "alloy";
+
 function showVehicleWheel(wheel, sticky) {
   const card = document.getElementById("spotlightCard");
   if (!card) return;
   const img = card.querySelector(`.vehicle-img[data-wheel="${wheel}"]`);
   if (!img) return;
   if (sticky) spotWheel = wheel;
-  card.querySelectorAll(".vehicle-img").forEach(i => i.classList.toggle("is-on", i === img));
-  const tag = card.querySelector(".vehicle-tag");
-  if (tag) tag.textContent = wheel === "steel" ? "Steel wheels" : "Alloy wheels";
+  vehicleWanted = wheel;
   card.querySelectorAll(".wheel-row").forEach(r => r.classList.toggle("active", r.dataset.wheel === spotWheel));
+  const tag = card.querySelector(".vehicle-tag");
+  const name = wheel === "steel" ? "Steel wheels" : "Alloy wheels";
+  const stage = card.querySelector(".vehicle-stage");
+  if (!img.complete || !img.naturalWidth) {
+    // photo still downloading: keep the current photo on screen instead of fading to black
+    if (tag) tag.textContent = name + " \u2013 loading\u2026";
+    stage?.classList.add("is-loading");
+    img.addEventListener("load", () => { if (vehicleWanted === wheel) showVehicleWheel(wheel, false); }, { once: true });
+    return;
+  }
+  stage?.classList.remove("is-loading");
+  card.querySelectorAll(".vehicle-img").forEach(i => i.classList.toggle("is-on", i === img));
+  if (tag) tag.textContent = name;
 }
 
 function renderSpotlightWheelArtwork(hasSteel) {
@@ -561,14 +574,17 @@ function renderSpotlight(model) {
     const t = (raw || "").trim();
     const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
     const w = label.startsWith("Steel") ? "steel" : "alloy";
-    if (two) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1]), w) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
-    return tRow(`${label} \u2013 Final torque`, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), w);
+    if (two && two[1] !== two[2]) return tRow(`${label} \u2013 Stage 1 (Initial)`, chipAmber(two[1]), w) + tRow(`${label} \u2013 Stage 2 (Final)`, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
+    if (two) return tRow(label, chipTeal(`${conv(two[2])} ${unitLabel}`), w);
+    return tRow(label, t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false), w);
   };
   const plainRows = v => {
-    const two = (v.alloy || "").trim().match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
-    const s1 = two ? chipAmber(two[1]) : ((v.alloy || "").trim() ? chipTeal(formatTorqueText(v.alloy)) : formatTorqueBadge("", "alloy", false));
-    const s2 = chipTeal(two ? `${conv(two[2])} ${unitLabel}` : formatTorqueText(v.steel || v.alloy));
-    return tRow("Stage 1 (Initial Torque)", s1) + tRow("Stage 2 (Final Torque)", s2);
+    const t = (v.alloy || "").trim();
+    const two = t.match(/^(\d+)\s*then\s*(\d+)\s*Nm$/i);
+    if (two && two[1] !== two[2]) return tRow("Stage 1 (Initial Torque)", chipAmber(two[1])) + tRow("Stage 2 (Final Torque)", chipTeal(`${conv(two[2])} ${unitLabel}`));
+    // single torque (or both stages the same): show one row only
+    if (two) return tRow("Torque", chipTeal(`${conv(two[2])} ${unitLabel}`));
+    return tRow("Torque", t ? chipTeal(formatTorqueText(t)) : formatTorqueBadge("", "alloy", false));
   };
   const rowsFor = v => (v.steel || "").trim()
     ? wheelRows("Alloy wheel", v.alloy) + wheelRows("Steel wheel", v.steel)
