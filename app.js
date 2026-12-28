@@ -287,7 +287,8 @@ let lastRecordedSpotlightCode = null;
 let torqueUnit = "nm";
 let recentLookups = { mb: [], smart: [] };
 function getCurrentModels() {
-  return activeBrand === "smart" ? smartModelsData : modelsData;
+  const list = activeBrand === "smart" ? smartModelsData : modelsData;
+  return typeof HIDDEN_CODES !== "undefined" ? list.filter(m => !HIDDEN_CODES.includes(m.code)) : list;
 }
 function buildCombinedBackupPayload() {
   return {

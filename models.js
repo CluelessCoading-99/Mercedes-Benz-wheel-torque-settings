@@ -152,7 +152,6 @@ const INITIAL_MODELS = [
 
   { code: "463", years: "1989–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W463", "G63", "G500"], variants: [{ condition: "Gen 1 (1989–2018)", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Gen 2 (2019–Present)", alloy: "150 Nm", steel: "180 Nm" }] },
 
-  { code: "464", years: "2022–Present", name: "G-Class Professional (W464)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W464", "Professional"], variants: [{ condition: "Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "Wheel Nut", alloy: "150 Nm", steel: "" }] },
   { code: "465", years: "2024–Present", name: "G-Class Electric / Hybrid (W465)", category: "suv", series: "G-Class", bodies: ["SUV"], fuel: "ev", aliases: ["W465", "G580", "EQG", "Electric G"], variants: [{ condition: "Alloy Wheel", alloy: "150 Nm", steel: "" }] },
 
   { code: "638", years: "1996–2003", name: "Viano / V-Class Passenger (W638)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], aliases: ["W638", "Viano", "V-Class"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "140 Nm" }] },
@@ -227,6 +226,9 @@ const SERIES_ORDER_SMART = [
 // BODY TYPE ORDER - the big first-level pills. Every model has a
 // bodies: ["Saloon", "Estate", ...] field; a model can appear under several.
 // =========================================================================
+// Models listed here stay in the data but are hidden from the site (e.g. not yet released).
+// To show one again, delete its code from this list.
+const HIDDEN_CODES = ["244"];
 const BODY_ORDER = ["Hatchback", "Saloon", "Estate", "Coupe", "Convertible", "SUV", "Van / MPV"];
 
 // =========================================================================
