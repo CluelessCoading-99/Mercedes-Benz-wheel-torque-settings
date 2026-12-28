@@ -281,7 +281,7 @@ const BRAND_CONFIG = {
     titleHtml: `MERCEDES-BENZ <span class="text-petronas">WHEEL TORQUE</span>`,
     subtitle: "Passenger Vehicle Fastener Reference",
     badgeText: "WIS FASTENER REFERENCE • R.H VERIFIED",
-    footerStamp: "WIS WHEEL TORQUE TABLE v6.6",
+    footerStamp: "WIS WHEEL TORQUE TABLE v9.7",
     storageKey: "mb_wheel_torque_dualwheel_v7",
     recentKey: "mb_wheel_torque_recent_v1",
     searchPlaceholder: "Type exact model code (e.g. 177, 205, 447, 638), model name, or year…",
