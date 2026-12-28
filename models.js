@@ -151,7 +151,7 @@ const INITIAL_MODELS = [
 
   { code: "461", years: "1992–2019", name: "G-Class Pur / Worker (W461)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W461", "G-Wagen", "Pur"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }] },
 
-  { code: "463", years: "1990–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W463", "G63", "G500"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }, { condition: "As of 2019", alloy: "150 Nm", steel: "150 Nm" }] },
+  { code: "463", years: "2019–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W463", "G63", "G500"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }, { condition: "As of 2019", alloy: "150 Nm", steel: "150 Nm" }] },
 
   { code: "464", years: "2022–Present", name: "G-Class Professional (W464)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W464", "Professional"], variants: [{ condition: "Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "Wheel Nut", alloy: "150 Nm", steel: "" }] },
 
