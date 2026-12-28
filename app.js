@@ -877,7 +877,7 @@ function termScore(m, term, tokens, loose) {
 }
 
 function scoreModel(m, q, loose) {
-  const terms = q.split(/\s+/).filter(Boolean);
+  const terms = q.split(SEARCH_TOKEN_RE).filter(Boolean);
   const tokens = searchTokens(m);
   let total = 0;
   for (const term of terms) {

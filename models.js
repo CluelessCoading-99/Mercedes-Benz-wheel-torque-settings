@@ -147,13 +147,13 @@ const INITIAL_MODELS = [
 
   { code: "448", years: "2024–Present", name: "V-Class / EQV Facelift (W448)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev-option", aliases: ["W448", "V-Class", "EQV"], variants: [{ condition: "Alloy Wheel", alloy: "140 Nm", steel: "140 Nm" }] },
 
-  { code: "460", years: "1979–1992", name: "G-Class Classic (W460)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W460", "G-Wagen"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }] },
+  { code: "460", years: "1979–1992", name: "G-Class Classic (W460)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W460", "G-Wagen"], variants: [{ condition: "Wheel bolts", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Wheel nuts", alloy: "150 Nm", steel: "180 Nm" }] },
 
-  { code: "461", years: "1992–2019", name: "G-Class Pur / Worker (W461)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W461", "G-Wagen", "Pur"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }] },
 
-  { code: "463", years: "2019–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W463", "G63", "G500"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "180 Nm" }, { condition: "As of 2019", alloy: "150 Nm", steel: "150 Nm" }] },
+  { code: "463", years: "1989–Present", name: "G-Class / G63 AMG (W463)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W463", "G63", "G500"], variants: [{ condition: "Gen 1 (1989–2018)", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Gen 2 (2019–Present)", alloy: "150 Nm", steel: "180 Nm" }] },
 
-  { code: "464", years: "2022–Present", name: "G-Class Professional (W464)", category: "suv", series: "G-Class", bodies: ["SUV"], aliases: ["W464", "Professional"], variants: [{ condition: "Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "Wheel Nut", alloy: "150 Nm", steel: "" }] },
+  { code: "464", years: "2022–Present", name: "G-Class Professional (W464)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W464", "Professional"], variants: [{ condition: "Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "Wheel Nut", alloy: "150 Nm", steel: "" }] },
+  { code: "465", years: "2024–Present", name: "G-Class Electric / Hybrid (W465)", category: "suv", series: "G-Class", bodies: ["SUV"], fuel: "ev", aliases: ["W465", "G580", "EQG", "Electric G"], variants: [{ condition: "Alloy Wheel", alloy: "150 Nm", steel: "" }] },
 
   { code: "638", years: "1996–2003", name: "Viano / V-Class Passenger (W638)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], aliases: ["W638", "Viano", "V-Class"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "140 Nm" }] },
 
