@@ -143,7 +143,7 @@ const INITIAL_MODELS = [
 
   { code: "297", years: "2021–Present", name: "EQS Saloon (V297)", category: "eq", series: "EQ Electric", bodies: ["Saloon"], fuel: "ev", aliases: ["V297", "EQS Saloon"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 150 Nm", steel: "" }] },
 
-  { code: "447", years: "2014–Present", name: "V-Class / EQV (W447)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev-option", aliases: ["W447", "V-Class", "EQV", "V220d", "V250d", "V300d"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "200 Nm" }] },
+  { code: "447", years: "2014–Present", name: "V-Class (W447)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], aliases: ["W447", "V-Class", "V220d", "V250d", "V300d"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "200 Nm" }] },
 
   { code: "448", years: "2024–Present", name: "V-Class / EQV Facelift (W448)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev-option", aliases: ["W448", "V-Class", "EQV"], variants: [{ condition: "Alloy Wheel", alloy: "140 Nm", steel: "140 Nm" }] },
 
@@ -155,8 +155,9 @@ const INITIAL_MODELS = [
   { code: "465", years: "2024–Present", name: "G-Class Electric / Hybrid (W465)", category: "suv", series: "G-Class", bodies: ["SUV"], fuel: "ev", aliases: ["W465", "G580", "EQG", "Electric G"], variants: [{ condition: "Alloy Wheel", alloy: "150 Nm", steel: "" }] },
 
   { code: "638", years: "1996–2003", name: "Viano / V-Class Passenger (W638)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], aliases: ["W638", "Viano", "V-Class"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "140 Nm" }] },
+  { code: "639", years: "2003–2014", name: "Viano / Vito Passenger (W639)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], showVariants: true, aliases: ["W639", "Viano", "Vito", "Viano 639", "639.601", "639.603", "639.605", "639.701", "639.703", "639.705", "639.711", "639.713", "639.811", "639.813", "639.815"], variants: [{ condition: "Wheel bolt \u2013 up to chassis no. 458173", alloy: "150 Nm", steel: "180 Nm" }, { condition: "Wheel bolt \u2013 as of chassis no. 458174", alloy: "180 Nm", steel: "200 Nm" }] },
 
-  { code: "447.EQV", years: "2020–Present", name: "EQV Electric MPV (W447)", category: "eq", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev", aliases: ["EQV", "W447 EQV", "EQV 300"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "" }] },
+  { code: "447.EQV", years: "2020–Present", name: "EQV Electric MPV (W447)", category: "eq", series: "EQ Electric", bodies: ["Van / MPV"], fuel: "ev", aliases: ["EQV", "W447 EQV", "EQV 300"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "" }] },
 
   { code: "520", years: "2026–Present", name: "C-Class Electric (520)", category: "eq", series: "C-Class", bodies: ["Saloon"], fuel: "ev", aliases: ["520", "C-Class", "C-Class Electric", "Electric"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }] },
 
