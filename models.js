@@ -41,11 +41,11 @@ const INITIAL_MODELS = [
 
   { code: "178", years: "2025–Present", name: "CLA-Class Hybrid (C178 / X178)", category: "passenger", series: "CLA", bodies: ["Saloon", "Estate"], fuel: "hybrid", aliases: ["C178", "X178", "CLA", "Hybrid"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }] },
 
-  { code: "190", years: "2014–2023", name: "Mercedes-AMG GT (C190)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C190", "R190", "AMG GT", "GTR"], showVariants: true, variants: [{ condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
+  { code: "190", years: "2014–2023", name: "Mercedes-AMG GT (C190)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C190", "R190", "AMG GT", "GTR"], variants: [{ condition: "Wheel bolt (Size 19)", alloy: "180 Nm", steel: "" }, { condition: "Hub cover to light-alloy wheel", alloy: "27 Nm", steel: "" }] },
 
   { code: "192", years: "2023–Present", name: "Mercedes-AMG GT Coupe (C192)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe"], aliases: ["C192", "GT55", "GT63"], variants: [{ condition: "Alloy Wheel", alloy: "90 then 180 Nm", steel: "" }] },
 
-  { code: "197", years: "2010–2014", name: "SLS AMG Gullwing (C197)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C197", "R197", "SLS", "Gullwing"], showVariants: true, variants: [{ condition: "17mm Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
+  { code: "197", years: "2010–2014", name: "SLS AMG Gullwing (C197)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], showVariants: true, aliases: ["C197", "R197", "SLS", "Gullwing"], variants: [{ condition: "Wheel bolt \u2013 Size 17", alloy: "130 Nm", steel: "" }, { condition: "Wheel bolt \u2013 Size 19", alloy: "180 Nm", steel: "" }] },
 
   { code: "199", years: "2003–2010", name: "SLR McLaren (C199)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C199", "SLR", "722"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
 
@@ -53,7 +53,7 @@ const INITIAL_MODELS = [
 
   { code: "203", years: "2000–2007", name: "C-Class (W203)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate", "Coupe"], aliases: ["W203", "S203", "CL203", "C32", "C55"], variants: [{ condition: "Alloy Wheel", alloy: "110 Nm", steel: "" }] },
 
-  { code: "204", years: "2007–2014", name: "C-Class (W204)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate"], aliases: ["W204", "C63", "Black Series"], variants: [{ condition: "Except code P98", alloy: "130 Nm", steel: "" }, { condition: "With code P98", alloy: "180 Nm", steel: "" }] },
+  { code: "204", years: "2007–2014", name: "C-Class (W204)", category: "passenger", series: "C-Class", bodies: ["Saloon", "Estate"], showVariants: true, aliases: ["W204", "C63", "Black Series"], variants: [{ condition: "Except code P98", alloy: "130 Nm", steel: "" }, { condition: "With code P98", alloy: "180 Nm", steel: "" }] },
 
   { code: "204.9", years: "2008–2015", name: "GLK-Class (X204)", category: "suv", series: "GLC / GLK", bodies: ["SUV"], aliases: ["X204", "GLK", "GLK350"], variants: [{ condition: "GLK-Class", alloy: "140 Nm", steel: "" }] },
 
@@ -65,9 +65,9 @@ const INITIAL_MODELS = [
 
   { code: "208", years: "1997–2003", name: "CLK-Class (C208)", category: "passenger", series: "CL / CLK / CLE", bodies: ["Coupe", "Convertible"], aliases: ["W208", "C208", "CLK55"], variants: [{ condition: "Alloy Wheel", alloy: "110 Nm", steel: "" }] },
 
-  { code: "209", years: "2002–2010", name: "CLK-Class (C209)", category: "passenger", series: "CL / CLK / CLE", bodies: ["Coupe", "Convertible"], aliases: ["C209", "A209", "CLK DTM"], variants: [{ condition: "Except code P98", alloy: "110 Nm", steel: "" }, { condition: "With code P98", alloy: "130 Nm", steel: "" }] },
+  { code: "209", years: "2002–2010", name: "CLK-Class (C209)", category: "passenger", series: "CL / CLK / CLE", bodies: ["Coupe", "Convertible"], showVariants: true, aliases: ["C209", "A209", "CLK DTM"], variants: [{ condition: "Except code P98", alloy: "110 Nm", steel: "" }, { condition: "With code P98", alloy: "130 Nm", steel: "" }] },
 
-  { code: "210", years: "1995–2002", name: "E-Class (W210)", category: "passenger", series: "E-Class", bodies: ["Saloon", "Estate"], aliases: ["W210", "S210", "E55"], variants: [{ condition: "Code 979 (A)", alloy: "150 Nm", steel: "" }, { condition: "Standard / Code 979 (B/C)", alloy: "110 Nm", steel: "" }] },
+  { code: "210", years: "1995–2002", name: "E-Class (W210)", category: "passenger", series: "E-Class", bodies: ["Saloon", "Estate"], showVariants: true, aliases: ["W210", "S210", "E55"], variants: [{ condition: "Code 979 (A)", alloy: "150 Nm", steel: "" }, { condition: "Standard / Code 979 (B/C)", alloy: "110 Nm", steel: "" }] },
 
   { code: "211", years: "2002–2009", name: "E-Class (W211)", category: "passenger", series: "E-Class", bodies: ["Saloon", "Estate"], aliases: ["W211", "E55", "E63"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
 
@@ -91,9 +91,9 @@ const INITIAL_MODELS = [
 
   { code: "221", years: "2005–2013", name: "S-Class (W221)", category: "passenger", series: "S-Class / Maybach", bodies: ["Saloon"], aliases: ["W221", "S63", "S65"], variants: [{ condition: "Alloy Wheel", alloy: "150 Nm", steel: "" }] },
 
-  { code: "222", years: "2013–2020", name: "S-Class / Maybach (W222)", category: "passenger", series: "S-Class / Maybach", bodies: ["Saloon"], aliases: ["W222", "V222", "Guard", "B7"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 150 Nm", steel: "" }, { condition: "Armoured (B7)", alloy: "75 then 180 Nm", steel: "" }] },
+  { code: "222", years: "2013–2020", name: "S-Class / Maybach (W222)", category: "passenger", series: "S-Class / Maybach", bodies: ["Saloon"], showVariants: true, aliases: ["W222", "V222", "Guard", "B7"], variants: [{ condition: "Standard (not armoured)", alloy: "75 then 150 Nm", steel: "" }, { condition: "Armoured (B7)", alloy: "75 then 180 Nm", steel: "" }] },
 
-  { code: "223", years: "2020–Present", name: "S-Class / Maybach (W223)", category: "passenger", series: "S-Class / Maybach", bodies: ["Saloon"], aliases: ["W223", "Z223", "Guard", "Z07"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 150 Nm", steel: "" }, { condition: "Armoured (Z07)", alloy: "75 then 180 Nm", steel: "" }] },
+  { code: "223", years: "2020–Present", name: "S-Class / Maybach (W223)", category: "passenger", series: "S-Class / Maybach", bodies: ["Saloon"], showVariants: true, aliases: ["W223", "Z223", "Guard", "Z07"], variants: [{ condition: "Standard (not armoured)", alloy: "75 then 150 Nm", steel: "" }, { condition: "Armoured (Z07)", alloy: "75 then 180 Nm", steel: "" }] },
 
   { code: "230", years: "2001–2011", name: "SL-Class Roadster (R230)", category: "amg", series: "SL", bodies: ["Convertible"], aliases: ["R230", "SL55", "SL63"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
 
@@ -101,7 +101,7 @@ const INITIAL_MODELS = [
 
   { code: "232", years: "2022–Present", name: "Mercedes-AMG SL (R232)", category: "amg", series: "SL", bodies: ["Convertible"], aliases: ["R232", "SL43", "SL63"], variants: [{ condition: "Alloy Wheel", alloy: "90 then 180 Nm", steel: "" }] },
 
-  { code: "236", years: "2023–Present", name: "CLE-Class Coupe / Cabrio (C236)", category: "passenger", series: "CL / CLK / CLE", bodies: ["Coupe", "Convertible"], aliases: ["C236", "A236", "CLE"], variants: [{ condition: "W/O ME10 + MO14", alloy: "65 then 130 Nm", steel: "" }, { condition: "With MO16 + 254", alloy: "75 then 150 Nm", steel: "" }] },
+  { code: "236", years: "2023–Present", name: "CLE-Class Coupe / Cabrio (C236)", category: "passenger", series: "CL / CLK / CLE", bodies: ["Coupe", "Convertible"], showVariants: true, aliases: ["C236", "A236", "CLE"], variants: [{ condition: "W/O ME10 + MO14", alloy: "65 then 130 Nm", steel: "" }, { condition: "With MO16 + 254", alloy: "75 then 150 Nm", steel: "" }] },
 
   { code: "238", years: "2017–2023", name: "E-Class Coupe / Cabrio (C238)", category: "passenger", series: "E-Class", bodies: ["Coupe", "Convertible"], aliases: ["C238", "A238", "E53"], variants: [{ condition: "Alloy Wheel", alloy: "75 then 150 Nm", steel: "" }] },
 
