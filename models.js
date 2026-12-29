@@ -41,11 +41,11 @@ const INITIAL_MODELS = [
 
   { code: "178", years: "2025–Present", name: "CLA-Class Hybrid (C178 / X178)", category: "passenger", series: "CLA", bodies: ["Saloon", "Estate"], fuel: "hybrid", aliases: ["C178", "X178", "CLA", "Hybrid"], variants: [{ condition: "Steel / Alloy Wheel", alloy: "75 then 150 Nm", steel: "75 then 150 Nm" }] },
 
-  { code: "190", years: "2014–2023", name: "Mercedes-AMG GT (C190)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C190", "R190", "AMG GT", "GTR"], variants: [{ condition: "Standard Bolt", alloy: "110 Nm", steel: "" }, { condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
+  { code: "190", years: "2014–2023", name: "Mercedes-AMG GT (C190)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C190", "R190", "AMG GT", "GTR"], showVariants: true, variants: [{ condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
 
   { code: "192", years: "2023–Present", name: "Mercedes-AMG GT Coupe (C192)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe"], aliases: ["C192", "GT55", "GT63"], variants: [{ condition: "Alloy Wheel", alloy: "90 then 180 Nm", steel: "" }] },
 
-  { code: "197", years: "2010–2014", name: "SLS AMG Gullwing (C197)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C197", "R197", "SLS", "Gullwing"], variants: [{ condition: "17mm Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
+  { code: "197", years: "2010–2014", name: "SLS AMG Gullwing (C197)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C197", "R197", "SLS", "Gullwing"], showVariants: true, variants: [{ condition: "17mm Wheel Bolt", alloy: "130 Nm", steel: "" }, { condition: "19mm Wheel Bolt", alloy: "180 Nm", steel: "" }] },
 
   { code: "199", years: "2003–2010", name: "SLR McLaren (C199)", category: "amg", series: "AMG GT / SLS / SLR", bodies: ["Coupe", "Convertible"], aliases: ["C199", "SLR", "722"], variants: [{ condition: "Alloy Wheel", alloy: "130 Nm", steel: "" }] },
 
