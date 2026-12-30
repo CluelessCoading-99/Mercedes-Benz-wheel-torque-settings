@@ -145,7 +145,7 @@ const INITIAL_MODELS = [
 
   { code: "447", years: "2014–Present", name: "V-Class (W447)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], aliases: ["W447", "V-Class", "V220d", "V250d", "V300d"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "200 Nm" }] },
 
-  { code: "448", years: "2024–Present", name: "V-Class / EQV Facelift (W448)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev-option", aliases: ["W448", "V-Class", "EQV"], variants: [{ condition: "Alloy Wheel", alloy: "140 Nm", steel: "140 Nm" }] },
+  { code: "448", years: "2024–Present", name: "V-Class / EQV Facelift (W448)", category: "passenger", series: "V-Class / Viano", bodies: ["Van / MPV"], fuel: "ev-option", aliases: ["W448", "V-Class", "EQV"], variants: [{ condition: "Alloy Wheel", alloy: "180 Nm", steel: "200 Nm" }] },
 
   { code: "460", years: "1979–1992", name: "G-Class Classic (W460)", category: "suv", series: "G-Class", bodies: ["SUV"], showVariants: true, aliases: ["W460", "G-Wagen"], variants: [{ condition: "Wheel bolts", alloy: "130 Nm", steel: "180 Nm" }, { condition: "Wheel nuts", alloy: "150 Nm", steel: "180 Nm" }] },
 
